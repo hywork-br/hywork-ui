@@ -29,3 +29,4 @@ export * from "./podium";
 export * from "./timeline";
 export * from "./image-picker";
 export * from "./sortable-list";
+export * from "./select-all-row";
