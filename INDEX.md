@@ -71,6 +71,7 @@ src/
 │   ├── filter-bar/        ✅  substitui 9 implementações; `clearLabel` (texto do "Limpar", HCK-308)
 │   ├── data-list/         ✅  substitui 44 telas; 📋 `selection` — coluna de caixas e "selecionar as linhas visíveis" no cabeçalho, controlada pela tela (HCK-258) — aval da PO pendente
 │   ├── selection-bar/     📋  ação em massa sobre a seleção: contagem, "Selecionar todas as N", ações, "Limpar seleção"; some guardando o lugar ou fica à vista (`persistent`) — forma B, proposta (HCK-258), aval da PO pendente
+│   ├── select-all-row/    📋  "Selecionar tudo" das listas de escolha: age só sobre os `ids` visíveis (marca une, desmarca tira só eles), estado misto no parcial — HCK-138, aval da PO pendente
 │   ├── item-card/         ✅  substitui 21 implementações; 📋 `orientation="vertical"` — coluna centralizada para grade, mídia em 108px, ações no pé (HCK-308) — aval da PO pendente; na forma horizontal, ações no pé alinhadas entre os cards da grade (16/10)
 │   ├── banner/            📋  faixa de destaque, voz da Hywork — aguarda aval da PO
 │   ├── promo-card/        📋  card de convite em pé (Descubra, pé do menu) — aguarda aval da PO
@@ -88,6 +89,10 @@ src/
 │   ├── file-thumbnail/    📋  arquivo como miniatura clicável: imagem ou ícone do tipo, nome e tamanho; `src` opcional para URL que chega depois, imagem que falha cai no ícone — HCK-360, aval da PO pendente
 │   ├── search-combobox/   📋  busca com sugestões: o `SearchInput` com uma lista abaixo (combobox/listbox), itens filtrados e desenhados pela tela; ↑/↓, Enter, Esc fecha só a lista — HCK-435, aval da PO pendente
 │   ├── contained-sheet/   📋  painel que abre dentro do elemento, sem portal: ao lado (até 480px, não modal, sem fundo, o resto clicável) ou embaixo (modal, fundo só no elemento, alça, preso ao pé da tela); o `Sheet` não muda — HCK-435, aval da PO pendente
+│   ├── podium/            📋  pódio 2º-1º-3º (1º em `primary`, com coroa), avatar com iniciais — HCK-382 (Rewards), aval da PO pendente
+│   ├── timeline/          📋  histórico em `<ol>` com ponto por tom — HCK-382, aval da PO pendente
+│   ├── image-picker/      📋  galeria + envio próprio com prévia, valida tipo/tamanho, `max` 1 substitui (usa `UploadArea` e `FileThumbnail`) — HCK-382, aval da PO pendente
+│   ├── sortable-list/     📋  lista reordenável por botões e Alt+↑/↓, anúncio aria-live, sem arrastar — HCK-382, aval da PO pendente
 │   └── …                  multi-select, icon-select, rich-text-editor
 │
 ├── builder/               Padrões da intranet (hw-cloud-builder)

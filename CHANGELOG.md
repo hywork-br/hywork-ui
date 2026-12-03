@@ -10,6 +10,82 @@
   muda (`setColor`/`unsetColor` iguais); a extensão foi extraída para
   `color-mark.ts`, com teste de round-trip (rgb/hex/nome).
 
+## 0.24.0 — `SelectAllRow`: "Selecionar tudo" nos diálogos de escolha
+
+Lançada em 02/12/2026. Nenhuma API muda; componente novo na camada `platform/`.
+
+- **`SelectAllRow`** (`@hywork/ui/platform`): linha "Selecionar tudo" para diálogos de escolha de
+  conteúdo (HCK-138, agente da intranet: páginas, pastas do HyDrive, fontes de dados). Props `ids`
+  (itens visíveis), `selected`, `onChange(next: Set)`, `label` e `disabled`. Estados desmarcado, misto
+  (`aria-checked="mixed"`) e marcado. Marcar une os itens visíveis à seleção; desmarcar tira só eles e
+  preserva o que ficou fora da busca. **Pendente de aprovação visual da PO.**
+
+## 0.23.0 — Modo escuro do admin (só na Central de Engenharia) e Spinner sempre redondo
+
+Lançada em 26/11/2026. Nenhuma API muda; no tema claro, nada muda nos dois consumidores.
+
+### Modo escuro do admin
+
+O modo escuro deixa de ser só "referência técnica" e passa a cobrir o admin, com
+os valores do protótipo aprovado da Central de Engenharia, que não pode declarar
+cor própria. **Uso só na Central (Rick, 26/11/2026): "não é pra aplicar em nenhum
+outro ambiente ou repositório"** — o `hywork-plataform` força o claro e assim fica.
+**Pendente de aprovação da PO/Vitor**; os tokens novos também entram em `builder.css`.
+
+- **Dois tokens novos** (`--hw-color-primary-ink`,
+  `--hw-color-primary-soft-foreground`, em `platform.css` e `builder.css`): `--primary-ink` e
+  `--primary-soft-foreground` passam a cair neles quando não há marca de
+  workspace. No claro valem `200 57% 18%`, o mesmo de antes. A marca
+  (`--hw-brand-*`) continua vencendo.
+- **`.dark` completo** em `tokens/platform.css`: tinta e fundo suave da marca,
+  borda, anel de foco, `chart-1`, voz da Hywork (`vendor-ink`, `vendor-subtle`),
+  textos (`--hw-text-*`), estados (`--hw-status-*`, `--hw-error-text`), campos
+  (`--hw-field-*`) e superfícies do admin (`--hw-color-admin-*`).
+- **`Skeleton`:** a cor vem do token novo `--hw-skeleton` (`bg-hw-skeleton`), como a
+  tabela com `--hw-table-*`, sem classe de paleta no componente. Claro `229 231 235`
+  (o gray-200 de antes) e escuro `39 39 42` (zinc-800).
+- **Teste de contraste** (`src/theme/dark-contrast.test.ts`): resolve o `.dark`
+  a partir do CSS e exige AA (4,5:1) para tinta da marca, `muted-foreground`,
+  títulos, rótulos, estados e `vendor-ink` sobre o fundo e sobre a superfície do
+  admin, e para `primary-foreground` sobre `primary`.
+- **Paridade fonte × pacote** (`tests/browser/platform.spec.ts`): sai do escuro. O `.dark`
+  decidido muda o papel dos tokens (a tinta da marca deixa de ser o `--primary`), e
+  nenhum valor dado à referência congelada o reproduz; o teste de contraste cobre o escuro.
+
+### `Spinner` sempre redondo e visível dentro de botão
+
+- **Forma:** só a largura vem do `size`; a altura vem do `aspect-square`, com `max-w-full`
+  e `max-h-full`. Dimensionado pela tela (`className="size-4"`) ou espremido numa linha
+  flex, continua redondo. Antes só a largura encolhia e ele virava oval (16×32).
+- **Cor:** segue `currentColor`: a tinta da marca por padrão (o visual de antes) e, dentro
+  de um `button`, a cor do texto do botão. Num botão preenchido o arco tinha a cor do
+  próprio fundo e sumia. O trilho é a mesma cor a 30%.
+- **Teste de navegador** (`tests/browser/spinner.spec.ts`): largura = altura em cada caso
+  e o arco no botão com a cor do texto.
+
+## 0.22.0 — Rewards (HCK-382): pódio, linha do tempo, galeria, lista ordenável, StatCard lateral e Avatar com tom
+
+Lançada em 26/11/2026 com o aval do Rick ("pode rodar produção do hywork-ui; ele sempre deve ir
+direto pra produção"). Nenhuma API existente muda: os componentes são novos e as props novas
+são opcionais, com o comportamento de antes como padrão.
+
+- **`Podium` (novo, `@hywork/ui/platform`):** pódio do ranking, com o 2º à esquerda, o 1º no centro
+  (mais alto, na cor da marca, com coroa) e o 3º à direita, numa linha só. Aceita de 1 a 3 entradas;
+  na leitura, a ordem é 1º, 2º, 3º. Primeiro uso: o bloco "Ranking do mês" do Page Builder.
+- **`Timeline` (novo, `@hywork/ui/platform`):** lista ordenada de eventos, com título, descrição e data.
+- **`ImagePicker` (novo, `@hywork/ui/platform`):** conjunto de imagens com envio (`onUpload`, sobre o
+  `UploadArea`) e alteração da lista (`onChange`).
+- **`SortableList` (novo, `@hywork/ui/platform`):** lista reordenável sem arrastar, por botões
+  (`ctx.moveUp`/`moveDown`) e pelo teclado (Alt+↑/↓ no item focado), com anúncio em região aria-live.
+- **`StatCard`:**
+  - `iconPlacement="side"`: o ícone num quadrado de 48px à esquerda, com o rótulo em duas linhas para
+    os valores ficarem alinhados na fileira;
+  - `badge`: selo no par suave do papel, que não é variação.
+  - O padrão (`header`) não muda. Primeiro uso: o Início do Rewards no admin (HCK-487).
+- **`AvatarFallback`:** `tone` por papel de estado (fundo suave, texto no papel) e o helper
+  `avatarToneFor(seed)`, que escolhe uma cor determinística por pessoa. Sem `tone`, fica como antes.
+  O `avatar` passa a ser componente próprio no `derive-platform` (`authoredNames`).
+
 ## 0.21.0 — Organograma (HCK-435): busca com sugestões e painel contido
 
 Lançada em 17/11/2026, com o aval do Rick ("se precisamos disso pra configurar o
