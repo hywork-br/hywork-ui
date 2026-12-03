@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24.0 — `SelectAllRow`: "Selecionar tudo" nos diálogos de escolha
+
+Lançada em 02/12/2026. Nenhuma API muda; componente novo na camada `platform/`.
+
+- **`SelectAllRow`** (`@hywork/ui/platform`): linha "Selecionar tudo" para diálogos de escolha de
+  conteúdo (HCK-138, agente da intranet: páginas, pastas do HyDrive, fontes de dados). Props `ids`
+  (itens visíveis), `selected`, `onChange(next: Set)`, `label` e `disabled`. Estados desmarcado, misto
+  (`aria-checked="mixed"`) e marcado. Marcar une os itens visíveis à seleção; desmarcar tira só eles e
+  preserva o que ficou fora da busca. **Pendente de aprovação visual da PO.**
+
 ## 0.23.0 — Modo escuro do admin (só na Central de Engenharia) e Spinner sempre redondo
 
 Lançada em 26/11/2026. Nenhuma API muda; no tema claro, nada muda nos dois consumidores.
