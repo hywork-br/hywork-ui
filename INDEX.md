@@ -72,6 +72,7 @@ src/
 │   ├── data-list/         ✅  substitui 44 telas; 📋 `selection` — coluna de caixas e "selecionar as linhas visíveis" no cabeçalho, controlada pela tela (HCK-258) — aval da PO pendente
 │   ├── selection-bar/     📋  ação em massa sobre a seleção: contagem, "Selecionar todas as N", ações, "Limpar seleção"; some guardando o lugar ou fica à vista (`persistent`) — forma B, proposta (HCK-258), aval da PO pendente
 │   ├── select-all-row/    📋  "Selecionar tudo" das listas de escolha: age só sobre os `ids` visíveis (marca une, desmarca tira só eles), estado misto no parcial — HCK-138, aval da PO pendente
+│   ├── setting-row/       📋  `SettingRowList` + `SettingRow`: linha de configuração com liga/desliga (ícone, selo, descrição, ação, `Switch` do core); desabilitada esmaece mas o selo fica legível — HCK-543, aval da PO pendente
 │   ├── item-card/         ✅  substitui 21 implementações; 📋 `orientation="vertical"` — coluna centralizada para grade, mídia em 108px, ações no pé (HCK-308) — aval da PO pendente; na forma horizontal, ações no pé alinhadas entre os cards da grade (16/10)
 │   ├── banner/            📋  faixa de destaque, voz da Hywork — aguarda aval da PO
 │   ├── promo-card/        📋  card de convite em pé (Descubra, pé do menu) — aguarda aval da PO
