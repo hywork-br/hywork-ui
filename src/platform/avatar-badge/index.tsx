@@ -50,6 +50,15 @@ export function badgeTextSize(text: string): number {
  */
 const CRESCENT =
   "M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM8 36.14a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z";
+// Máscara da faixa de vidro: a mesma meia-lua, escalável (o círculo externo recorta via rounded-full).
+const CRESCENT_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill-rule='evenodd' d='${CRESCENT}'/></svg>`,
+)}")`;
+// Vidro: cor do grupo translúcida, mais forte embaixo (aceita hsl(var(--x)) via color-mix); sem backdrop-filter a cor fica quase opaca.
+const GLASS =
+  "[background:linear-gradient(167deg,color-mix(in_srgb,var(--c)_92%,transparent)_20%,color-mix(in_srgb,var(--c)_92%,transparent)_55%)] " +
+  "supports-[backdrop-filter]:[background:linear-gradient(167deg,color-mix(in_srgb,var(--c)_35%,transparent)_20%,color-mix(in_srgb,var(--c)_72%,transparent)_55%)] " +
+  "supports-[backdrop-filter]:[backdrop-filter:blur(var(--b))] supports-[backdrop-filter]:[-webkit-backdrop-filter:blur(var(--b))]";
 const TEXT_ARC = "M11.03 27.5A45 45 0 0 0 88.97 72.5";
 
 export function AvatarBadge({ src, name, alt, size = 40, badge, className }: AvatarBadgeProps) {
@@ -71,6 +80,23 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
           {initials(name)}
         </AvatarFallback>
       </Avatar>
+      {badge && showText && (
+        <span
+          aria-hidden
+          data-glass
+          className={cn("pointer-events-none absolute inset-0 rounded-full", GLASS)}
+          style={
+            {
+              "--c": badge.color,
+              "--b": `${(size * 0.035).toFixed(1)}px`,
+              maskImage: CRESCENT_MASK,
+              WebkitMaskImage: CRESCENT_MASK,
+              maskSize: "100% 100%",
+              WebkitMaskSize: "100% 100%",
+            } as React.CSSProperties
+          }
+        />
+      )}
       {badge && (
         <>
           <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full" fill="none">
@@ -80,13 +106,9 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
                   <clipPath id={`${id}-c`}>
                     <circle cx="50" cy="50" r="50" />
                   </clipPath>
-                  <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1="5" y1="25" x2="12" y2="55">
-                    <stop offset="0" style={{ stopColor: badge.color, stopOpacity: 0.3 }} />
-                    <stop offset="1" style={{ stopColor: badge.color }} />
-                  </linearGradient>
                 </defs>
                 <circle cx="50" cy="50" r="49.4" strokeWidth="1.2" style={{ stroke: badge.color }} />
-                <path d={CRESCENT} fillRule="evenodd" clipPath={`url(#${id}-c)`} fill={`url(#${id}-g)`} />
+                <path d={CRESCENT} fillRule="evenodd" clipPath={`url(#${id}-c)`} stroke="white" strokeOpacity="0.5" strokeWidth="1.2" />
                 <path id={`${id}-t`} d={TEXT_ARC} />
                 <text fill="white" fontSize={badgeTextSize(badge.text)} fontWeight="700" letterSpacing="1.8" textAnchor="middle">
                   <textPath href={`#${id}-t`} startOffset="50%">{badge.text.toUpperCase()}</textPath>
