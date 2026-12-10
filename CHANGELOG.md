@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.1 — `AvatarBadge` com a meia-lua do protótipo
+
+Lançada em 10/12/2026. Nenhuma API muda.
+
+- **`AvatarBadge`**: a faixa do selo segue o protótipo da PO (HCK-501). Fica mais grossa às 7h,
+  some às 10h e às 4h, e a ponta de cima esmaece. O texto curvo acompanha a faixa, com a letra
+  ajustada ao tamanho do texto (`badgeTextSize`), e há um contorno fino na cor do selo em volta
+  da foto. A foto não é mais recortada: a faixa é desenhada por cima.
+
 ## 0.26.0 — `ColorPicker` com hexadecimal; `AvatarBadge` e `BadgeIcon` (selo de grupo); `TreeSelect` e `IconRadioGroup`
 
 Lançada em 10/12/2026. Nenhuma API muda; componentes novos na camada `platform/`.

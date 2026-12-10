@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { AvatarBadge, BadgeIcon } from "./index";
+import { AvatarBadge, BadgeIcon, badgeTextSize } from "./index";
 
 const badge = { text: "Embaixador", color: "#e0207a", icon: <svg data-testid="ico" /> };
 
@@ -10,14 +10,21 @@ describe("AvatarBadge", () => {
   it("a partir de 64px escreve o texto em maiúsculas sobre a faixa da cor", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={64} badge={badge} />);
     expect(container.querySelector("textPath")).toHaveTextContent("EMBAIXADOR");
-    expect((container.querySelector("path") as SVGElement).style.fill).toBe("rgb(224, 32, 122)");
-    expect(container.querySelector(".h-full")).toHaveStyle({ clipPath: "circle(52.93% at 50% 30%)" });
+    // faixa em meia-lua pintada pelo gradiente da cor do selo (via style, aceita var())
+    const stops = container.querySelectorAll("stop");
+    expect((stops[1] as SVGElement).style.stopColor).toBe("rgb(224, 32, 122)");
+    expect(container.querySelector("path[fill-rule='evenodd']")?.getAttribute("fill")).toMatch(/^url\(#.+-g\)$/);
   });
 
   it("abaixo de 64px fica só o anel, sem texto curvo", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={63} badge={badge} />);
     expect(container.querySelector("text")).toBeNull();
     expect((container.querySelector("circle") as SVGElement).style.stroke).toBe("rgb(224, 32, 122)");
+  });
+
+  it("texto longo encolhe a letra para caber na faixa", () => {
+    expect(badgeTextSize("Lider")).toBe(9);
+    expect(badgeTextSize("Colaboradora")).toBeLessThan(badgeTextSize("Embaixador"));
   });
 
   it("sem foto mostra as iniciais; o selo fica no texto para leitor de tela", () => {
