@@ -60,14 +60,14 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
               <>
                 {/* meia-lua: círculo externo menos o da foto, deslocado 20 para cima;
                     os dois se cruzam em (1,50) e (99,50), onde a faixa some */}
-                <path d="M 1 50 A 49 49 0 0 0 99 50 A 52.93 52.93 0 0 1 1 50 Z" fill={badge.color} />
+                <path d="M 1 50 A 49 49 0 0 0 99 50 A 52.93 52.93 0 0 1 1 50 Z" style={{ fill: badge.color }} />
                 <path id={`${id}-t`} d="M 5 50 A 45 45 0 0 0 95 50" />
                 <text fill="white" fontSize="9" fontWeight="700" letterSpacing="2" textAnchor="middle">
                   <textPath href={`#${id}-t`} startOffset="50%">{badge.text.toUpperCase()}</textPath>
                 </text>
               </>
             ) : (
-              <circle cx="50" cy="50" r="45" stroke={badge.color} strokeWidth="10" />
+              <circle cx="50" cy="50" r="45" style={{ stroke: badge.color }} strokeWidth="10" />
             )}
           </svg>
           <span className="sr-only">{badge.text}</span>
