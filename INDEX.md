@@ -73,6 +73,8 @@ src/
 │   ├── selection-bar/     📋  ação em massa sobre a seleção: contagem, "Selecionar todas as N", ações, "Limpar seleção"; some guardando o lugar ou fica à vista (`persistent`) — forma B, proposta (HCK-258), aval da PO pendente
 │   ├── select-all-row/    📋  "Selecionar tudo" das listas de escolha: age só sobre os `ids` visíveis (marca une, desmarca tira só eles), estado misto no parcial — HCK-138, aval da PO pendente
 │   ├── setting-row/       📋  `SettingRowList` + `SettingRow`: linha de configuração com liga/desliga (ícone, selo, descrição, ação, `Switch` do core); desabilitada esmaece mas o selo fica legível — HCK-543, aval da PO pendente
+│   ├── color-picker/      📋  `ColorPicker`: amostras (radios redondos, a escolhida com anel) + campo hexadecimal com prévia; aceita com/sem `#`, normaliza `#rrggbb`, hex inválido mostra erro e não chama `onChange` — HCK-501, aval da PO pendente
+│   ├── avatar-badge/      📋  `AvatarBadge` (foto com moldura de selo: faixa colorida na metade inferior com texto curvo em maiúsculas, a partir de 64px; abaixo, só o anel) + `BadgeIcon` (círculo de 16px com ícone e tooltip, ao lado do nome) — decisão visual da PO, protótipo HCK-503; HCK-501, aval pendente
 │   ├── item-card/         ✅  substitui 21 implementações; 📋 `orientation="vertical"` — coluna centralizada para grade, mídia em 108px, ações no pé (HCK-308) — aval da PO pendente; na forma horizontal, ações no pé alinhadas entre os cards da grade (16/10)
 │   ├── banner/            📋  faixa de destaque, voz da Hywork — aguarda aval da PO
 │   ├── promo-card/        📋  card de convite em pé (Descubra, pé do menu) — aguarda aval da PO
