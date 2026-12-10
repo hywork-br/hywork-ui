@@ -47,7 +47,7 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
       className={cn("relative inline-block shrink-0 rounded-full border-solid border-background bg-background", badge && "shadow-sm", className)}
       style={{ width: size, height: size, borderWidth: border }}
     >
-      <Avatar className="h-full w-full">
+      <Avatar className="h-full w-full" style={showText ? { clipPath: "circle(52.93% at 50% 30%)" } : undefined}>
         <AvatarImage src={src} alt={alt ?? name} />
         <AvatarFallback className="font-semibold" style={{ fontSize: size * 0.36 }}>
           {initials(name)}
@@ -58,10 +58,10 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
           <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full" fill="none">
             {showText ? (
               <>
-                <circle cx="50" cy="50" r="49" stroke={badge.color} strokeWidth="2" />
-                {/* faixa da metade inferior, de 9h a 3h passando por 6h */}
-                <path d="M 7 50 A 43 43 0 0 0 93 50" stroke={badge.color} strokeWidth="14" />
-                <path id={`${id}-t`} d="M 4 50 A 46 46 0 0 0 96 50" />
+                {/* meia-lua: círculo externo menos o da foto, deslocado 20 para cima;
+                    os dois se cruzam em (1,50) e (99,50), onde a faixa some */}
+                <path d="M 1 50 A 49 49 0 0 0 99 50 A 52.93 52.93 0 0 1 1 50 Z" fill={badge.color} />
+                <path id={`${id}-t`} d="M 5 50 A 45 45 0 0 0 95 50" />
                 <text fill="white" fontSize="9" fontWeight="700" letterSpacing="2" textAnchor="middle">
                   <textPath href={`#${id}-t`} startOffset="50%">{badge.text.toUpperCase()}</textPath>
                 </text>
