@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.26.0 — `ColorPicker` com hexadecimal; `AvatarBadge` e `BadgeIcon` (selo de grupo)
+## 0.26.0 — `ColorPicker` com hexadecimal; `AvatarBadge` e `BadgeIcon` (selo de grupo); `TreeSelect` e `IconRadioGroup`
 
 Lançada em 10/12/2026. Nenhuma API muda; componentes novos na camada `platform/`.
 
@@ -11,6 +11,11 @@ Lançada em 10/12/2026. Nenhuma API muda; componentes novos na camada `platform/
 - **`AvatarBadge` + `BadgeIcon`** (`@hywork/ui/platform`): foto com moldura de selo em meia-lua e
   texto curvo a partir de 64px (abaixo, só o anel), e o ícone pequeno na cor do selo para ficar ao
   lado de um nome, com tooltip (HCK-501). **Pendente de aprovação visual da PO.**
+- **`TreeSelect`** (`@hywork/ui/platform`): árvore com checkbox em cascata (pai indeterminado),
+  busca sem acento e rodapé com a seleção. Props `nodes`, `selected`, `onChange`, e as opcionais
+  `searchPlaceholder`, `emptyMessage`, `footer`, `aria-label` (HCK-501, regras de estrutura dos Grupos).
+- **`IconRadioGroup`** (`@hywork/ui/platform`): radios em quadrados com ícone e tooltip. Props
+  `value`, `onChange`, `options`, e as opcionais `label`, `disabled` (HCK-501, ícone do selo).
 
 ## 0.25.0 — `SettingRow`: linha de configuração com liga/desliga; cor do `RichTextEditor`
 
