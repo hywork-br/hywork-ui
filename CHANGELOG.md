@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.3 — faixa do selo medida no protótipo
+
+Lançada em 10/12/2026. Nenhuma API muda.
+
+- **`AvatarBadge`**: a faixa usa os valores exportados do protótipo da PO (HCK-503): anel
+  concêntrico de 29% do raio que aparece às 4h e se dissolve até as 10h30, vidro com
+  `blur` e `saturate(1.4)`, gradiente de 150° da cor clareada à escurecida, sem anel colorido
+  na borda. Anel branco de ~3% do diâmetro, sombra do protótipo e texto com sombra, mais
+  espaçado. O anel pequeno (< 64px) não muda.
+
 ## 0.26.2 — selo do `AvatarBadge` com efeito vidro
 
 Lançada em 10/12/2026. Nenhuma API muda.
