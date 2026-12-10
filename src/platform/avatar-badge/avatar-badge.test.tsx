@@ -10,14 +10,14 @@ describe("AvatarBadge", () => {
   it("a partir de 64px escreve o texto em maiúsculas sobre a faixa da cor", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={64} badge={badge} />);
     expect(container.querySelector("textPath")).toHaveTextContent("EMBAIXADOR");
-    expect(container.querySelector("path[fill='#e0207a']")).not.toBeNull();
+    expect((container.querySelector("path") as SVGElement).style.fill).toBe("rgb(224, 32, 122)");
     expect(container.querySelector(".h-full")).toHaveStyle({ clipPath: "circle(52.93% at 50% 30%)" });
   });
 
   it("abaixo de 64px fica só o anel, sem texto curvo", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={63} badge={badge} />);
     expect(container.querySelector("text")).toBeNull();
-    expect(container.querySelector("circle[stroke='#e0207a']")).not.toBeNull();
+    expect((container.querySelector("circle") as SVGElement).style.stroke).toBe("rgb(224, 32, 122)");
   });
 
   it("sem foto mostra as iniciais; o selo fica no texto para leitor de tela", () => {
