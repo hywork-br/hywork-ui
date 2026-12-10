@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Foto circular com moldura de selo (decisão da PO, protótipo do HCK-503): meia-lua na cor do selo, mais grossa embaixo, na metade " +
+          "Foto circular com moldura de selo (decisão da PO, protótipo do HCK-503): meia-lua de vidro fosco (blur da foto + cor do selo translúcida, realce claro na borda interna), mais grossa embaixo, na metade " +
           "inferior, com o texto curvo em maiúsculas, branco e bold, e borda branca em volta. A partir de 64px mostra " +
           "o texto; abaixo, só o anel colorido. `BadgeIcon` é a versão pequena, ao lado de um nome, com tooltip.",
       },

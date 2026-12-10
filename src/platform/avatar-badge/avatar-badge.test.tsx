@@ -10,15 +10,19 @@ describe("AvatarBadge", () => {
   it("a partir de 64px escreve o texto em maiúsculas sobre a faixa da cor", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={64} badge={badge} />);
     expect(container.querySelector("textPath")).toHaveTextContent("EMBAIXADOR");
-    // faixa em meia-lua pintada pelo gradiente da cor do selo (via style, aceita var())
-    const stops = container.querySelectorAll("stop");
-    expect((stops[1] as SVGElement).style.stopColor).toBe("rgb(224, 32, 122)");
-    expect(container.querySelector("path[fill-rule='evenodd']")?.getAttribute("fill")).toMatch(/^url\(#.+-g\)$/);
+    // faixa de vidro: camada com a cor do selo (via var, aceita hsl(var())) recortada na meia-lua
+    const glass = container.querySelector("[data-glass]") as HTMLElement;
+    expect(glass.style.getPropertyValue("--c")).toBe("#e0207a");
+    expect(glass.style.getPropertyValue("--b")).toBe("2.2px");
+    expect(glass.className).toContain("backdrop-filter:blur(var(--b))");
+    // realce claro na borda interna da meia-lua
+    expect(container.querySelector("path[fill-rule='evenodd']")?.getAttribute("stroke")).toBe("white");
   });
 
   it("abaixo de 64px fica só o anel, sem texto curvo", () => {
     const { container } = render(<AvatarBadge name="Luiza Vieira" size={63} badge={badge} />);
     expect(container.querySelector("text")).toBeNull();
+    expect(container.querySelector("[data-glass]")).toBeNull();
     expect((container.querySelector("circle") as SVGElement).style.stroke).toBe("rgb(224, 32, 122)");
   });
 
