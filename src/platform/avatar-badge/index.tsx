@@ -44,21 +44,15 @@ export function badgeTextSize(text: string): number {
 }
 
 /*
- * Geometria medida no protótipo (HCK-503): faixa de largura constante (raio 35,8 a 50) das 4h
- * às 10h30, com as pontas cortadas por um círculo maior no alto à direita; a ponta de cima
- * esmaece no gradiente. O texto corre no meio da faixa, centrado pouco à esquerda das 6h.
+ * Valores exportados do protótipo da PO (HCK-503), num selo de 160px: anel concêntrico de 29% do
+ * raio (radial 71%→72%) que aparece às 4h e se dissolve até as 10h30 (conic 120°→128° e
+ * 268°→318°); vidro com blur(7px) saturate(1.4); gradiente 150° da cor clareada à escurecida.
  */
-const BAND =
-  "M93.29 75.02A50 50 0 1 1 8.54 22.05A78.5 78.5 0 0 0 16.15 38.35A35.8 35.8 0 0 0 75.31 75.32A78.5 78.5 0 0 0 93.29 75.02Z";
-const BAND_MASK = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${BAND}'/></svg>`,
-)}")`;
-// Pontas que se dissolvem na foto, como no protótipo: o ângulo (0 = 12h) esvai a faixa às 4h e às 10h30.
-const ENDS_FADE = "conic-gradient(from 0deg,transparent 108deg,black 140deg,black 270deg,transparent 325deg)";
-// Cor do grupo (aceita hsl(var(--x)) via color-mix): cheia e mais escura embaixo; com suporte, desfoca a foto sob a faixa (vidro).
+const BAND_MASK =
+  "radial-gradient(circle closest-side,transparent 71%,black 72%),conic-gradient(transparent 120deg,black 128deg,black 268deg,transparent 318deg)";
 const GLASS =
-  "[background:linear-gradient(180deg,color-mix(in_srgb,var(--c)_80%,transparent)_25%,color-mix(in_srgb,var(--c)_94%,transparent)_55%,color-mix(in_srgb,var(--c)_86%,black)_100%)] " +
-  "supports-[backdrop-filter]:[backdrop-filter:blur(var(--b))] supports-[backdrop-filter]:[-webkit-backdrop-filter:blur(var(--b))]";
+  "[background:linear-gradient(150deg,color-mix(in_srgb,color-mix(in_srgb,var(--c)_70%,white)_67%,transparent),color-mix(in_srgb,var(--c)_88%,transparent)_55%,color-mix(in_srgb,color-mix(in_srgb,var(--c)_70%,black)_94%,transparent))] " +
+  "supports-[backdrop-filter]:[backdrop-filter:blur(var(--b))_saturate(1.4)] supports-[backdrop-filter]:[-webkit-backdrop-filter:blur(var(--b))_saturate(1.4)]";
 const TEXT_ARC = "M7.86 30.35A46.5 46.5 0 0 0 92.14 69.65";
 
 export function AvatarBadge({ src, name, alt, size = 40, badge, className }: AvatarBadgeProps) {
@@ -70,7 +64,7 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
     <span
       className={cn(
         "relative inline-block shrink-0 rounded-full border-solid border-background bg-background",
-        badge && (showText ? "shadow-lg" : "shadow-sm"),
+        badge && (showText ? "shadow-[0_2px_10px_rgba(15,23,42,0.18)]" : "shadow-sm"),
         className,
       )}
       style={{ width: size, height: size, borderWidth: border }}
@@ -89,13 +83,11 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
           style={
             {
               "--c": badge.color,
-              "--b": `${(size * 0.035).toFixed(1)}px`,
-              maskImage: `${BAND_MASK}, ${ENDS_FADE}`,
-              WebkitMaskImage: `${BAND_MASK}, ${ENDS_FADE}`,
+              "--b": `${(size * 0.044).toFixed(1)}px`,
+              maskImage: BAND_MASK,
+              WebkitMaskImage: BAND_MASK,
               maskComposite: "intersect",
               WebkitMaskComposite: "source-in",
-              maskSize: "100% 100%",
-              WebkitMaskSize: "100% 100%",
             } as React.CSSProperties
           }
         />
