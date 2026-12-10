@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.26.0 — `ColorPicker` com hexadecimal; `AvatarBadge` e `BadgeIcon` (selo de grupo)
+
+Lançada em 10/12/2026. Nenhuma API muda; componentes novos na camada `platform/`.
+
+- **`ColorPicker`** (`@hywork/ui/platform`): paleta de amostras (radios) + campo hexadecimal
+  `#RRGGBB` com validação e prévia (HCK-501, cor do selo dos Grupos). Props `value`, `onChange`,
+  `swatches`, e as opcionais `label`, `hexLabel`, `invalidMessage`, `disabled`, `error`. Exporta
+  também `normalizeHex`. **Pendente de aprovação visual da PO.**
+- **`AvatarBadge` + `BadgeIcon`** (`@hywork/ui/platform`): foto com moldura de selo em meia-lua e
+  texto curvo a partir de 64px (abaixo, só o anel), e o ícone pequeno na cor do selo para ficar ao
+  lado de um nome, com tooltip (HCK-501). **Pendente de aprovação visual da PO.**
+
 ## 0.25.0 — `SettingRow`: linha de configuração com liga/desliga; cor do `RichTextEditor`
 
 Lançada em 09/12/2026. Nenhuma API muda; componente novo na camada `platform/`.
