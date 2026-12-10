@@ -13,10 +13,13 @@ describe("AvatarBadge", () => {
     // faixa de vidro: camada com a cor do selo (via var, aceita hsl(var())) recortada na meia-lua
     const glass = container.querySelector("[data-glass]") as HTMLElement;
     expect(glass.style.getPropertyValue("--c")).toBe("#e0207a");
-    expect(glass.style.getPropertyValue("--b")).toBe("2.2px");
-    expect(glass.className).toContain("backdrop-filter:blur(var(--b))");
-    // realce claro na borda interna da meia-lua
-    expect(container.querySelector("path[fill-rule='evenodd']")?.getAttribute("stroke")).toBe("white");
+    expect(glass.style.getPropertyValue("--b")).toBe("2.8px");
+    expect(glass.className).toContain("backdrop-filter:blur(var(--b))_saturate(1.4)");
+    // faixa do protótipo (largura constante, pontas cortadas) na máscara; sem anel colorido na borda
+    expect(glass.style.maskImage).toContain("transparent 71%");
+    expect(container.querySelector("circle")).toBeNull();
+    // texto com sombra, como no protótipo
+    expect(container.querySelector("text")?.getAttribute("filter")).toMatch(/^url\(#.+-s\)$/);
   });
 
   it("abaixo de 64px fica só o anel, sem texto curvo", () => {
@@ -27,7 +30,7 @@ describe("AvatarBadge", () => {
   });
 
   it("texto longo encolhe a letra para caber na faixa", () => {
-    expect(badgeTextSize("Lider")).toBe(9);
+    expect(badgeTextSize("Lider")).toBe(8);
     expect(badgeTextSize("Colaboradora")).toBeLessThan(badgeTextSize("Embaixador"));
   });
 
