@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.3 — faixa do selo medida no protótipo
+
+Lançada em 10/12/2026. Nenhuma API muda.
+
+- **`AvatarBadge`**: a faixa segue a geometria medida no protótipo da PO (HCK-503): largura
+  constante (28% do raio) das 4h às 10h30, com as pontas que se dissolvem na foto (vidro) e
+  cor cheia que escurece embaixo. Sem anel colorido na borda; anel branco de ~3% do
+  diâmetro, sombra maior e texto com sombra, mais espaçado. O anel pequeno (< 64px) não muda.
+
 ## 0.26.2 — selo do `AvatarBadge` com efeito vidro
 
 Lançada em 10/12/2026. Nenhuma API muda.

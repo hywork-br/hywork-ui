@@ -38,38 +38,39 @@ export interface AvatarBadgeProps {
  * Foto circular com moldura de selo (visual do selo: decisão da PO, protótipo
  * HCK-503; o texto é branco por ser escrito sobre a cor escolhida).
  */
-/** Letra do texto curvo: cabe na faixa de ~120° até 12 caracteres. */
+/** Letra do texto curvo: cabe na faixa de ~105° até 12 caracteres. */
 export function badgeTextSize(text: string): number {
-  return Math.min(9, (80 / Math.max(text.length, 1) - 1.8) / 0.7);
+  return Math.min(8, (84 / Math.max(text.length, 1) - 2.8) / 0.68);
 }
 
 /*
- * Geometria do protótipo (HCK-503): a foto é um círculo de mesmo raio deslocado
- * 16 unidades para cima e à direita, então a faixa é mais grossa às 7h e some
- * às 10h e às 4h. A ponta de cima esmaece; o texto acompanha a faixa.
+ * Geometria medida no protótipo (HCK-503): faixa de largura constante (raio 35,8 a 50) das 4h
+ * às 10h30, com as pontas cortadas por um círculo maior no alto à direita; a ponta de cima
+ * esmaece no gradiente. O texto corre no meio da faixa, centrado pouco à esquerda das 6h.
  */
-const CRESCENT =
-  "M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM8 36.14a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z";
-// Máscara da faixa de vidro: a mesma meia-lua, escalável (o círculo externo recorta via rounded-full).
-const CRESCENT_MASK = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill-rule='evenodd' d='${CRESCENT}'/></svg>`,
+const BAND =
+  "M93.29 75.02A50 50 0 1 1 8.54 22.05A78.5 78.5 0 0 0 16.15 38.35A35.8 35.8 0 0 0 75.31 75.32A78.5 78.5 0 0 0 93.29 75.02Z";
+const BAND_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${BAND}'/></svg>`,
 )}")`;
-// Vidro: cor do grupo translúcida, mais forte embaixo (aceita hsl(var(--x)) via color-mix); sem backdrop-filter a cor fica quase opaca.
+// Pontas que se dissolvem na foto, como no protótipo: o ângulo (0 = 12h) esvai a faixa às 4h e às 10h30.
+const ENDS_FADE = "conic-gradient(from 0deg,transparent 108deg,black 140deg,black 270deg,transparent 325deg)";
+// Cor do grupo (aceita hsl(var(--x)) via color-mix): cheia e mais escura embaixo; com suporte, desfoca a foto sob a faixa (vidro).
 const GLASS =
-  "[background:linear-gradient(167deg,color-mix(in_srgb,var(--c)_92%,transparent)_20%,color-mix(in_srgb,var(--c)_92%,transparent)_55%)] " +
-  "supports-[backdrop-filter]:[background:linear-gradient(167deg,color-mix(in_srgb,var(--c)_35%,transparent)_20%,color-mix(in_srgb,var(--c)_72%,transparent)_55%)] " +
+  "[background:linear-gradient(180deg,color-mix(in_srgb,var(--c)_80%,transparent)_25%,color-mix(in_srgb,var(--c)_94%,transparent)_55%,color-mix(in_srgb,var(--c)_86%,black)_100%)] " +
   "supports-[backdrop-filter]:[backdrop-filter:blur(var(--b))] supports-[backdrop-filter]:[-webkit-backdrop-filter:blur(var(--b))]";
-const TEXT_ARC = "M11.03 27.5A45 45 0 0 0 88.97 72.5";
+const TEXT_ARC = "M7.86 30.35A46.5 46.5 0 0 0 92.14 69.65";
 
 export function AvatarBadge({ src, name, alt, size = 40, badge, className }: AvatarBadgeProps) {
   const id = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const showText = !!badge && size >= AVATAR_BADGE_TEXT_MIN_SIZE;
-  const border = badge ? (size >= 96 ? 3 : 2) : 0;
+  // Anel branco do protótipo: ~3% do diâmetro com texto.
+  const border = !badge ? 0 : showText ? Math.max(3, Math.round(size * 0.031)) : 2;
   return (
     <span
       className={cn(
         "relative inline-block shrink-0 rounded-full border-solid border-background bg-background",
-        badge && (showText ? "shadow-md" : "shadow-sm"),
+        badge && (showText ? "shadow-lg" : "shadow-sm"),
         className,
       )}
       style={{ width: size, height: size, borderWidth: border }}
@@ -89,8 +90,10 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
             {
               "--c": badge.color,
               "--b": `${(size * 0.035).toFixed(1)}px`,
-              maskImage: CRESCENT_MASK,
-              WebkitMaskImage: CRESCENT_MASK,
+              maskImage: `${BAND_MASK}, ${ENDS_FADE}`,
+              WebkitMaskImage: `${BAND_MASK}, ${ENDS_FADE}`,
+              maskComposite: "intersect",
+              WebkitMaskComposite: "source-in",
               maskSize: "100% 100%",
               WebkitMaskSize: "100% 100%",
             } as React.CSSProperties
@@ -103,14 +106,19 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
             {showText ? (
               <>
                 <defs>
-                  <clipPath id={`${id}-c`}>
-                    <circle cx="50" cy="50" r="50" />
-                  </clipPath>
+                  <filter id={`${id}-s`} x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="0.5" stdDeviation="0.5" floodOpacity="0.35" />
+                  </filter>
                 </defs>
-                <circle cx="50" cy="50" r="49.4" strokeWidth="1.2" style={{ stroke: badge.color }} />
-                <path d={CRESCENT} fillRule="evenodd" clipPath={`url(#${id}-c)`} stroke="white" strokeOpacity="0.5" strokeWidth="1.2" />
                 <path id={`${id}-t`} d={TEXT_ARC} />
-                <text fill="white" fontSize={badgeTextSize(badge.text)} fontWeight="700" letterSpacing="1.8" textAnchor="middle">
+                <text
+                  fill="white"
+                  fontSize={badgeTextSize(badge.text)}
+                  fontWeight="700"
+                  letterSpacing="2.8"
+                  textAnchor="middle"
+                  filter={`url(#${id}-s)`}
+                >
                   <textPath href={`#${id}-t`} startOffset="50%">{badge.text.toUpperCase()}</textPath>
                 </text>
               </>
