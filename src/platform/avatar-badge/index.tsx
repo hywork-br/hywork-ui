@@ -38,16 +38,34 @@ export interface AvatarBadgeProps {
  * Foto circular com moldura de selo (visual do selo: decisão da PO, protótipo
  * HCK-503; o texto é branco por ser escrito sobre a cor escolhida).
  */
+/** Letra do texto curvo: cabe na faixa de ~120° até 12 caracteres. */
+export function badgeTextSize(text: string): number {
+  return Math.min(9, (80 / Math.max(text.length, 1) - 1.8) / 0.7);
+}
+
+/*
+ * Geometria do protótipo (HCK-503): a foto é um círculo de mesmo raio deslocado
+ * 16 unidades para cima e à direita, então a faixa é mais grossa às 7h e some
+ * às 10h e às 4h. A ponta de cima esmaece; o texto acompanha a faixa.
+ */
+const CRESCENT =
+  "M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0ZM8 36.14a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z";
+const TEXT_ARC = "M11.03 27.5A45 45 0 0 0 88.97 72.5";
+
 export function AvatarBadge({ src, name, alt, size = 40, badge, className }: AvatarBadgeProps) {
-  const id = React.useId();
+  const id = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const showText = !!badge && size >= AVATAR_BADGE_TEXT_MIN_SIZE;
   const border = badge ? (size >= 96 ? 3 : 2) : 0;
   return (
     <span
-      className={cn("relative inline-block shrink-0 rounded-full border-solid border-background bg-background", badge && "shadow-sm", className)}
+      className={cn(
+        "relative inline-block shrink-0 rounded-full border-solid border-background bg-background",
+        badge && (showText ? "shadow-md" : "shadow-sm"),
+        className,
+      )}
       style={{ width: size, height: size, borderWidth: border }}
     >
-      <Avatar className="h-full w-full" style={showText ? { clipPath: "circle(52.93% at 50% 30%)" } : undefined}>
+      <Avatar className="h-full w-full">
         <AvatarImage src={src} alt={alt ?? name} />
         <AvatarFallback className="font-semibold" style={{ fontSize: size * 0.36 }}>
           {initials(name)}
@@ -58,11 +76,19 @@ export function AvatarBadge({ src, name, alt, size = 40, badge, className }: Ava
           <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full" fill="none">
             {showText ? (
               <>
-                {/* meia-lua: círculo externo menos o da foto, deslocado 20 para cima;
-                    os dois se cruzam em (1,50) e (99,50), onde a faixa some */}
-                <path d="M 1 50 A 49 49 0 0 0 99 50 A 52.93 52.93 0 0 1 1 50 Z" style={{ fill: badge.color }} />
-                <path id={`${id}-t`} d="M 5 50 A 45 45 0 0 0 95 50" />
-                <text fill="white" fontSize="9" fontWeight="700" letterSpacing="2" textAnchor="middle">
+                <defs>
+                  <clipPath id={`${id}-c`}>
+                    <circle cx="50" cy="50" r="50" />
+                  </clipPath>
+                  <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1="5" y1="25" x2="12" y2="55">
+                    <stop offset="0" style={{ stopColor: badge.color, stopOpacity: 0.3 }} />
+                    <stop offset="1" style={{ stopColor: badge.color }} />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="49.4" strokeWidth="1.2" style={{ stroke: badge.color }} />
+                <path d={CRESCENT} fillRule="evenodd" clipPath={`url(#${id}-c)`} fill={`url(#${id}-g)`} />
+                <path id={`${id}-t`} d={TEXT_ARC} />
+                <text fill="white" fontSize={badgeTextSize(badge.text)} fontWeight="700" letterSpacing="1.8" textAnchor="middle">
                   <textPath href={`#${id}-t`} startOffset="50%">{badge.text.toUpperCase()}</textPath>
                 </text>
               </>
