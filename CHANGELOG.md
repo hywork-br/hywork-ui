@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.26.2 — selo do `AvatarBadge` com efeito vidro
+
+Lançada em 10/12/2026. Nenhuma API muda.
+
+- **`AvatarBadge`**: a faixa do selo é de vidro fosco, como no protótipo (HCK-503): a foto aparece
+  borrada e tingida pela cor do selo (translúcida, mais forte embaixo), com realce claro na borda
+  interna. Sem `backdrop-filter` a faixa fica quase opaca. O anel pequeno (< 64px) não muda.
+
 ## 0.26.1 — `AvatarBadge` com a meia-lua do protótipo
 
 Lançada em 10/12/2026. Nenhuma API muda.
