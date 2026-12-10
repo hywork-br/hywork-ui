@@ -33,3 +33,5 @@ export * from "./select-all-row";
 export * from "./setting-row";
 export * from "./color-picker";
 export * from "./avatar-badge";
+export * from "./tree-select";
+export * from "./icon-radio-group";
