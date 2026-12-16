@@ -34,11 +34,11 @@ npm (`private: true`); o release por tag gera o tarball como asset do GitHub.
 > **A estrutura abaixo já existe.** As primitivas estão em `src/core/`, uma
 > pasta por componente: as 28 derivadas do Platform e as nativas listadas em
 > `nativeNames` (`scripts/derive-platform.mjs`). Os padrões do admin estão em
-> `src/platform/`; `src/builder/` está criada e vazia —
+> `src/platform/` e os da intranet em `src/builder/` —
 > ver [PLANO_DESIGN_SYSTEM.md](PLANO_DESIGN_SYSTEM.md).
 >
-> **O Builder ainda não consome o pacote.** A camada existe e está preparada,
-> mas a migração dele é uma rodada posterior.
+> Em `src/builder/`, o componente tem o mesmo nome e a mesma API do core ou do platform;
+> só o visual é o que a PO escolheu para o portal (HCK-137).
 
 ```
 src/
@@ -65,6 +65,11 @@ src/
 │   ├── rating-scale/      📋  escala de resposta 1–N com rótulos — lançado na 0.13.0; `labelDisplay` (rótulo embaixo, escala de 1 a 10, HCK-235) na 0.16.0 — aval da PO pendente
 │   ├── radio-group/       ✅  setas mudam e marcam, também na tecla rápida
 │   ├── checkbox/          ✅  estado misto preenchido, com traço no lugar do ✓ (Rick, 03/11/2026, HCK-258) — derivada: a troca vive em `scripts/derive-platform.mjs`
+│   ├── item-card/         ✅  substitui 21 implementações; 📋 `orientation="vertical"` — coluna centralizada para grade, mídia em 108px, ações no pé (HCK-308) — aval da PO pendente; na forma horizontal, ações no pé alinhadas entre os cards da grade (16/10) — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── choice-card/       📋  cartão de escolha (rádio): título, descrição, `meta`, `aside`, `icon`; estados pelo próprio rádio — HCK-390, aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── stat-card/         📋  cartão de indicador; `iconTone`, `tone="highlight"`, `valueDetail` e `progress` na 0.16.0 (HCK-255, HCK-259); cabeçalho de 2 linhas com ícone na 0.16.1 — aguarda aval da PO — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── file-thumbnail/    📋  arquivo como miniatura clicável: imagem ou ícone do tipo, nome e tamanho; `src` opcional para URL que chega depois, imagem que falha cai no ícone — HCK-360, aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── podium/            📋  pódio 2º-1º-3º (1º em `primary`, com coroa), avatar com iniciais — HCK-382 (Rewards), aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
 │   └── …                  demais primitivas — todas com story
 │
 ├── platform/              Padrões do admin (hywork-plataform)
@@ -77,7 +82,6 @@ src/
 │   ├── icon-radio-group/  📋  `IconRadioGroup`: escolha única só com ícones (radios nativos com nome acessível e tooltip) — HCK-501, aval da PO pendente
 │   ├── color-picker/      📋  `ColorPicker`: amostras (radios redondos, a escolhida com anel) + campo hexadecimal com prévia; aceita com/sem `#`, normaliza `#rrggbb`, hex inválido mostra erro e não chama `onChange` — HCK-501, aval da PO pendente
 │   ├── avatar-badge/      📋  `AvatarBadge` (foto com moldura de selo: faixa colorida na metade inferior com texto curvo em maiúsculas, a partir de 64px; abaixo, só o anel) + `BadgeIcon` (círculo de 16px com ícone e tooltip, ao lado do nome) — decisão visual da PO, protótipo HCK-503; HCK-501, aval pendente
-│   ├── item-card/         ✅  substitui 21 implementações; 📋 `orientation="vertical"` — coluna centralizada para grade, mídia em 108px, ações no pé (HCK-308) — aval da PO pendente; na forma horizontal, ações no pé alinhadas entre os cards da grade (16/10)
 │   ├── banner/            📋  faixa de destaque, voz da Hywork — aguarda aval da PO
 │   ├── promo-card/        📋  card de convite em pé (Descubra, pé do menu) — aguarda aval da PO
 │   ├── list-pagination/   ✅  substitui 3
@@ -87,20 +91,24 @@ src/
 │   ├── row-actions/       ✅  substitui botões soltos em 15 telas
 │   ├── upload-area/       ✅
 │   ├── stepper/           📋  trilha de passos de wizard — aguarda aval da PO
-│   ├── choice-card/       📋  cartão de escolha (rádio): título, descrição, `meta`, `aside`, `icon`; estados pelo próprio rádio — HCK-390, aval da PO pendente
-│   ├── stat-card/         📋  cartão de indicador; `iconTone`, `tone="highlight"`, `valueDetail` e `progress` na 0.16.0 (HCK-255, HCK-259); cabeçalho de 2 linhas com ícone na 0.16.1 — aguarda aval da PO
 │   ├── bar-list/          📋  lista de barras proporcionais — lançado na 0.13.0; `marker`, `markerLabel` e `tone` por item na 0.16.0 (HCK-259) — aval da PO pendente
 │   ├── description-list/  📋  lista de leitura rótulo/valor (`<dl>`), 1 a 3 colunas com `span`, "—" no valor vazio — HCK-308; rótulo em peso normal e cor secundária, valor semibold (aval da PO, 03/11/2026, HCK-360); o resto do visual, aval da PO pendente
-│   ├── file-thumbnail/    📋  arquivo como miniatura clicável: imagem ou ícone do tipo, nome e tamanho; `src` opcional para URL que chega depois, imagem que falha cai no ícone — HCK-360, aval da PO pendente
 │   ├── search-combobox/   📋  busca com sugestões: o `SearchInput` com uma lista abaixo (combobox/listbox), itens filtrados e desenhados pela tela; ↑/↓, Enter, Esc fecha só a lista — HCK-435, aval da PO pendente
 │   ├── contained-sheet/   📋  painel que abre dentro do elemento, sem portal: ao lado (até 480px, não modal, sem fundo, o resto clicável) ou embaixo (modal, fundo só no elemento, alça, preso ao pé da tela); o `Sheet` não muda — HCK-435, aval da PO pendente
-│   ├── podium/            📋  pódio 2º-1º-3º (1º em `primary`, com coroa), avatar com iniciais — HCK-382 (Rewards), aval da PO pendente
 │   ├── timeline/          📋  histórico em `<ol>` com ponto por tom — HCK-382, aval da PO pendente
 │   ├── image-picker/      📋  galeria + envio próprio com prévia, valida tipo/tamanho, `max` 1 substitui (usa `UploadArea` e `FileThumbnail`) — HCK-382, aval da PO pendente
 │   ├── sortable-list/     📋  lista reordenável por botões e Alt+↑/↓, anúncio aria-live, sem arrastar — HCK-382, aval da PO pendente
 │   └── …                  multi-select, icon-select, rich-text-editor
 │
-├── builder/               Padrões da intranet (hw-cloud-builder)
+├── builder/               Padrões da intranet (hw-cloud-builder), escolhas da PO na HCK-137
+│   ├── button · badge · counter · date-picker · multi-select · progress · upload-area
+│   ├── search-input · filter-bar · table · row-list · list-pagination · icon-radio-group
+│   ├── empty-state · skeleton · error-state · page-title · breadcrumb · back-button · tabs · area-menu
+│   ├── dialog (`compact`: aviso curto) · sheet · dropdown-menu · toast · alert · accordion
+│   ├── confirmacao-destrutiva · row-actions
+│   ├── card · block-frame · block-header · avatar · carousel · news-card · cover-card · document-card
+│   ├── person-row · recognition-card · event-card · like-button · comment · reactions-list
+│   └── image-with-fallback · image-viewer · date-format (`formatDateTime`)
 │
 ├── charts/                Gráficos — entrada própria, @hywork/ui/charts (D1-23, DHO)
 │   ├── chart-frame/       📋  moldura: título, base, "Como é calculado", rodapé, vazio — lançado na 0.13.0, aval da PO pendente
@@ -119,7 +127,8 @@ src/
 │
 ├── blocks/
 │   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults — puro, sem React
-│   └── standards.ts       o padrão de cada bloco e os padrões antigos (vazio na 0.27.0)
+│   ├── standards.ts       a lista dos 55 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
+│   └── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, withAlpha — a cor do cliente como valor
 │
 ├── platform.ts            entrada pública → core + platform
 ├── builder.ts             entrada pública → core + builder
