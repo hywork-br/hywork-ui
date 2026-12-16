@@ -22,7 +22,8 @@ const FUNDO = 0.15;
 function categoryStyle(color: string): React.CSSProperties | undefined {
   const rgb = parseHex(color);
   if (!rgb) return undefined;
-  const fundo = rgbToHsl(rgb.map((c) => Math.round(255 * (1 - FUNDO) + c * FUNDO)) as typeof rgb);
+  const mix = (c: number) => Math.round(255 * (1 - FUNDO) + c * FUNDO);
+  const fundo = rgbToHsl([mix(rgb[0]), mix(rgb[1]), mix(rgb[2])]);
   const [h, s, l] = rgbToHsl(rgb);
   let luz = l;
   while (luz > 0 && contrastRatio([h, s, luz], fundo) < AA_CONTRAST) luz -= 1;

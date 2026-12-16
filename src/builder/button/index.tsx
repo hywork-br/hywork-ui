@@ -17,8 +17,12 @@ import { cn } from "../../lib/cn";
 const portalClasses = ({ variant, size }: Pick<ButtonProps, "variant" | "size">) =>
   cn(size === "icon" ? "h-8 w-8 rounded" : "rounded-lg", variant === "outline" && "font-semibold");
 
-const buttonVariants = (props: Parameters<typeof coreButtonVariants>[0] = {}) =>
-  coreButtonVariants({ ...props, className: cn(portalClasses(props), props.className) });
+const buttonVariants = ({
+  className,
+  variant,
+  size,
+}: Pick<ButtonProps, "className" | "variant" | "size"> = {}) =>
+  cn(coreButtonVariants({ variant, size }), portalClasses({ variant, size }), className);
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, ...props }, ref) => (
   <CoreButton ref={ref} variant={variant} size={size} className={cn(portalClasses({ variant, size }), className)} {...props} />

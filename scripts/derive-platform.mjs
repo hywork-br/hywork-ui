@@ -53,7 +53,7 @@ export const componentNames = 'accordion alert-dialog alert avatar badge breadcr
  * DHO, `progress-ring` com a Etapa 2 do DHO (HCK-255) e `rating-scale` com o
  * formulário de avaliação do DHO.
  */
-export const nativeNames = ['brand-theme', 'carousel', 'command', 'date-picker', 'file-thumbnail', 'form', 'form-message', 'item-card', 'podium', 'progress-ring', 'rating-scale', 'search-input', 'spinner', 'stat-card', 'toast'];
+export const nativeNames = ['brand-theme', 'carousel', 'choice-card', 'command', 'date-picker', 'file-thumbnail', 'form', 'form-message', 'item-card', 'podium', 'progress-ring', 'rating-scale', 'search-input', 'spinner', 'stat-card', 'toast'];
 
 /** Tudo o que o barrel do core exporta, em ordem alfabética. */
 export const coreNames = [...componentNames, ...nativeNames].sort((a, b) => a.localeCompare(b));

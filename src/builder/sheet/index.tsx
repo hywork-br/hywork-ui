@@ -13,10 +13,9 @@ import {
  * Painel lateral do portal (HCK-137, escolha da PO "C": à direita, título maior).
  * Mesma API do `Sheet` do core; muda a largura (480), a divisória, a sombra e o título.
  */
-const SheetContent = React.forwardRef<
-  React.ElementRef<typeof CoreSheetContent>,
-  React.ComponentPropsWithoutRef<typeof CoreSheetContent>
->(({ className, side = "right", ...props }, ref) => (
+export interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof CoreSheetContent> {}
+
+const SheetContent = React.forwardRef<React.ElementRef<typeof CoreSheetContent>, SheetContentProps>(({ className, side = "right", ...props }, ref) => (
   <CoreSheetContent
     ref={ref}
     side={side}
