@@ -10,7 +10,7 @@ describe("ListPagination do portal", () => {
   it("mostra o intervalo e a página atual", () => {
     render(<ListPagination {...base} page={2} itemLabel="registros" />);
     expect(screen.getByText("21–40 de 143 registros")).toBeInTheDocument();
-    expect(screen.getByText("2 / 8")).toHaveClass("rounded-lg", "bg-slate-50", "px-3", "py-1", "text-xs", "font-bold", "text-slate-700");
+    expect(screen.getByText("2 / 8")).toHaveClass("rounded-md", "bg-slate-50", "px-3", "py-1", "text-xs", "font-bold", "text-slate-700");
   });
 
   it("limita o intervalo ao total na última página", () => {
@@ -21,7 +21,7 @@ describe("ListPagination do portal", () => {
   it("os botões têm texto e a barra segue a amostra", () => {
     const { container } = render(<ListPagination {...base} page={1} />);
     expect(container.firstElementChild).toHaveClass("border-t", "border-slate-100", "px-5", "py-4", "sm:flex-row", "sm:justify-between");
-    expect(screen.getByRole("button", { name: "Anterior" })).toHaveClass("h-8", "rounded-lg", "px-3", "text-xs", "border-input");
+    expect(screen.getByRole("button", { name: "Anterior" })).toHaveClass("h-8", "rounded-md", "px-3", "text-xs", "border-input");
     expect(screen.getByRole("button", { name: "Próxima" })).toBeEnabled();
   });
 

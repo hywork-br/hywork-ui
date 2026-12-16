@@ -36,7 +36,7 @@ describe("Table do portal", () => {
 
   it("desenha a caixa, o cabeçalho e as linhas da amostra", () => {
     const { container } = render(tabela);
-    expect(container.firstElementChild).toHaveClass("rounded-xl", "border", "border-slate-100", "bg-white", "overflow-x-auto");
+    expect(container.firstElementChild).toHaveClass("rounded-lg", "border", "border-slate-100", "bg-white", "overflow-x-auto");
     expect(container.querySelector("thead")).toHaveClass("bg-slate-50");
     expect(container.querySelector("tbody")).toHaveClass("divide-slate-100");
     expect(screen.getByRole("columnheader", { name: "Data" })).toHaveClass("px-4", "py-4", "text-xs", "font-semibold", "text-slate-500");

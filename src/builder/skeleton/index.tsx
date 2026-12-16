@@ -9,7 +9,7 @@ import { cn } from "../../lib/cn";
  * vêm de quem usa (`className="h-24"`).
  */
 function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <CoreSkeleton className={cn("rounded-lg border border-hw-skeleton-border bg-slate-50", className)} {...props} />;
+  return <CoreSkeleton className={cn("rounded-md border border-hw-skeleton-border bg-slate-50", className)} {...props} />;
 }
 
 export { Skeleton };

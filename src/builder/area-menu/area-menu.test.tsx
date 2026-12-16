@@ -38,7 +38,7 @@ describe("AreaMenu do portal", () => {
   it("segue a medida da amostra", () => {
     render(menu());
     expect(screen.getByRole("button", { name: "Mural" })).toHaveClass(
-      "flex", "min-h-11", "w-full", "items-center", "gap-3", "rounded-md", "py-2", "pl-4", "pr-3", "text-left", "text-sm", "font-semibold", "leading-tight",
+      "flex", "min-h-11", "w-full", "items-center", "gap-3", "rounded", "py-2", "pl-4", "pr-3", "text-left", "text-sm", "font-semibold", "leading-tight",
     );
   });
 

@@ -55,21 +55,21 @@ const ListPagination = React.forwardRef<HTMLDivElement, ListPaginationProps>(
             <Button
               type="button"
               variant="outline"
-              className="h-8 rounded-lg px-3 text-xs"
+              className="h-8 rounded-md px-3 text-xs"
               disabled={disabled || !temAnterior}
               onClick={() => onPageChange(paginaAtual - 1)}
             >
               Anterior
             </Button>
             {contada && (
-              <span className="rounded-lg bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">
+              <span className="rounded-md bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">
                 {paginaAtual} / {totalPaginas}
               </span>
             )}
             <Button
               type="button"
               variant="outline"
-              className="h-8 rounded-lg px-3 text-xs"
+              className="h-8 rounded-md px-3 text-xs"
               disabled={disabled || !temProxima}
               onClick={() => onPageChange(paginaAtual + 1)}
             >

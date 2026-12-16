@@ -8,7 +8,7 @@ describe("Skeleton do portal", () => {
   it("é um bloco claro com borda que pulsa e respeita movimento reduzido", () => {
     const { container } = render(<Skeleton className="h-24" />);
     expect(container.firstElementChild).toHaveClass(
-      "h-24", "animate-pulse", "motion-reduce:!animate-none", "rounded-lg", "border", "border-hw-skeleton-border", "bg-slate-50",
+      "h-24", "animate-pulse", "motion-reduce:!animate-none", "rounded-md", "border", "border-hw-skeleton-border", "bg-slate-50",
     );
     expect(container.firstElementChild).not.toHaveClass("bg-hw-skeleton");
   });

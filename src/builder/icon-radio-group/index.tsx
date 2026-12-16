@@ -18,7 +18,7 @@ export function IconRadioGroup({ value, onChange, options, label, disabled, clas
     <div role="radiogroup" aria-labelledby={label ? `${id}-label` : undefined} className={cn("space-y-2", className)}>
       {label && <Label id={`${id}-label`}>{label}</Label>}
       <TooltipProvider>
-        <div className="flex h-10 w-fit shrink-0 items-center gap-1 rounded-xl bg-gray-100 p-1">
+        <div className="flex h-10 w-fit shrink-0 items-center gap-1 rounded-lg bg-gray-100 p-1">
           {options.map((o) => (
             <Tooltip key={o.value}>
               <TooltipTrigger asChild>
@@ -35,7 +35,7 @@ export function IconRadioGroup({ value, onChange, options, label, disabled, clas
                   />
                   <span
                     aria-hidden
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors motion-reduce:!transition-none hover:text-gray-900 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-primary-ink [&>svg]:h-4 [&>svg]:w-4"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 transition-colors motion-reduce:!transition-none hover:text-gray-900 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-primary-ink [&>svg]:h-4 [&>svg]:w-4"
                   >
                     {o.icon}
                   </span>

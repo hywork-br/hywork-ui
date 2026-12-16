@@ -8,7 +8,7 @@ describe("EmptyState do portal", () => {
   it("é a caixa com borda da amostra", () => {
     const { container } = render(<EmptyState title="Nenhum álbum encontrado" />);
     expect(container.firstElementChild).toHaveClass(
-      "min-h-[190px]", "rounded-2xl", "border", "border-slate-200", "bg-white", "px-6", "py-10", "text-center",
+      "min-h-[190px]", "rounded-xl", "border", "border-slate-200", "bg-white", "px-6", "py-10", "text-center",
     );
     expect(screen.getByText("Nenhum álbum encontrado")).toHaveClass("text-sm", "font-bold", "text-slate-800");
   });

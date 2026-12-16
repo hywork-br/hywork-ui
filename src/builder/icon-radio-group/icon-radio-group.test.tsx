@@ -21,9 +21,9 @@ describe("IconRadioGroup do portal", () => {
 
   it("desenha o trilho cinza e o escolhido em branco com sombra", () => {
     const { container } = render(<IconRadioGroup value="grade" onChange={() => undefined} options={options} />);
-    expect(container.querySelector(".bg-gray-100")).toHaveClass("h-10", "gap-1", "rounded-xl", "p-1");
+    expect(container.querySelector(".bg-gray-100")).toHaveClass("h-10", "gap-1", "rounded-lg", "p-1");
     const botao = screen.getByRole("radio", { name: "Grade" }).nextElementSibling;
-    expect(botao).toHaveClass("h-8", "w-8", "rounded-lg", "text-gray-500", "peer-checked:bg-white", "peer-checked:text-gray-900", "peer-checked:shadow-sm");
+    expect(botao).toHaveClass("h-8", "w-8", "rounded-md", "text-gray-500", "peer-checked:bg-white", "peer-checked:text-gray-900", "peer-checked:shadow-sm");
   });
 
   it("devolve o valor escolhido", async () => {

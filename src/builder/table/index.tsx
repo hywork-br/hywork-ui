@@ -32,7 +32,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
     <CoreTable
       ref={ref}
       striped={striped}
-      wrapperClassName={cn("rounded-xl border border-slate-100 bg-white", wrapperClassName)}
+      wrapperClassName={cn("rounded-lg border border-slate-100 bg-white", wrapperClassName)}
       className={cn("rounded-none border-0", className)}
       {...props}
     />

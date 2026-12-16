@@ -59,7 +59,7 @@ const AreaMenuItem = React.forwardRef<HTMLButtonElement, AreaMenuItemProps>(
         type={asChild ? undefined : (type ?? "button")}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex min-h-11 w-full items-center gap-3 rounded-md py-2 pl-4 pr-3 text-left text-sm font-semibold leading-tight transition-colors motion-reduce:!transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0",
+          "flex min-h-11 w-full items-center gap-3 rounded py-2 pl-4 pr-3 text-left text-sm font-semibold leading-tight transition-colors motion-reduce:!transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0",
           active ? "bg-primary-soft text-primary-soft-foreground" : "text-slate-500 hover:bg-slate-50 hover:text-slate-700",
           className,
         )}

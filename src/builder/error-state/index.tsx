@@ -18,7 +18,7 @@ const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
       <div className="flex flex-col items-center gap-4">
         {icon && (
           <div
-            className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-100/40 bg-red-50/60 text-red-400 shadow-[0_4px_12px_rgb(var(--hw-error-glow)/0.08)] backdrop-blur-sm [&>svg]:h-5 [&>svg]:w-5"
+            className="flex h-14 w-14 items-center justify-center rounded-xl border border-red-100/40 bg-red-50/60 text-red-400 shadow-[0_4px_12px_rgb(var(--hw-error-glow)/0.08)] backdrop-blur-sm [&>svg]:h-5 [&>svg]:w-5"
             aria-hidden="true"
           >
             {icon}
@@ -28,7 +28,7 @@ const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
           <p className="text-sm font-semibold text-gray-700">{title}</p>
           {description && <p className="mt-1 text-xs text-gray-400/80">{description}</p>}
         </div>
-        {action && <div className="mt-1 [&_button]:h-9 [&_button]:rounded-xl [&_button]:px-3 [&_button]:text-xs">{action}</div>}
+        {action && <div className="mt-1 [&_button]:h-9 [&_button]:rounded-lg [&_button]:px-3 [&_button]:text-xs">{action}</div>}
       </div>
     </div>
   ),

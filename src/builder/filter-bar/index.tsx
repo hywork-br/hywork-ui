@@ -62,7 +62,7 @@ const FilterBarRoot = React.forwardRef<HTMLDivElement, FilterBarProps>(
           role="search"
           aria-label={props["aria-label"] ?? "Filtros da listagem"}
           // `mb-6`: a barra sempre precede uma listagem (igual ao core).
-          className={cn("mb-6 rounded-xl border border-slate-100 bg-slate-50 p-4", className)}
+          className={cn("mb-6 rounded-lg border border-slate-100 bg-slate-50 p-4", className)}
           {...props}
         >
           <div className="grid items-end gap-4 lg:grid-cols-2 xl:grid-cols-4">
@@ -73,7 +73,7 @@ const FilterBarRoot = React.forwardRef<HTMLDivElement, FilterBarProps>(
                 variant="ghost"
                 onClick={onClear}
                 disabled={loading}
-                className="h-10 justify-self-start gap-1.5 rounded-lg"
+                className="h-10 justify-self-start gap-1.5 rounded-md"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 {clearLabel}
@@ -90,18 +90,25 @@ FilterBarRoot.displayName = "FilterBar";
 const FilterBarSearch = React.forwardRef<HTMLInputElement, FilterBarSearchProps>(
   ({ value, onChange, placeholder = "Buscar", className, ...props }, ref) => {
     const loading = useRegistroDeAtividade(value.trim() !== "", "Search");
+    const id = React.useId();
+    const label = props["aria-label"] ?? "Buscar";
     return (
-      <SearchInput
-        ref={ref}
-        value={value}
-        onChange={onChange}
-        disabled={loading}
-        placeholder={placeholder}
-        aria-label={props["aria-label"] ?? placeholder}
-        // Quem desfaz é o "Limpar" da barra.
-        clearable={false}
-        className={className}
-      />
+      <div className={cn("space-y-2", className)}>
+        <Label htmlFor={id} className={labelClasses}>
+          {label}
+        </Label>
+        <SearchInput
+          ref={ref}
+          id={id}
+          value={value}
+          onChange={onChange}
+          disabled={loading}
+          placeholder={placeholder}
+          aria-label={label}
+          // Quem desfaz é o "Limpar" da barra.
+          clearable={false}
+        />
+      </div>
     );
   },
 );
@@ -118,7 +125,7 @@ function FilterBarSelect({ label, value, onChange, options, className }: FilterB
         {label}
       </Label>
       <Select value={value} onValueChange={onChange} disabled={loading}>
-        <SelectTrigger id={id} className="h-10 w-full rounded-lg border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">
+        <SelectTrigger id={id} className="h-10 w-full rounded-md border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -153,7 +160,7 @@ function FilterBarField({ label, active, children, className }: FilterBarFieldPr
       <div
         id={id}
         aria-disabled={loading || undefined}
-        className="[&_button]:h-10 [&_button]:rounded-lg [&_input]:h-10 [&_input]:rounded-lg"
+        className="[&_button]:h-10 [&_button]:rounded-md [&_input]:h-10 [&_input]:rounded-md"
       >
         {children}
       </div>
