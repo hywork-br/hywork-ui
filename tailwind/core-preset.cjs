@@ -302,6 +302,8 @@ const config = {
         "hw-field-placeholder": "rgb(var(--hw-field-placeholder) / <alpha-value>)",
         "hw-control-track": "rgb(var(--hw-control-track) / <alpha-value>)",
         "hw-skeleton": "rgb(var(--hw-skeleton) / <alpha-value>)",
+        "hw-skeleton-border": "rgb(var(--hw-skeleton-border) / <alpha-value>)",
+        "hw-menu-group-title": "rgb(var(--hw-menu-group-title) / <alpha-value>)",
         "hw-overlay": "rgb(var(--hw-overlay) / <alpha-value>)"
       },
       "spacing": {

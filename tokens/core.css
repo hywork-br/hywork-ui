@@ -225,6 +225,13 @@
      o .dark o escurece (zinc-800). */
   --hw-skeleton: 229 231 235;
 
+  /* Portal (HCK-137): borda do bloco de carregamento (Carregamento · B, #EEF2F6),
+     título de grupo do menu lateral de área (#123043) e brilho rosado da caixa
+     de falha ao carregar (red-500, usado a 8%). */
+  --hw-skeleton-border: 238 242 246;
+  --hw-menu-group-title: 18 48 67;
+  --hw-error-glow: 239 68 68;
+
   /* Véu atrás de diálogo, folha e alerta modal — preto, usado a 80%. */
   --hw-overlay: 0 0 0;
 }
