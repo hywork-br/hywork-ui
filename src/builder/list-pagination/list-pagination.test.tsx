@@ -21,7 +21,7 @@ describe("ListPagination do portal", () => {
   it("os botões têm texto e a barra segue a amostra", () => {
     const { container } = render(<ListPagination {...base} page={1} />);
     expect(container.firstElementChild).toHaveClass("border-t", "border-slate-100", "px-5", "py-4", "sm:flex-row", "sm:justify-between");
-    expect(screen.getByRole("button", { name: "Anterior" })).toHaveClass("h-8", "rounded-md", "px-3", "text-xs", "border-input");
+    expect(screen.getByRole("button", { name: "Anterior" })).toHaveClass("h-8", "rounded-md", "px-3", "text-xs", "border-gray-200");
     expect(screen.getByRole("button", { name: "Próxima" })).toBeEnabled();
   });
 

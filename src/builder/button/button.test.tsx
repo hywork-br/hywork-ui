@@ -12,7 +12,7 @@ describe("Button do portal", () => {
 
   it("o contorno vai em negrito", () => {
     render(<Button variant="outline">Baixar</Button>);
-    expect(screen.getByRole("button")).toHaveClass("rounded-lg", "font-semibold", "border-input", "bg-background");
+    expect(screen.getByRole("button")).toHaveClass("rounded-lg", "font-semibold", "border-gray-200", "bg-background");
   });
 
   it("o botão de ícone tem 32px e raio md", () => {
