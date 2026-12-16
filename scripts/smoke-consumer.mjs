@@ -38,6 +38,8 @@ execFileSync(process.execPath,['--input-type=module','-e',`
   import { readFileSync } from 'node:fs';
   const require=createRequire(import.meta.url);
   const preset=require('@hywork/ui/tailwind/platform-preset.cjs');
+  // Os testes do portal são CommonJS e carregam esta entrada por require.
+  if (!require('@hywork/ui/blocks').resolveBlocks) throw Error('blocks must load through require');
   if (![Button,Input,Table,Dialog,Select,BrandTheme,RatingScale,BuilderRatingScale].every(Boolean)) throw Error('Missing export');
   if (![Podium,Timeline,ImagePicker,SortableList].every(Boolean)) throw Error('Missing platform export');
   if (![ChartFrame,RadarChart,GroupedBarChart,LineChart,DistributionBar,DonutChart].every(Boolean)) throw Error('Missing chart export');
