@@ -48,4 +48,11 @@ describe("NewsCard", () => {
     expect(screen.getByText(base.title)).toHaveStyle({ fontSize: "22px", color: "rgb(1, 2, 3)" });
     expect(screen.getByTestId("c")).toHaveStyle({ borderRadius: "16px" });
   });
+
+  it.each(["grid", "list"] as const)("%s sem a foto: a categoria e as etiquetas continuam", (layout) => {
+    const { container } = render(<NewsCard {...base} layout={layout} hideImage tags={<span>RH</span>} />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("Novidades")).toBeInTheDocument();
+    expect(screen.getByText("RH")).toBeInTheDocument();
+  });
 });

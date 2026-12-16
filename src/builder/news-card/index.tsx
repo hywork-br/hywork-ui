@@ -22,6 +22,10 @@ export interface NewsCardProps extends Omit<React.HTMLAttributes<HTMLElement>, "
   dateLabel?: string;
   /** Curtidas, visualizações etc., ao lado da data. */
   stats?: React.ReactNode;
+  /** Etiquetas, abaixo do resumo. */
+  tags?: React.ReactNode;
+  /** Sem a foto: a categoria passa para cima do título. */
+  hideImage?: boolean;
   href?: string;
   onOpen?: () => void;
 }
@@ -29,7 +33,7 @@ export interface NewsCardProps extends Omit<React.HTMLAttributes<HTMLElement>, "
 /** Notícia em duas formas: capa grande (`grid`) e lista (`list`). */
 const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
   (
-    { layout = "grid", title, excerpt, category, imageUrl, dateLabel, stats, href, onOpen, classNames, styles, className, style, ...props },
+    { layout = "grid", title, excerpt, category, imageUrl, dateLabel, stats, tags, hideImage = false, href, onOpen, classNames, styles, className, style, ...props },
     ref,
   ) => {
     const clickable = !!href || !!onOpen;
@@ -52,6 +56,12 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
       </StretchedAction>
     );
 
+    const plainCategory = category && (
+      <span className={cn("block text-xs font-medium text-primary-ink", classNames?.category)} style={styles?.category}>
+        {category}
+      </span>
+    );
+
     if (list) {
       return (
         <article
@@ -60,24 +70,23 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
           style={{ ...style, ...styles?.root }}
           {...props}
         >
-          <div
-            className={cn("relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-sm", classNames?.image)}
-            style={styles?.image}
-          >
-            <ImageWithFallback src={imageUrl} alt="" className="absolute inset-0" />
-          </div>
+          {!hideImage && (
+            <div
+              className={cn("relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-sm", classNames?.image)}
+              style={styles?.image}
+            >
+              <ImageWithFallback src={imageUrl} alt="" className="absolute inset-0" />
+            </div>
+          )}
           <div className="min-w-0 flex-1">
-            {category && (
-              <span className={cn("block text-xs font-medium text-primary-ink", classNames?.category)} style={styles?.category}>
-                {category}
-              </span>
-            )}
+            {plainCategory}
             {titleNode}
             {excerpt && (
               <p className={cn("mt-1 line-clamp-2 text-sm text-gray-700", classNames?.excerpt)} style={styles?.excerpt}>
                 {excerpt}
               </p>
             )}
+            {tags && <div className="mt-2 flex flex-wrap gap-1">{tags}</div>}
             {(date || stats) && (
               <div className="mt-2 flex items-center gap-4 text-xs text-gray-700">
                 {date}
@@ -102,26 +111,30 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
         style={{ ...style, ...styles?.root }}
         {...props}
       >
-        <div className={cn("relative h-[200px] w-full overflow-hidden", classNames?.image)} style={styles?.image}>
-          <ImageWithFallback src={imageUrl} alt="" className="absolute inset-0" />
-          {category && (
-            <div className="absolute left-3 top-3">
-              <span
-                className={cn("rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-primary-ink", classNames?.category)}
-                style={styles?.category}
-              >
-                {category}
-              </span>
-            </div>
-          )}
-        </div>
+        {!hideImage && (
+          <div className={cn("relative h-[200px] w-full overflow-hidden", classNames?.image)} style={styles?.image}>
+            <ImageWithFallback src={imageUrl} alt="" className="absolute inset-0" />
+            {category && (
+              <div className="absolute left-3 top-3">
+                <span
+                  className={cn("rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-primary-ink", classNames?.category)}
+                  style={styles?.category}
+                >
+                  {category}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
         <div className="flex flex-1 flex-col p-4">
+          {hideImage && plainCategory}
           {titleNode}
           {excerpt && (
             <p className={cn("mb-3 line-clamp-3 flex-1 text-sm leading-normal text-gray-700", classNames?.excerpt)} style={styles?.excerpt}>
               {excerpt}
             </p>
           )}
+          {tags && <div className="mb-3 flex flex-wrap gap-1">{tags}</div>}
           {(date || stats) && (
             <div className="mt-auto flex items-center gap-3">
               {date}

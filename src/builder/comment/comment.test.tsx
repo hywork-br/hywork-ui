@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { Comment, CommentComposer } from "./index";
 
@@ -65,5 +65,20 @@ describe("CommentComposer", () => {
     expect(onSubmit).not.toHaveBeenCalled();
     fireEvent.keyDown(campo, { key: "Enter" });
     expect(onSubmit).toHaveBeenCalledWith("Oi");
+  });
+
+  it("falha no envio: o texto fica no campo", async () => {
+    render(<CommentComposer onSubmit={async () => false} />);
+    const campo = screen.getByPlaceholderText("Adicione um comentário…");
+    fireEvent.change(campo, { target: { value: "Oi" } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar comentário" }));
+    await waitFor(() => expect(campo).toBeEnabled());
+    expect(campo).toHaveValue("Oi");
+  });
+
+  it("com limite, mostra a contagem", () => {
+    render(<CommentComposer onSubmit={vi.fn()} maxLength={50} />);
+    fireEvent.change(screen.getByPlaceholderText("Adicione um comentário…"), { target: { value: "Oi" } });
+    expect(screen.getByText("2/50")).toBeInTheDocument();
   });
 });

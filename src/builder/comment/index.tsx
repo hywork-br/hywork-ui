@@ -15,6 +15,10 @@ type Part = "root" | "author" | "time" | "text";
 export interface CommentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children">, PartProps<Part> {
   authorName: string;
   authorImageUrl?: string | null;
+  /** Foto pronta, no lugar da de `authorImageUrl`. */
+  avatar?: React.ReactNode;
+  /** Ao lado do nome: selos. */
+  nameExtra?: React.ReactNode;
   /** Quando foi ("2h"). */
   timeLabel?: string;
   /** O texto do comentário. */
@@ -38,7 +42,7 @@ const action = "text-xs focus-visible:outline-none focus-visible:ring-2 focus-vi
 const Comment = React.forwardRef<HTMLDivElement, CommentProps>(
   (
     {
-      authorName, authorImageUrl, timeLabel, text, liked = false, likeLabel = "Gostei", replyLabel = "Responder",
+      authorName, authorImageUrl, avatar, nameExtra, timeLabel, text, liked = false, likeLabel = "Gostei", replyLabel = "Responder",
       onLike, onReply, reply = false, children, classNames, styles, className, style, ...props
     },
     ref,
@@ -49,14 +53,19 @@ const Comment = React.forwardRef<HTMLDivElement, CommentProps>(
         style={{ ...style, ...styles?.root }}
       >
         <div className="flex items-start gap-3">
-          <Avatar className={cn("shadow-sm ring-2 ring-white", reply ? "h-[30px] w-[30px] text-xs" : "h-9 w-9 text-sm")}>
-            {authorImageUrl && <AvatarImage src={authorImageUrl} alt="" />}
-            <AvatarFallback>{initials(authorName)}</AvatarFallback>
-          </Avatar>
+          {avatar ?? (
+            <Avatar className={cn("shadow-sm ring-2 ring-white", reply ? "h-[30px] w-[30px] text-xs" : "h-9 w-9 text-sm")}>
+              {authorImageUrl && <AvatarImage src={authorImageUrl} alt="" />}
+              <AvatarFallback>{initials(authorName)}</AvatarFallback>
+            </Avatar>
+          )}
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-col">
-              <span className={cn("text-sm font-semibold text-gray-900", classNames?.author)} style={styles?.author}>
-                {authorName}
+              <span className="flex items-center gap-1.5">
+                <span className={cn("text-sm font-semibold text-gray-900", classNames?.author)} style={styles?.author}>
+                  {authorName}
+                </span>
+                {nameExtra}
               </span>
               {timeLabel && (
                 <span className={cn("text-xs text-gray-500", classNames?.time)} style={styles?.time}>
@@ -96,9 +105,16 @@ const Comment = React.forwardRef<HTMLDivElement, CommentProps>(
 );
 Comment.displayName = "Comment";
 
-export interface CommentComposerProps extends Omit<React.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
-  /** Recebe o texto sem espaços nas pontas; o campo é limpo depois. */
-  onSubmit: (text: string) => void;
+export interface CommentComposerProps
+  extends Omit<React.HTMLAttributes<HTMLFormElement>, "onSubmit">,
+    PartProps<"input" | "submit" | "count"> {
+  /**
+   * Recebe o texto sem espaços nas pontas; o campo é limpo depois. Se devolver
+   * `false` (direto ou em promessa), o envio falhou e o texto fica no campo.
+   */
+  onSubmit: (text: string) => void | boolean | Promise<void | boolean>;
+  /** Limite de caracteres, com a contagem abaixo do texto. */
+  maxLength?: number;
   placeholder?: string;
   /** Nome acessível do botão de enviar. */
   submitLabel?: string;
@@ -107,20 +123,31 @@ export interface CommentComposerProps extends Omit<React.HTMLAttributes<HTMLForm
 
 /** Campo de comentário: cartão cinza arredondado com o botão de enviar na cor do cliente. */
 const CommentComposer = React.forwardRef<HTMLFormElement, CommentComposerProps>(
-  ({ onSubmit, placeholder = "Adicione um comentário…", submitLabel = "Enviar comentário", disabled, className, ...props }, ref) => {
+  ({ onSubmit, placeholder = "Adicione um comentário…", submitLabel = "Enviar comentário", maxLength, disabled: disabledProp, classNames, styles, className, ...props }, ref) => {
     const [value, setValue] = React.useState("");
+    const [sending, setSending] = React.useState(false);
+    const disabled = disabledProp || sending;
     const text = value.trim();
-    const send = () => {
+    const send = async () => {
       if (!text || disabled) return;
-      onSubmit(text);
-      setValue("");
+      const result = onSubmit(text);
+      if (result instanceof Promise) {
+        setSending(true);
+        try {
+          if ((await result) !== false) setValue("");
+        } finally {
+          setSending(false);
+        }
+        return;
+      }
+      if (result !== false) setValue("");
     };
     return (
       <form
         ref={ref}
         onSubmit={(e) => {
           e.preventDefault();
-          send();
+          void send();
         }}
         className={cn("flex items-end gap-1 rounded-xl border border-gray-200 bg-gray-50 py-1 pl-4 pr-1 focus-within:ring-2 focus-within:ring-ring", className)}
         {...props}
@@ -131,22 +158,30 @@ const CommentComposer = React.forwardRef<HTMLFormElement, CommentComposerProps>(
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
-              send();
+              void send();
             }
           }}
           placeholder={placeholder}
           aria-label={placeholder}
           disabled={disabled}
           rows={2}
-          className="min-h-[4.25rem] flex-1 resize-none bg-transparent py-2 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none"
+          maxLength={maxLength}
+          className={cn("min-h-[4.25rem] min-w-0 flex-1 resize-none bg-transparent py-2 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none", classNames?.input)}
+          style={styles?.input}
         />
+        {maxLength !== undefined && (
+          <span className={cn("pb-2.5 text-xs tabular-nums text-gray-500", classNames?.count)} style={styles?.count}>
+            {value.length}/{maxLength}
+          </span>
+        )}
         <Button
           type="submit"
           variant="ghost"
           size="icon"
           aria-label={submitLabel}
           disabled={disabled || !text}
-          className="h-9 w-9 rounded-full text-primary-ink"
+          className={cn("h-9 w-9 rounded-full text-primary-ink", classNames?.submit)}
+          style={styles?.submit}
         >
           <Send className="h-5 w-5" aria-hidden="true" />
         </Button>

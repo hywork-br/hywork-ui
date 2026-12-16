@@ -13,13 +13,17 @@ export interface RecognitionCardProps extends Omit<React.HTMLAttributes<HTMLDivE
   /** Quem foi reconhecido. */
   name: string;
   imageUrl?: string | null;
+  /** Ao lado do nome: selos. */
+  nameExtra?: React.ReactNode;
+  /** Abaixo da mensagem: remetente, categoria, curtidas. */
+  footer?: React.ReactNode;
   /** O texto do reconhecimento. */
   message: React.ReactNode;
 }
 
 /** Reconhecimento (PO, HCK-137, opção D): a foto numa moldura de polaroid, levemente inclinada. */
 const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
-  ({ name, imageUrl, message, classNames, styles, className, style, ...props }, ref) => (
+  ({ name, imageUrl, nameExtra, message, footer, classNames, styles, className, style, ...props }, ref) => (
     <div
       ref={ref}
       className={cn("rounded bg-white p-4 shadow-sm ring-1 ring-gray-100", className, classNames?.root)}
@@ -36,12 +40,16 @@ const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
             <AvatarFallback className="rounded-sm text-2xl">{initials(name)}</AvatarFallback>
           </Avatar>
         </div>
-        <p className={cn("text-sm font-semibold text-gray-900", classNames?.name)} style={styles?.name}>
-          {name}
-        </p>
+        <div className="flex items-center gap-1.5">
+          <p className={cn("text-sm font-semibold text-gray-900", classNames?.name)} style={styles?.name}>
+            {name}
+          </p>
+          {nameExtra}
+        </div>
         <p className={cn("text-center text-sm text-gray-700", classNames?.message)} style={styles?.message}>
           {message}
         </p>
+        {footer}
       </div>
     </div>
   ),

@@ -33,4 +33,11 @@ describe("PersonRow", () => {
     expect(screen.getByText("Ana Ribeiro")).toHaveStyle({ color: "rgb(1, 2, 3)" });
     expect(screen.getByRole("listitem")).toHaveStyle({ backgroundColor: "rgb(4, 5, 6)" });
   });
+
+  it("aceita a foto pronta e os selos ao lado do nome", () => {
+    row({ avatar: <i data-testid="foto" />, nameExtra: <i data-testid="selo" /> });
+    expect(screen.getByTestId("foto")).toBeInTheDocument();
+    expect(screen.getByTestId("selo")).toBeInTheDocument();
+    expect(screen.queryByText("AR")).toBeNull();
+  });
 });
