@@ -67,7 +67,8 @@
   --hw-color-accent-foreground: 217 0% 15%;
   --hw-color-destructive-default: 0 50% 50%;
   --hw-color-destructive-foreground: 217 0% 100%;
-  --hw-color-border: 217 20% 82%;
+  /* #edf1f5, a borda que a PO definiu em 07/10/2026: a mesma do admin (HCK-137). */
+  --hw-color-border: 210 28.6% 94.5%;
   --hw-color-input: 217 20% 50%;
   --hw-color-ring: 217 87.2% 21.4%;
   --hw-color-chart-1: 200 57% 18%;

@@ -22,23 +22,23 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./platform": {
       "types": "./dist/platform.d.ts",
-      "import": "./dist/platform.js"
+      "default": "./dist/platform.js"
     },
     "./builder": {
       "types": "./dist/builder.d.ts",
-      "import": "./dist/builder.js"
+      "default": "./dist/builder.js"
     },
     "./charts": {
       "types": "./dist/charts.d.ts",
-      "import": "./dist/charts.js"
+      "default": "./dist/charts.js"
     },
     "./theme": {
       "types": "./dist/theme.d.ts",
-      "import": "./dist/theme.js"
+      "default": "./dist/theme.js"
     },
     "./blocks": {
       "types": "./dist/blocks.d.ts",
@@ -46,7 +46,7 @@
     },
     "./consumer-check": {
       "types": "./dist/consumer-check.d.ts",
-      "import": "./dist/consumer-check.js"
+      "default": "./dist/consumer-check.js"
     },
     "./tokens/core.css": "./tokens/core.css",
     "./tokens/platform.css": "./tokens/platform.css",
