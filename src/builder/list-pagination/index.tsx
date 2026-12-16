@@ -34,6 +34,8 @@ const ListPagination = React.forwardRef<HTMLDivElement, ListPaginationProps>(
     return (
       <div
         ref={ref}
+        role="navigation"
+        aria-label="Paginação"
         className={cn(
           "flex flex-col gap-3 border-t border-slate-100 px-5 py-4 text-xs font-semibold text-slate-500 sm:flex-row sm:items-center sm:justify-between",
           className,

@@ -47,4 +47,16 @@ describe("Tabs do portal", () => {
     expect(screen.getByRole("tablist")).toHaveClass("flex", "flex-nowrap", "sm:flex-wrap", "data-[orientation=horizontal]:overflow-x-auto");
     expect(screen.getByRole("tab", { name: "Tudo" })).toHaveClass("shrink-0", "whitespace-nowrap");
   });
+
+  it("na vertical é a linha do core, sem a borda nem o preenchimento da pílula", () => {
+    render(
+      <Tabs defaultValue="a" orientation="vertical">
+        <TabsList><TabsTrigger value="a">Perfil</TabsTrigger></TabsList>
+      </Tabs>,
+    );
+    expect(screen.getByRole("tab", { name: "Perfil" })).toHaveClass(
+      "data-[orientation=vertical]:border-0", "data-[orientation=vertical]:rounded-sm",
+      "data-[state=active]:data-[orientation=vertical]:bg-primary-soft",
+    );
+  });
 });

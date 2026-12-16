@@ -44,6 +44,7 @@ const TabsTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       "mb-0 h-auto shrink-0 rounded-full border border-gray-200 px-5 py-2 font-semibold text-gray-600 transition-all hover:border-gray-400 hover:text-gray-800 data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
+      "data-[orientation=vertical]:border-0 data-[orientation=vertical]:font-normal data-[state=active]:data-[orientation=vertical]:font-semibold",
       className,
     )}
     {...props}
