@@ -18,7 +18,7 @@ const files = (dir) =>
   });
 
 test('the charts entry is published, typed and client-side', () => {
-  assert.deepEqual(pkg.exports['./charts'], { types: './dist/charts.d.ts', import: './dist/charts.js' });
+  assert.deepEqual(pkg.exports['./charts'], { types: './dist/charts.d.ts', default: './dist/charts.js' });
   const tsup = read('tsup.config.ts');
   assert.match(tsup, /entry: \[[^\]]*"src\/charts\.ts"[^\]]*\],\n\s+external/, 'src/charts.ts must be in the "use client" build');
   assert.equal(read('src/charts.ts').includes('export * from "./charts/index";'), true);

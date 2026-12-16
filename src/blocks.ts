@@ -3,5 +3,5 @@
 // usam as mesmas funções, para os dois lerem a página do mesmo jeito.
 //   import { packBlocks, resolveBlocks } from "@hywork/ui/blocks";
 
-export { blockCraftDefaults, blockStandards, packBlocks, resolveBlocks } from "./blocks/index";
+export { BRAND_COLOR, BRAND_FOREGROUND, blockCraftDefaults, blockStandards, packBlocks, resolveBlocks, withAlpha } from "./blocks/index";
 export type { BlockStandard } from "./blocks/index";

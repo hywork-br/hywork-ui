@@ -1,6 +1,7 @@
 import { blockStandards, type BlockStandard } from "./standards";
 
 export { blockStandards, type BlockStandard };
+export { BRAND_COLOR, BRAND_FOREGROUND, withAlpha } from "./brand";
 
 /**
  * Padrão do design system embaixo, escolha do administrador por cima (HCK-137).

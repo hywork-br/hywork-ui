@@ -268,12 +268,20 @@
   ],
   "native": [
     {
+      "name": "bar-list",
+      "file": "src/core/bar-list/index.tsx"
+    },
+    {
       "name": "brand-theme",
       "file": "src/core/brand-theme/index.tsx"
     },
     {
       "name": "carousel",
       "file": "src/core/carousel/index.tsx"
+    },
+    {
+      "name": "choice-card",
+      "file": "src/core/choice-card/index.tsx"
     },
     {
       "name": "command",
@@ -284,12 +292,28 @@
       "file": "src/core/date-picker/index.tsx"
     },
     {
+      "name": "description-list",
+      "file": "src/core/description-list/index.tsx"
+    },
+    {
+      "name": "file-thumbnail",
+      "file": "src/core/file-thumbnail/index.tsx"
+    },
+    {
       "name": "form",
       "file": "src/core/form/index.tsx"
     },
     {
       "name": "form-message",
       "file": "src/core/form-message/index.tsx"
+    },
+    {
+      "name": "item-card",
+      "file": "src/core/item-card/index.tsx"
+    },
+    {
+      "name": "podium",
+      "file": "src/core/podium/index.tsx"
     },
     {
       "name": "progress-ring",
@@ -306,6 +330,14 @@
     {
       "name": "spinner",
       "file": "src/core/spinner/index.tsx"
+    },
+    {
+      "name": "stat-card",
+      "file": "src/core/stat-card/index.tsx"
+    },
+    {
+      "name": "stepper",
+      "file": "src/core/stepper/index.tsx"
     },
     {
       "name": "toast",
