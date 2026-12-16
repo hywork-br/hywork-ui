@@ -103,6 +103,24 @@ describe("blockStandards", () => {
   });
 });
 
+describe("fundo e texto que andam juntos", () => {
+  const carousel = (props: object, custom?: object) => resolveBlocks(page(props, custom, "NewHiresCarousel")).a.props;
+
+  it("mantém o texto antigo quando só o fundo foi escolhido, e o contrário", () => {
+    expect(carousel({ buttonColor: "#1e668f", buttonTextColor: "#ffffff" })).toMatchObject({ buttonColor: "#1e668f", buttonTextColor: "#ffffff" });
+    expect(resolveBlocks(page({ backgroundColor: "#014973", textColor: "#ffee00" })).a.props).toMatchObject({ backgroundColor: "#014973", textColor: "#ffee00" });
+  });
+
+  it("troca os dois quando nenhum foi escolhido", () => {
+    const [old] = blockStandards.find(({ names }) => names.includes("NewHiresCarousel"))!.legacy.buttonColor!;
+    expect(carousel({ buttonColor: old, buttonTextColor: "#ffffff" })).toMatchObject({ buttonColor: "#ffffff", buttonTextColor: "#1a1a1a" });
+  });
+
+  it("não interfere no bloco marcado", () => {
+    expect(carousel({ buttonColor: "#1e668f" }, { standard: true })).toMatchObject({ buttonTextColor: "#1a1a1a" });
+  });
+});
+
 describe("withAlpha", () => {
   it("aceita hexadecimal, a cor do cliente e devolve o resto como veio", () => {
     expect(withAlpha("#ff0000", 0.1)).toBe("rgba(255, 0, 0, 0.1)");

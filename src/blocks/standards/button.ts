@@ -51,4 +51,5 @@ export const button: BlockStandard = {
       "solid"
     ]
   },
+  pairs: [["backgroundColor", "textColor"]],
 };

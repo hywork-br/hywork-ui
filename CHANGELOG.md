@@ -13,7 +13,8 @@ Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-
 - **`@hywork/ui/blocks`** (entrada nova, sem React): `resolveBlocks`, `packBlocks` e
   `blockCraftDefaults` põem o padrão do design system embaixo e a escolha do administrador por cima
   em 55 blocos do construtor de páginas. `BRAND_COLOR`, `BRAND_FOREGROUND` e `withAlpha` dão a cor
-  do cliente como valor, para props de cor.
+  do cliente como valor, para props de cor. Fundo e texto que andam juntos (`pairs`)
+  trocam juntos: com um dos dois escolhido, o outro fica como estava.
 - **Tokens**: `tokens/builder.css` com a borda e o contorno do portal; cinco tokens novos em
   `core.css` (borda do carregamento, título de grupo do menu, brilho da falha ao carregar, fundo da
   prévia de documento, sombra do avatar).

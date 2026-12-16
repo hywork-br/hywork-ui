@@ -14,11 +14,9 @@ import {
 /**
  * Abas do portal (HCK-137, Abas · C): pílulas soltas. A ativa é preenchida na cor
  * do cliente (a amostra usava preto, laranja e a cor do bloco: todas viram a
- * marca); as outras têm borda cinza. Mesma API do `Tabs` do core, com a rolagem e
- * a aba ativa sempre à vista de lá.
+ * marca); as outras têm borda cinza. Mesma API do `Tabs` do core.
  *
- * No celular as pílulas ficam numa linha que rola na horizontal, sem cortar o
- * texto; a partir de `sm` quebram para a linha de baixo quando não cabem.
+ * As pílulas que não cabem quebram para a linha de baixo, também no celular.
  * A orientação vertical segue o core.
  */
 const TabsList = React.forwardRef<
@@ -28,7 +26,7 @@ const TabsList = React.forwardRef<
   <CoreTabsList
     ref={ref}
     className={cn(
-      "flex h-auto flex-nowrap gap-2 data-[orientation=horizontal]:shadow-none sm:flex-wrap sm:data-[orientation=horizontal]:overflow-visible",
+      "flex h-auto flex-wrap gap-2 data-[orientation=horizontal]:overflow-visible data-[orientation=horizontal]:shadow-none",
       className,
     )}
     {...props}

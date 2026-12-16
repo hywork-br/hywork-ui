@@ -84,7 +84,7 @@ export function MultiSelect({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           aria-expanded={open}
-          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded font-medium"
+          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded text-left font-medium"
           disabled={disabled}
         >
           <div className="flex-1 min-w-0 overflow-hidden">

@@ -65,6 +65,11 @@ export interface BlockStandard {
    * (`"borderRadius"`, `"border.radius.topLeft"`). Não mudam depois da entrada.
    */
   legacy: Readonly<Record<string, readonly unknown[]>>;
+  /**
+   * Fundo e texto que andam juntos. Se o administrador escolheu só um, o outro fica
+   * como estava, para o padrão novo não apagar o contraste (texto escuro em fundo escolhido escuro).
+   */
+  pairs?: readonly (readonly [string, string])[];
 }
 
 /**

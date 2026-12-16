@@ -140,4 +140,5 @@ export const birthdayCarousel: BlockStandard = {
       "#ffffff"
     ]
   },
+  pairs: [["buttonColor", "buttonTextColor"]],
 };

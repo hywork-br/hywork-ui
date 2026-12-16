@@ -139,4 +139,5 @@ export const newHiresCarousel: BlockStandard = {
       "#ffffff"
     ]
   },
+  pairs: [["buttonColor", "buttonTextColor"]],
 };

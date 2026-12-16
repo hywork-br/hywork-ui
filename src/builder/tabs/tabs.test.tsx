@@ -42,9 +42,9 @@ describe("Tabs do portal", () => {
     expect(screen.getByRole("tablist")).not.toHaveClass("h-12", "grid");
   });
 
-  it("no celular rola na horizontal sem quebrar nem cortar o texto", () => {
+  it("no celular quebra para a linha de baixo, sem cortar o texto", () => {
     render(abas);
-    expect(screen.getByRole("tablist")).toHaveClass("flex", "flex-nowrap", "sm:flex-wrap", "data-[orientation=horizontal]:overflow-x-auto");
+    expect(screen.getByRole("tablist")).toHaveClass("flex", "flex-wrap", "data-[orientation=horizontal]:overflow-visible");
     expect(screen.getByRole("tab", { name: "Tudo" })).toHaveClass("shrink-0", "whitespace-nowrap");
   });
 
