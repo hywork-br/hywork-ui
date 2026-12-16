@@ -10,7 +10,7 @@ describe("UploadArea do portal", () => {
   it("é vertical, com o link na cor do cliente", () => {
     render(<UploadArea title={titulo} onSelect={() => undefined} />);
     const area = screen.getByRole("button");
-    expect(area).toHaveClass("flex-col", "border-2", "border-dashed", "border-gray-200", "rounded-lg", "p-5");
+    expect(area).toHaveClass("flex-col", "border-2", "border-dashed", "border-gray-200", "rounded-md", "p-5");
     const link = screen.getByText("escolha do seu computador");
     expect(link).toHaveClass("text-primary-ink", "font-semibold");
   });

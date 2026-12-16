@@ -81,7 +81,7 @@ const UploadArea = React.forwardRef<HTMLDivElement, UploadAreaProps>(
           escolher(event.dataTransfer.files);
         }}
         className={cn(
-          "flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-gray-200 p-5 text-center transition-colors",
+          "flex flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed border-gray-200 p-5 text-center transition-colors",
           !disabled && "cursor-pointer hover:border-gray-300",
           arrastando && "border-primary-ink bg-primary/5 hover:border-primary-ink",
           disabled && "cursor-not-allowed opacity-60",

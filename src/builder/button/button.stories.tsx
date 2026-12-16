@@ -20,7 +20,7 @@ export const Principal: Story = {
   ),
 };
 
-/** Secundário: contorno com cantos arredondados, em negrito (opção C). */
+/** Secundário: contorno com cantos arredondados (12px), em negrito (opção C). */
 export const Secundario: Story = {
   render: () => (
     <Button variant="outline">

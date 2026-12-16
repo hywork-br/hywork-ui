@@ -24,7 +24,7 @@ import { ScrollArea } from "../../core/scroll-area";
 import { cn } from "../../lib/cn";
 
 // Etiqueta cinza dentro do campo (HCK-137, opção A): retangular, cinza neutro.
-const CHIP = "rounded-md bg-secondary px-1 py-0.5 text-xs text-gray-700 whitespace-nowrap";
+const CHIP = "rounded bg-secondary px-1 py-0.5 text-xs text-gray-700 whitespace-nowrap";
 
 interface Option {
   label: string;
@@ -84,7 +84,7 @@ export function MultiSelect({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           aria-expanded={open}
-          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded-md"
+          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded"
           disabled={disabled}
         >
           <div className="flex-1 min-w-0 overflow-hidden">

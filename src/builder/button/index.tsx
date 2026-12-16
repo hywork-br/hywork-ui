@@ -7,7 +7,7 @@ import { cn } from "../../lib/cn";
 /**
  * Botão do portal (HCK-137): o do core, com o raio e o peso que a PO escolheu.
  *
- * - raio `xl` em todas as variantes e tamanhos; no `icon`, 32px com raio `md`
+ * - raio `lg` (12px) em todas as variantes e tamanhos; no `icon`, 32px com raio de 6px (`rounded`)
  *   (botão só com ícone, sem fundo);
  * - o contorno (`outline`) em negrito.
  *
@@ -15,7 +15,7 @@ import { cn } from "../../lib/cn";
  * inclusive `destructive`, continua a do core.
  */
 const portalClasses = ({ variant, size }: Pick<ButtonProps, "variant" | "size">) =>
-  cn(size === "icon" ? "h-8 w-8 rounded-md" : "rounded-xl", variant === "outline" && "font-semibold");
+  cn(size === "icon" ? "h-8 w-8 rounded" : "rounded-lg", variant === "outline" && "font-semibold");
 
 const buttonVariants = (props: Parameters<typeof coreButtonVariants>[0] = {}) =>
   coreButtonVariants({ ...props, className: cn(portalClasses(props), props.className) });

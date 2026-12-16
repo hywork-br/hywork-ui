@@ -15,7 +15,7 @@ describe("MultiSelect do portal", () => {
     const campo = screen.getByRole("combobox", { name: "Áreas" });
     const etiqueta = screen.getByText("Marketing");
     expect(campo).toContainElement(etiqueta);
-    expect(etiqueta).toHaveClass("rounded-md", "bg-secondary", "px-1", "py-0.5", "text-gray-700", "text-xs", "font-semibold");
+    expect(etiqueta).toHaveClass("rounded", "bg-secondary", "px-1", "py-0.5", "text-gray-700", "text-xs", "font-semibold");
     expect(etiqueta).not.toHaveClass("rounded-full");
   });
 
