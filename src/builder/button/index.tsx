@@ -9,13 +9,13 @@ import { cn } from "../../lib/cn";
  *
  * - raio `lg` (12px) em todas as variantes e tamanhos; no `icon`, 32px com raio de 6px (`rounded`)
  *   (botão só com ícone, sem fundo);
- * - o contorno (`outline`) em negrito.
+ * - o contorno (`outline`) em negrito, com a borda clara da amostra (gray-200).
  *
  * Mesma API do core (`variant`, `size`, `asChild`): a cor de cada variante,
  * inclusive `destructive`, continua a do core.
  */
 const portalClasses = ({ variant, size }: Pick<ButtonProps, "variant" | "size">) =>
-  cn(size === "icon" ? "h-8 w-8 rounded" : "rounded-lg", variant === "outline" && "font-semibold");
+  cn(size === "icon" ? "h-8 w-8 rounded" : "rounded-lg", variant === "outline" && "border-gray-200 font-semibold");
 
 const buttonVariants = ({
   className,

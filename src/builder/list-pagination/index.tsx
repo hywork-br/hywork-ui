@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "../../lib/cn";
-import { Button } from "../../core/button";
+import { Button } from "../button";
 import type { ListPaginationProps } from "../../platform/list-pagination";
 
 /**
@@ -55,7 +55,7 @@ const ListPagination = React.forwardRef<HTMLDivElement, ListPaginationProps>(
             <Button
               type="button"
               variant="outline"
-              className="h-8 rounded-md px-3 text-xs"
+              className="h-8 rounded-md px-3 text-xs font-medium"
               disabled={disabled || !temAnterior}
               onClick={() => onPageChange(paginaAtual - 1)}
             >
@@ -69,7 +69,7 @@ const ListPagination = React.forwardRef<HTMLDivElement, ListPaginationProps>(
             <Button
               type="button"
               variant="outline"
-              className="h-8 rounded-md px-3 text-xs"
+              className="h-8 rounded-md px-3 text-xs font-medium"
               disabled={disabled || !temProxima}
               onClick={() => onPageChange(paginaAtual + 1)}
             >

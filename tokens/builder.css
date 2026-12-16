@@ -69,7 +69,8 @@
   --hw-color-destructive-foreground: 217 0% 100%;
   /* #edf1f5, a borda que a PO definiu em 07/10/2026: a mesma do admin (HCK-137). */
   --hw-color-border: 210 28.6% 94.5%;
-  --hw-color-input: 217 20% 50%;
+  /* gray-200: o contorno dos controles na votação da PO (HCK-137). */
+  --hw-color-input: 220 13% 91%;
   --hw-color-ring: 217 87.2% 21.4%;
   --hw-color-chart-1: 200 57% 18%;
   --hw-color-chart-2: 142 76% 36%;

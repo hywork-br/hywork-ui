@@ -7,7 +7,7 @@ import * as React from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
 
 // Components
-import { Button } from "../../core/button";
+import { Button } from "../button";
 import { Badge } from "../../core/badge";
 import {
   Command,
@@ -84,7 +84,7 @@ export function MultiSelect({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           aria-expanded={open}
-          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded"
+          className="w-full justify-between items-center gap-2 h-auto min-h-[40px] rounded font-medium"
           disabled={disabled}
         >
           <div className="flex-1 min-w-0 overflow-hidden">
