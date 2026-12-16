@@ -232,6 +232,11 @@
   --hw-menu-group-title: 18 48 67;
   --hw-error-glow: 239 68 68;
 
+  /* Portal (HCK-137): fundo creme da prévia do card de documento (#FFF9F0) e
+     sombra da foto de perfil com moldura (0 18px 40px, slate-900 a 16%). */
+  --hw-document-preview: 255 249 240;
+  --hw-shadow-avatar: 0 18px 40px rgba(15, 23, 42, 0.16);
+
   /* Véu atrás de diálogo, folha e alerta modal — preto, usado a 80%. */
   --hw-overlay: 0 0 0;
 }

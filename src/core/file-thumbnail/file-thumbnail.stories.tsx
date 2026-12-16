@@ -23,7 +23,7 @@ const NOME_LONGO =
   "comprovante-de-conclusao-do-curso-de-lideranca-situacional-turma-2026-segundo-semestre-versao-final.pdf";
 
 const meta = {
-  title: "Platform/Padrões/FileThumbnail",
+  title: "Core/FileThumbnail",
   component: FileThumbnail,
   args: {
     name: "certificado-lideranca.png",

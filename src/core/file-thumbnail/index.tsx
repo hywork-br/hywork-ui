@@ -3,7 +3,7 @@
 import * as React from "react";
 import { FileText, Image as ImageIcon, Paperclip, Video, type LucideIcon } from "lucide-react";
 
-import { Skeleton } from "../../core/skeleton";
+import { Skeleton } from "../skeleton";
 import { cn } from "../../lib/cn";
 
 /**

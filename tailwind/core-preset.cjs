@@ -304,7 +304,11 @@ const config = {
         "hw-skeleton": "rgb(var(--hw-skeleton) / <alpha-value>)",
         "hw-skeleton-border": "rgb(var(--hw-skeleton-border) / <alpha-value>)",
         "hw-menu-group-title": "rgb(var(--hw-menu-group-title) / <alpha-value>)",
-        "hw-overlay": "rgb(var(--hw-overlay) / <alpha-value>)"
+        "hw-overlay": "rgb(var(--hw-overlay) / <alpha-value>)",
+        "hw-document-preview": "rgb(var(--hw-document-preview) / <alpha-value>)"
+      },
+      "boxShadow": {
+        "hw-avatar": "var(--hw-shadow-avatar)"
       },
       "spacing": {
         "0": "var(--hw-space-0)",

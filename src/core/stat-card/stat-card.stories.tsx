@@ -11,11 +11,11 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
-import { Skeleton } from "../../core/skeleton";
+import { Skeleton } from "../skeleton";
 import { StatCard } from "./index";
 
 const meta = {
-  title: "Platform/Padrões/StatCard",
+  title: "Core/StatCard",
   component: StatCard,
   args: { label: "Participação", value: "68%", note: "41 de 60 iniciaram", className: "w-[260px]" },
   parameters: {

@@ -4,7 +4,7 @@ import * as React from "react";
 import { Crown } from "lucide-react";
 
 import { cn } from "../../lib/cn";
-import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../avatar";
 
 /**
  * Pódio do ranking: 2º à esquerda, 1º no centro (mais alto, na cor da marca,

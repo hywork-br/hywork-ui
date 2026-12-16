@@ -54,5 +54,50 @@ export { AreaMenu, AreaMenuGroup, AreaMenuItem } from "./area-menu";
 export type { AreaMenuGroupProps, AreaMenuItemProps } from "./area-menu";
 
 // ── Janelas, menus e avisos ──
+export { DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogIcon } from "./dialog";
+export type { DialogIconProps } from "./dialog";
+export { SheetContent, SheetTitle, SheetDescription } from "./sheet";
+export {
+  DropdownMenuContent, DropdownMenuSubContent, DropdownMenuItem, DropdownMenuSubTrigger,
+  DropdownMenuCheckboxItem, DropdownMenuRadioItem, DropdownMenuLabel,
+} from "./dropdown-menu";
+export { Toast, ToastViewport, Toaster } from "./toast";
+export { Alert } from "./alert";
+export { AccordionItem, AccordionTrigger, AccordionContent } from "./accordion";
+export { AlertDialogAction, AlertDialogCancel } from "./confirmacao-destrutiva";
+export { RowActions } from "./row-actions";
+export type { RowAction, RowActionsProps } from "./row-actions";
 
 // ── Cards, pessoas e interação ──
+// ItemCard, StatCard, Podium e FileThumbnail subiram para o core (escolha "Platform" da PO).
+export { Card, CardContent } from "./card";
+export { BlockFrame } from "./block-frame";
+export { BlockHeader } from "./block-header";
+export type { BlockHeaderProps } from "./block-header";
+export { Avatar, AvatarFallback } from "./avatar";
+export type { AvatarProps } from "./avatar";
+export { Carousel, CarouselPrevious, CarouselNext } from "./carousel";
+export { NewsCard } from "./news-card";
+export type { NewsCardProps } from "./news-card";
+export { CoverCard } from "./cover-card";
+export type { CoverCardProps } from "./cover-card";
+export { DocumentCard } from "./document-card";
+export type { DocumentCardProps } from "./document-card";
+export { PersonRow } from "./person-row";
+export type { PersonRowProps } from "./person-row";
+export { RecognitionCard } from "./recognition-card";
+export type { RecognitionCardProps } from "./recognition-card";
+export { EventCard } from "./event-card";
+export type { EventCardProps } from "./event-card";
+export { LikeButton } from "./like-button";
+export type { LikeButtonProps } from "./like-button";
+export { Comment, CommentComposer } from "./comment";
+export type { CommentProps, CommentComposerProps } from "./comment";
+export { ReactionsList, ReactionsPopover } from "./reactions-list";
+export type { ReactionKind, ReactionPerson, ReactionsListProps, ReactionsPopoverProps } from "./reactions-list";
+export { ImageWithFallback, DEFAULT_FALLBACK_IMAGE } from "./image-with-fallback";
+export type { ImageWithFallbackProps } from "./image-with-fallback";
+export { ImageViewer } from "./image-viewer";
+export type { ImageViewerProps } from "./image-viewer";
+export { formatDateTime } from "./date-format";
+export type { FormatDateTimeOptions } from "./date-format";

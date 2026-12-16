@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Avatar, AvatarFallback } from "../../core/avatar";
-import { Badge } from "../../core/badge";
-import { Button } from "../../core/button";
+import { Avatar, AvatarFallback } from "../avatar";
+import { Badge } from "../badge";
+import { Button } from "../button";
 import { ItemCard } from "./index";
 
 const meta = {
-  title: "Platform/Padrões/ItemCard",
+  title: "Core/ItemCard",
   component: ItemCard,
   args: { title: "Desafio de integração" },
   parameters: {

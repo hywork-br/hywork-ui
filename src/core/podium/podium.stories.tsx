@@ -8,7 +8,7 @@ const entries: PodiumEntry[] = [
 ];
 
 const meta = {
-  title: "Platform/Padrões/Podium",
+  title: "Core/Podium",
   component: Podium,
   args: { entries, className: "w-[480px]" },
   parameters: {
