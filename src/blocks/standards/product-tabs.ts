@@ -27,4 +27,5 @@ export const productTabs: BlockStandard = {
       "#e5e7eb"
     ]
   },
+  pairs: [["activeTabColor", "activeTabTextColor"], ["inactiveTabColor", "inactiveTabTextColor"]],
 };

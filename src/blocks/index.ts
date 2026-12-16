@@ -48,6 +48,18 @@ const dropLegacy = (props: Data, legacy: BlockStandard["legacy"], path = ""): Da
     }),
   );
 
+/** As escolhas do bloco ainda não marcado: sem o que era padrão, salvo a cor que faz par com uma escolhida. */
+const choicesOf = (saved: Data, { legacy, pairs = [] }: BlockStandard): Data => {
+  const chosen = dropLegacy(saved, legacy);
+  const kept: Data = {};
+  for (const [a, b] of pairs) {
+    if (a in chosen === b in chosen) continue;
+    const other = a in chosen ? b : a;
+    kept[other] = saved[other] ?? legacy[other]?.[0];
+  }
+  return { ...chosen, ...kept };
+};
+
 const standardOf = (node: Data, standards: readonly BlockStandard[]): BlockStandard | undefined => {
   const name = isRecord(node.type) ? node.type.resolvedName : node.type;
   return typeof name === "string" ? standards.find(({ names }) => names.includes(name)) : undefined;
@@ -73,11 +85,11 @@ const mapBlocks = <T>(
 
 /** Ao abrir ou desenhar a página: devolve cada bloco com o padrão completo e as escolhas por cima. */
 export const resolveBlocks = <T>(content: T, standards = blockStandards): T =>
-  mapBlocks(content, standards, (node, { props, legacy }) => {
+  mapBlocks(content, standards, (node, standard) => {
     const saved = isRecord(node.props) ? node.props : {};
     return {
       ...node,
-      props: merge(props, isMarked(node) ? saved : dropLegacy(saved, legacy)),
+      props: merge(standard.props, isMarked(node) ? saved : choicesOf(saved, standard)),
       custom: { ...(isRecord(node.custom) ? node.custom : {}), [MARK]: true },
     };
   });

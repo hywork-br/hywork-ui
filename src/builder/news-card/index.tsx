@@ -39,7 +39,7 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
     const clickable = !!href || !!onOpen;
     const list = layout === "list";
     const date = dateLabel && (
-      <span className={cn("flex items-center gap-1 text-xs text-gray-700 opacity-70", classNames?.date)} style={styles?.date}>
+      <span className={cn("flex items-center gap-1 whitespace-nowrap text-xs text-gray-700 opacity-70", classNames?.date)} style={styles?.date}>
         <Clock className="h-3 w-3" aria-hidden="true" />
         {dateLabel}
       </span>
@@ -88,7 +88,7 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
             )}
             {tags && <div className="mt-2 flex flex-wrap gap-1">{tags}</div>}
             {(date || stats) && (
-              <div className="mt-2 flex items-center gap-4 text-xs text-gray-700">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-700">
                 {date}
                 {stats}
               </div>
@@ -127,7 +127,7 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
           </div>
         )}
         <div className="flex flex-1 flex-col p-4">
-          {hideImage && plainCategory}
+          {hideImage && category && <div className="mb-1">{plainCategory}</div>}
           {titleNode}
           {excerpt && (
             <p className={cn("mb-3 line-clamp-3 flex-1 text-sm leading-normal text-gray-700", classNames?.excerpt)} style={styles?.excerpt}>
@@ -136,7 +136,7 @@ const NewsCard = React.forwardRef<HTMLElement, NewsCardProps>(
           )}
           {tags && <div className="mb-3 flex flex-wrap gap-1">{tags}</div>}
           {(date || stats) && (
-            <div className="mt-auto flex items-center gap-3">
+            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-700">
               {date}
               {stats}
             </div>

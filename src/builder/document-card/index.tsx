@@ -52,7 +52,7 @@ const DocumentCard = React.forwardRef<HTMLElement, DocumentCardProps>(
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-slate-900" title={name}>
-                <StretchedAction href={href} onOpen={onOpen} className={cn("block truncate", classNames?.name)} style={styles?.name}>
+                <StretchedAction href={href} onOpen={onOpen} className={cn("block w-full truncate", classNames?.name)} style={styles?.name}>
                   {name}
                 </StretchedAction>
               </p>
@@ -95,7 +95,7 @@ const DocumentCard = React.forwardRef<HTMLElement, DocumentCardProps>(
           <StretchedAction
             href={href}
             onOpen={onOpen}
-            className={cn("block truncate", classNames?.name)}
+            className={cn("block w-full truncate", classNames?.name)}
             style={styles?.name}
           >
             {name}

@@ -226,4 +226,5 @@ export const tabPanel: BlockStandard = {
       "#374151"
     ]
   },
+  pairs: [["tabBackground", "tabTextColor"]],
 };

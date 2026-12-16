@@ -139,4 +139,5 @@ export const companyTimeCarousel: BlockStandard = {
       "#ffffff"
     ]
   },
+  pairs: [["buttonColor", "buttonTextColor"]],
 };
