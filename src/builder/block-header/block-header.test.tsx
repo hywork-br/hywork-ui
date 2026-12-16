@@ -27,4 +27,11 @@ describe("BlockHeader", () => {
     expect(screen.queryByRole("link")).toBeNull();
     expect(screen.getByRole("heading")).toHaveStyle({ color: "rgb(1, 2, 3)", fontSize: "28px" });
   });
+
+  it("link em outra aba leva rel seguro", () => {
+    render(<BlockHeader title="T" actionLabel="Ver todas" href="/noticias" target="_blank" />);
+    const link = screen.getByRole("link", { name: "Ver todas" });
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
 });
