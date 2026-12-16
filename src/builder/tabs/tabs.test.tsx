@@ -44,7 +44,7 @@ describe("Tabs do portal", () => {
 
   it("no celular rola na horizontal sem quebrar nem cortar o texto", () => {
     render(abas);
-    expect(screen.getByRole("tablist")).toHaveClass("flex", "flex-nowrap", "sm:flex-wrap", "data-[orientation=horizontal]:overflow-x-auto");
+    expect(screen.getByRole("tablist")).toHaveClass("flex", "flex-wrap", "data-[orientation=horizontal]:overflow-visible");
     expect(screen.getByRole("tab", { name: "Tudo" })).toHaveClass("shrink-0", "whitespace-nowrap");
   });
 

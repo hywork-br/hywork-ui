@@ -46,10 +46,10 @@ const CoverCard = React.forwardRef<HTMLElement, CoverCardProps>(
         <div className="w-0 shrink-0 pt-[56.25%]" aria-hidden="true" />
         <div className="absolute inset-0" aria-hidden="true">
           {fallback && !imageUrl ? fallback : <ImageWithFallback src={imageUrl} alt="" className="absolute inset-0" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-black/25" />
         </div>
         {/* sem posição aqui: o link do título precisa cobrir o card todo */}
-        <div className="z-[1] flex min-w-0 flex-1 flex-col justify-end p-4 text-white">
+        <div className="z-[1] flex min-w-0 flex-1 flex-col justify-end p-4 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
           <div className="space-y-2">
             {badges && badges.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
@@ -57,7 +57,7 @@ const CoverCard = React.forwardRef<HTMLElement, CoverCardProps>(
                   <span
                     key={i}
                     className={cn(
-                      "inline-flex items-center whitespace-nowrap rounded-full border border-transparent bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-primary-ink",
+                      "inline-flex items-center whitespace-nowrap rounded-full border border-transparent bg-white/95 [text-shadow:none] px-2.5 py-0.5 text-xs font-semibold text-primary-ink",
                       classNames?.badge,
                     )}
                     style={styles?.badge}
@@ -99,7 +99,7 @@ const CoverCard = React.forwardRef<HTMLElement, CoverCardProps>(
               </div>
             )}
             {footer && (
-              <div className={cn("relative z-10 pt-1", classNames?.footer)} style={styles?.footer}>
+              <div className={cn("relative z-10 pt-1 [text-shadow:none]", classNames?.footer)} style={styles?.footer}>
                 {footer}
               </div>
             )}
