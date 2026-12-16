@@ -15,7 +15,7 @@ const api = {
 };
 vi.mock("embla-carousel-react", () => ({ default: () => [() => {}, api] }));
 
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./index";
+import { Carousel, CarouselArrow, CarouselIndicators, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./index";
 
 const renderCarousel = () =>
   render(
@@ -65,5 +65,21 @@ describe("Carousel do portal", () => {
     const r = screen.getByRole("region");
     expect(r).toHaveAttribute("aria-roledescription", "carousel");
     expect(r.className).toContain("max-w-xs");
+  });
+
+  it("seta e indicador soltos servem ao carrossel com motor próprio, com a cor do administrador", () => {
+    const onSelect = vi.fn();
+    const onClick = vi.fn();
+    render(
+      <>
+        <CarouselArrow direction="next" onClick={onClick} />
+        <CarouselIndicators count={2} selected={0} onSelect={onSelect} activeColor="#ff0000" />
+      </>,
+    );
+    screen.getByRole("button", { name: "Próximo" }).click();
+    expect(onClick).toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Ir para o item 1" })).toHaveStyle({ backgroundColor: "#ff0000" });
+    screen.getByRole("button", { name: "Ir para o item 2" }).click();
+    expect(onSelect).toHaveBeenCalledWith(1);
   });
 });

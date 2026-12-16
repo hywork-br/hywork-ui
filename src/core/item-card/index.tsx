@@ -54,6 +54,8 @@ export interface ItemCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   as?: "div" | "article" | "li";
   /** `horizontal` (padrão): mídia à esquerda. `vertical`: coluna centralizada, para grade de cards. */
   orientation?: "horizontal" | "vertical";
+  /** Lado do quadro da mídia na forma vertical, em px. Padrão: 108. */
+  mediaSize?: number;
 }
 
 // Moldura e alvo clicável, comuns às duas formas.
@@ -73,6 +75,7 @@ const ItemCard = React.forwardRef<HTMLDivElement, ItemCardProps>(
       titleAs: Title = "h3",
       as = "div",
       orientation = "horizontal",
+      mediaSize,
       className,
       children,
       ...props
@@ -95,7 +98,10 @@ const ItemCard = React.forwardRef<HTMLDivElement, ItemCardProps>(
           {media && (
             // Quadro de 108px: o filho direto (um Avatar) o preenche. As
             // iniciais do fallback herdam o tamanho e a cor daqui.
-            <div className="flex h-[108px] w-[108px] shrink-0 items-center justify-center text-2xl font-semibold text-muted-foreground [&>*]:h-full [&>*]:w-full">
+            <div
+              className="flex h-[108px] w-[108px] shrink-0 items-center justify-center text-2xl font-semibold text-muted-foreground [&>*]:h-full [&>*]:w-full"
+              style={mediaSize === undefined ? undefined : { width: mediaSize, height: mediaSize }}
+            >
               {media}
             </div>
           )}

@@ -11,8 +11,41 @@ import {
   useCarousel,
 } from "../../core/carousel";
 
-/** Uma bolinha por slide: a ativa alonga (24x8) na cor do cliente, as outras são 8x8 cinza. */
-function CarouselDots() {
+export interface CarouselIndicatorsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
+  count: number;
+  selected: number;
+  onSelect: (index: number) => void;
+  /** Cor escolhida pelo administrador; sem ela, a do cliente. */
+  activeColor?: string;
+}
+
+/**
+ * Uma bolinha por página: a ativa alonga (24x8) na cor do cliente, as outras são 8x8 cinza.
+ * Solto, serve ao carrossel com motor próprio.
+ */
+const CarouselIndicators = ({ count, selected, onSelect, activeColor, className, ...props }: CarouselIndicatorsProps) => {
+  if (count < 2) return null;
+  return (
+    <div className={cn("mt-4 flex justify-center gap-1.5", className)} {...props}>
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          aria-label={`Ir para o item ${i + 1}`}
+          aria-current={i === selected || undefined}
+          onClick={() => onSelect(i)}
+          className={cn(
+            "h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:!transition-none",
+            i === selected ? "w-6 bg-primary" : "w-2 bg-gray-300",
+          )}
+          style={i === selected && activeColor ? { backgroundColor: activeColor } : undefined}
+        />
+      ))}
+    </div>
+  );
+};
+
+function EmblaIndicators() {
   const { api } = useCarousel();
   const [state, setState] = React.useState({ count: 0, selected: 0 });
 
@@ -28,24 +61,7 @@ function CarouselDots() {
     };
   }, [api]);
 
-  if (state.count < 2) return null;
-  return (
-    <div className="mt-4 flex justify-center gap-1.5">
-      {Array.from({ length: state.count }, (_, i) => (
-        <button
-          key={i}
-          type="button"
-          aria-label={`Ir para o item ${i + 1}`}
-          aria-current={i === state.selected || undefined}
-          onClick={() => api?.scrollTo(i)}
-          className={cn(
-            "h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:!transition-none",
-            i === state.selected ? "w-6 bg-primary" : "w-2 bg-gray-300",
-          )}
-        />
-      ))}
-    </div>
-  );
+  return <CarouselIndicators count={state.count} selected={state.selected} onSelect={(i) => api?.scrollTo(i)} />;
 }
 
 /**
@@ -57,7 +73,7 @@ const Carousel = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef
   ({ className, children, ...props }, ref) => (
     <CoreCarousel ref={ref} className={cn("w-full flex-col items-stretch gap-0", className)} {...props}>
       <div className="relative w-full">{children}</div>
-      <CarouselDots />
+      <EmblaIndicators />
     </CoreCarousel>
   ),
 );
@@ -84,5 +100,33 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentPropsWit
 );
 CarouselNext.displayName = "CarouselNext";
 
-export { Carousel, CarouselPrevious, CarouselNext };
+export interface CarouselArrowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  direction: "previous" | "next";
+}
+
+/** A seta do carrossel, solta, para quem tem motor próprio. Fica sobre o conteúdo de um pai `relative`. */
+const CarouselArrow = React.forwardRef<HTMLButtonElement, CarouselArrowProps>(
+  ({ direction, className, children, ...props }, ref) => {
+    const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-label={direction === "previous" ? "Anterior" : "Próximo"}
+        className={cn(
+          arrow,
+          "inline-flex items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+          direction === "previous" ? "left-2" : "right-2",
+          className,
+        )}
+        {...props}
+      >
+        {children ?? <Icon className="h-[18px] w-[18px]" aria-hidden="true" />}
+      </button>
+    );
+  },
+);
+CarouselArrow.displayName = "CarouselArrow";
+
+export { Carousel, CarouselPrevious, CarouselNext, CarouselArrow, CarouselIndicators };
 export { CarouselContent, CarouselItem } from "../../core/carousel";
