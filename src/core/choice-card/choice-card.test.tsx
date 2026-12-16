@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 
-import { RadioGroup } from "../../core/radio-group";
+import { RadioGroup } from "../radio-group";
 import { ChoiceCard } from "./index";
 
 // jsdom não tem layout: o contraste fica com o Playwright e o addon-a11y.

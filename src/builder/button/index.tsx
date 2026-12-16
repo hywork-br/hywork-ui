@@ -1,0 +1,29 @@
+import * as React from "react";
+
+import { Button as CoreButton, buttonVariants as coreButtonVariants } from "../../core/button";
+import type { ButtonProps } from "../../core/button";
+import { cn } from "../../lib/cn";
+
+/**
+ * Botão do portal (HCK-137): o do core, com o raio e o peso que a PO escolheu.
+ *
+ * - raio `xl` em todas as variantes e tamanhos; no `icon`, 32px com raio `md`
+ *   (botão só com ícone, sem fundo);
+ * - o contorno (`outline`) em negrito.
+ *
+ * Mesma API do core (`variant`, `size`, `asChild`): a cor de cada variante,
+ * inclusive `destructive`, continua a do core.
+ */
+const portalClasses = ({ variant, size }: Pick<ButtonProps, "variant" | "size">) =>
+  cn(size === "icon" ? "h-8 w-8 rounded-md" : "rounded-xl", variant === "outline" && "font-semibold");
+
+const buttonVariants = (props: Parameters<typeof coreButtonVariants>[0] = {}) =>
+  coreButtonVariants({ ...props, className: cn(portalClasses(props), props.className) });
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, ...props }, ref) => (
+  <CoreButton ref={ref} variant={variant} size={size} className={cn(portalClasses({ variant, size }), className)} {...props} />
+));
+Button.displayName = "Button";
+
+export { Button, buttonVariants };
+export type { ButtonProps };

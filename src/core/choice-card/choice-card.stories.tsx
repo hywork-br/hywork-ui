@@ -1,13 +1,13 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Layers, PlayCircle } from "lucide-react";
-import { Badge } from "../../core/badge";
-import { Label } from "../../core/label";
-import { RadioGroup } from "../../core/radio-group";
+import { Badge } from "../badge";
+import { Label } from "../label";
+import { RadioGroup } from "../radio-group";
 import { ChoiceCard } from "./index";
 
 const meta = {
-  title: "Platform/Padrões/ChoiceCard",
+  title: "Core/ChoiceCard",
   component: ChoiceCard,
   args: { value: "a", title: "Opção" },
   parameters: {

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../../lib/cn";
-import { RadioGroupItem } from "../../core/radio-group";
+import { RadioGroupItem } from "../radio-group";
 
 type RadioGroupItemProps = React.ComponentPropsWithoutRef<typeof RadioGroupItem>;
 

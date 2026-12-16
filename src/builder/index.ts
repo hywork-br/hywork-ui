@@ -8,6 +8,20 @@
 export * from "../core";
 
 // ── Botões, selos e formulários ──
+// Campo de texto, rótulo, mensagem de erro, seleção e marcação (checkbox, rádio, switch)
+// e o link de ação (`Button variant="link"`) são os do core, sem versão própria.
+export { Button, buttonVariants } from "./button";
+export type { ButtonProps } from "./button";
+export { Badge } from "./badge";
+export type { BadgeProps } from "./badge";
+export { Counter } from "./counter";
+export type { CounterProps } from "./counter";
+export { DatePicker } from "./date-picker";
+export type { DatePickerProps } from "./date-picker";
+export { MultiSelect } from "./multi-select";
+export { Progress } from "./progress";
+export { UploadArea } from "./upload-area";
+export type { UploadAreaProps } from "./upload-area";
 
 // ── Listas, busca e navegação ──
 export { SearchInput } from "./search-input";

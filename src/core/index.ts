@@ -13,6 +13,7 @@ export * from "./button";
 export * from "./card";
 export * from "./carousel";
 export * from "./checkbox";
+export * from "./choice-card";
 export * from "./collapsible";
 export * from "./command";
 export * from "./date-picker";
