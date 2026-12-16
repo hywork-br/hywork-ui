@@ -34,6 +34,13 @@ export const birthdayDisplay: BlockStandard = {
     itemBorderColor: "#e5e7eb"
   },
   legacy: {
+    cardBackgroundColor: [
+      "#9c27b0",
+      "#d345f8"
+    ],
+    showConfetti: [
+      true
+    ],
     backgroundColor: [
       "#ffffff"
     ],
