@@ -1,3 +1,4 @@
+import { BRAND_COLOR } from "../brand";
 import type { BlockStandard } from "../standards";
 
 export const feed: BlockStandard = {
@@ -49,9 +50,13 @@ export const feed: BlockStandard = {
         opacity: 0.5
       }
     },
-    headerSize: 20
+    headerSize: 20,
+    accentColor: BRAND_COLOR
   },
   legacy: {
+    accentColor: [
+      "#3b82f6"
+    ],
     padding: [
       {
         top: 0,

@@ -1,10 +1,11 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_COLOR, BRAND_FOREGROUND } from "../brand";
 import type { BlockStandard } from "../standards";
 
 export const button: BlockStandard = {
   names: ["Button"],
   props: {
     backgroundColor: BRAND_COLOR,
+    textColor: BRAND_FOREGROUND,
     borderRadius: 12,
     border: {
       width: 1,
@@ -21,6 +22,9 @@ export const button: BlockStandard = {
   legacy: {
     backgroundColor: [
       "#014973"
+    ],
+    textColor: [
+      "#ffffff"
     ],
     borderRadius: [
       4

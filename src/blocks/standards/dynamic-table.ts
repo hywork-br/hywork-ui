@@ -1,3 +1,4 @@
+import { BRAND_COLOR } from "../brand";
 import type { BlockStandard } from "../standards";
 
 export const dynamicTable: BlockStandard = {
@@ -49,9 +50,13 @@ export const dynamicTable: BlockStandard = {
         opacity: 50
       }
     },
-    headerSize: 20
+    headerSize: 20,
+    accentColor: BRAND_COLOR
   },
   legacy: {
+    accentColor: [
+      "#4f46e5"
+    ],
     padding: [
       {
         top: 24,
