@@ -31,15 +31,19 @@ execFileSync(process.execPath,['--input-type=module','-e',`
   import { Podium, Timeline, ImagePicker, SortableList } from '@hywork/ui/platform';
   import { RatingScale as BuilderRatingScale } from '@hywork/ui/builder';
   import { brandThemeVars } from '@hywork/ui/theme';
+  import { resolveBlocks, packBlocks, blockCraftDefaults } from '@hywork/ui/blocks';
   import { findTokenOverrides } from '@hywork/ui/consumer-check';
   import { ChartFrame, RadarChart, GroupedBarChart, LineChart, DistributionBar, DonutChart } from '@hywork/ui/charts';
   import { createRequire } from 'node:module';
   import { readFileSync } from 'node:fs';
   const require=createRequire(import.meta.url);
   const preset=require('@hywork/ui/tailwind/platform-preset.cjs');
+  // Os testes do portal são CommonJS e carregam esta entrada por require.
+  if (!require('@hywork/ui/blocks').resolveBlocks) throw Error('blocks must load through require');
   if (![Button,Input,Table,Dialog,Select,BrandTheme,RatingScale,BuilderRatingScale].every(Boolean)) throw Error('Missing export');
   if (![Podium,Timeline,ImagePicker,SortableList].every(Boolean)) throw Error('Missing platform export');
   if (![ChartFrame,RadarChart,GroupedBarChart,LineChart,DistributionBar,DonutChart].every(Boolean)) throw Error('Missing chart export');
+  if (![resolveBlocks,packBlocks,blockCraftDefaults].every(Boolean)) throw Error('Missing blocks export');
   // O design system declara as variáveis e o preset as lê sem fallback.
   // As cores vêm do preset base, que o do Platform compõe em presets.
   const colors=preset.presets[0].theme.extend.colors;
@@ -53,7 +57,7 @@ const installed=join(dir,'node_modules/@hywork/ui');
 assert.ok(existsSync(join(installed,'dist/index.d.ts')));
 assert.ok(readFileSync(join(installed,'dist/index.js'),'utf8').includes('use client'));
 // As entradas puras não levam "use client": rodam em Server Component e em Node.
-for (const pure of ['dist/theme.js','dist/consumer-check.js'])
+for (const pure of ['dist/theme.js','dist/blocks.js','dist/consumer-check.js'])
   assert.equal(readFileSync(join(installed,pure),'utf8').includes('use client'),false,pure+' must not be a client module');
 // Os gráficos (D1-23): só a entrada charts chega ao recharts, peer opcional.
 // Percorre os imports relativos de cada entrada no dist instalado.

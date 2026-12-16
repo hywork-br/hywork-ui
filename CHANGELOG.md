@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.27.0 — padrões do portal e `@hywork/ui/blocks`
+
+Nenhuma API existente muda e nenhum componente muda de aparência (HCK-137).
+
+- **`@hywork/ui/blocks`** (entrada nova, sem React): `resolveBlocks`, `packBlocks` e
+  `blockCraftDefaults` põem o padrão do design system embaixo e a escolha do administrador por cima
+  nos blocos do construtor de páginas. A lista de blocos (`blockStandards`) sai vazia: nenhuma
+  página muda até o primeiro bloco entrar.
+- **`DOMAIN_MODEL.md`**: os 60 padrões do portal escolhidos pela PO em 16/12/2026.
+
 ## 0.26.3 — faixa do selo medida no protótipo
 
 Lançada em 10/12/2026. Nenhuma API muda.

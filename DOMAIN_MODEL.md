@@ -1,7 +1,8 @@
 # Padrões do produto
 
 Decisões tomadas pela PO em **23/09/2026**, a partir do catálogo comparativo
-levantado sobre 63 telas e 664 arquivos do `hywork-plataform`.
+levantado sobre 63 telas e 664 arquivos do `hywork-plataform`. As escolhas para o portal, de
+**16/12/2026**, estão na seção “Portal — escolhas da PO”, no fim deste documento.
 
 **Este documento é normativo.** Antes de criar ou alterar qualquer tela, confira
 aqui se o padrão já foi decidido. Divergir de uma linha desta tabela exige
@@ -793,3 +794,116 @@ página e passa a ter regra escrita.
 | 11/11/2026 | HCK-388 (quizzes do Academy): o `Textarea` ganha o contador de caracteres, pedido no card da PO para o enunciado ("até 1.000 caracteres, com contador"). Com `showCount` e `maxLength`, mostra "N / 1.000 caracteres" abaixo do campo, alinhado ao fim, com o texto auxiliar do `FormDescription`; `countLabel` troca "caracteres". O `Textarea` passa a autoral. Sem `showCount`, ele é o mesmo da captura |
 | 11/11/2026 | HCK-390 (janela de vínculo do quiz): o `Stepper` horizontal ganha `showLabels` — número (✓ quando concluído) e nome sob cada segmento, para janelas sem a lista lateral que nomeia os passos, como no protótipo ("1 Origem › 2 Escolher quiz › 3 Regras no módulo"). Sem `showLabels`, a trilha segue igual. Proposta, como o resto do `Stepper` |
 | 11/11/2026 | HCK-390 (quiz no módulo da trilha): `ChoiceCard` entra como proposta para o cartão de escolha (rádio), na forma mais comum do admin (a do assistente de ciclo do DHO), para substituir 8 grupos montados à mão em 6 arquivos; aguardando o aval visual da PO |
+
+---
+
+## Portal — escolhas da PO (Luiza, 16/12/2026, HCK-137)
+
+Valem para o `hw-cloud-builder`. Saíram da votação **Catálogo de divergências do portal**
+(claude.ai/artifact/Aepupoymaj5uSWrbpp4We9): 60 elementos, 46 com um visual do próprio portal e 14
+com o componente já existente aqui. Nos 16 marcados com ≠, o portal fica diferente do que a PO
+escolheu para o admin: o comportamento é o mesmo e o visual do portal nasce em `src/builder/`.
+
+Status de todos: 📋 criar, exceto os 14 “design system”, que já existem.
+
+**Regras que valem para a tabela inteira**
+
+- **Cor fixa da amostra vira a cor do cliente** (Rick, 16/12/2026): barra preta, destaque laranja,
+  botão rosa. Vale o formato. Erro, estado e cor de categoria não mudam.
+- **Janela tem duas formas** (Rick, 16/12/2026): aviso e confirmação usam a opção E; formulário e
+  lista usam o mesmo fundo, canto e botões, com título no topo, botão de fechar, rolagem por dentro,
+  Cancelar e Salvar no rodapé e largura conforme o conteúdo.
+- **O padrão é o ponto de partida; a configuração do administrador no construtor de páginas fica por
+  cima** (Rick, 16/12/2026). Quem junta os dois é `@hywork/ui/blocks`.
+- As classes são da amostra votada. Cor literal vira token ao criar o componente.
+
+
+### Portal: listas e busca
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Filtro de listagem ≠ | E: Caixa cinza com o nome em cima de cada campo |  | `rounded-xl border border-slate-100 bg-slate-50 p-4 > grid gap-4 lg:grid-cols-2 xl:grid-cols-4; select h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700` | `platform/filter-bar` |
+| Campo de busca ≠ | A: Pílula com lupa e borda cinza |  | `h-10 rounded-full border-slate-200 pl-9 text-sm (Documentos); Academy h-9 rounded-full border-border/70 pl-9 w-64; Galeria h-10 w-[280px] rounded-full pl-9` | `core/search-input` |
+| Listagem em tabela ≠ | E: Linhas altas, sem colunas de verdade | campo do tipo pessoa mostra a foto, como na opção A | `overflow-x-auto rounded-xl border border-slate-100 bg-white; cabeçalho grid min-w-[900px] grid-cols-[190px_210px_1fr_260px] gap-4 bg-slate-50 px-4 py-4 text-xs font-semibold text-slate-500; linhas divide-y divide-slate-100 px-4 py-4` | `core/table` |
+| Listagem em linhas | A: Só um filete entre as linhas |  | `divide-y; item flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between (título text-sm font-bold, apoio text-xs text-[#64748B])` | novo |
+| Paginação ≠ | C: Botões Anterior e Próxima com texto |  | `flex flex-col gap-3 border-t border-slate-100 px-5 py-4 text-xs font-semibold text-slate-500 sm:flex-row sm:items-center sm:justify-between; botões outline sm h-8 rounded-lg px-3 text-xs; página atual rounded-lg bg-slate-50 px-3 py-1` | `platform/list-pagination` |
+| Seletor de visualização | B: Trilho cinza só com ícones |  | `flex h-10 shrink-0 items-center gap-1 rounded-xl bg-gray-100 p-1; botão h-8 w-8 rounded-lg; ativo bg-white text-gray-900 shadow-sm` | `platform/icon-radio-group` |
+| Estado vazio ≠ | D: Caixa com borda e ícone apagado |  | `flex min-h-[190px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center; título text-sm font-bold text-slate-800; apoio text-xs text-slate-400` | `platform/empty-state` |
+| Carregamento ≠ | B: Blocos bem claros, com borda |  | `animate-pulse rounded bg-slate-100 (Documentos admin); h-24 animate-pulse rounded-lg border border-[#EEF2F6] bg-[#F8FAFC] (Documentos colaborador); h-12 animate-pulse rounded-lg bg-muted (Ranking); rounded-md bg-gray-200 animate-pulse (Hydrive)` | `core/skeleton` |
+| Falha ao carregar | F: Ícone em quadrado rosa de vidro |  | `td p-16 text-center; ícone num quadrado w-14 h-14 rounded-2xl bg-red-50/60 backdrop-blur-sm border border-red-100/40; título text-sm font-semibold text-gray-700; botão Button outline sm h-9 text-xs rounded-xl bg-white/50` | `platform/error-state` |
+
+### Portal: cards
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Moldura do card ≠ | C: Canto de 16, sem borda, sombra leve |  | `rounded-2xl border-0 shadow-sm (sobre o Card: bg-card text-card-foreground) + CardContent p-6` | `core/card` |
+| Card de notícia | B: Capa grande, categoria sobre a foto | a opção A é o formato de lista e fica | `flex flex-col overflow-hidden cursor-pointer shadow-sm; raio 8px, borda 0, capa de 200px com categoria em pílula branca sobre a foto, p-4, título 16px semibold` | novo |
+| Card com capa | A: Foto no card todo, texto branco por cima |  | `Card group aspect-[16/9] overflow-hidden rounded-2xl border border-border/60 shadow-sm; degradê from-black/75 via-black/40 to-black/10; selos brancos rounded-full; barra de progresso h-2` | novo |
+| Card de pessoa | design system: Foto redonda grande, nome e botão de contorno |  | — | `platform/item-card` |
+| Pessoa em lista | A: Foto de 32, botão rosa pequeno | botão na cor do cliente (Rick, 16/12/2026) | `flex items-center gap-2 py-2 px-1 rounded-lg hover:bg-gray-50; foto size-8; fallback bg-pink-600; botão rounded-md bg-pink-600 px-2 py-1 text-xs` | novo |
+| Card de número | design system: Ícone e nome em cima, número embaixo |  | — | `platform/stat-card` |
+| Ranking e pódio | design system: Pódio com o primeiro na cor do cliente, os outros em cinza |  | — | `platform/podium` |
+| Card de documento | A: Prévia grande em fundo creme | em lista ou visualização menor, opção C | `group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white hover:border-orange-200 hover:shadow-xl; prévia aspect-[4/3] rounded-md bg-[#FFF9F0]; rodapé min-h-[60px] border-t px-3 py-2.5; nome text-[13px] font-bold` | `platform/file-thumbnail` |
+| Card de reconhecimento | D: Foto em estilo polaroid |  | `p-4 bg-white shadow-sm rounded-md ring-1 ring-gray-100; polaroid bg-white p-2 shadow-lg rotate-1 border border-gray-200 rounded-sm com foto w-32 h-32 rounded-sm` | novo |
+| Card de evento | A: Barra colorida, com categoria e data em selos |  | `group flex items-start gap-x-3 rounded-xl px-3 py-3.5 (sm: rounded-2xl px-4 py-3); fundo hoverColor #f3f4f6; barra w-1 rounded-full na cor da categoria; título text-sm font-semibold; categoria e data em pílulas text-[11px]` | novo |
+| Foto de perfil | C: Borda branca grossa, iniciais em fundo escuro |  | `UserAvatar size 144 border-[6px] border-white shadow-[0_18px_40px_rgba(15,23,42,0.16)]; fallback com fundo na cor primária do workspace e texto branco` | `core/avatar` |
+
+### Portal: blocos da página e interação
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Moldura do bloco | A: Fundo branco, canto de 8, sem borda, respiro de 24 |  | `style: background #ffffff; border-radius 8px; padding 24px; sem borda, sem sombra` | `core/card` |
+| Cabeçalho do bloco | C: Título de 20 com linha de apoio e link com seta |  | `flex items-center justify-between gap-3; h2 text-xl font-bold tracking-tight; link min-h-11 font-semibold` | novo |
+| Carrossel ≠ | A: Setas sobre o conteúdo, indicador embaixo |  | `seta: absolute left-2/right-2 z-10 flex h-8 w-8 rounded-full bg-white/55 shadow-md, ícone 18px; indicador: h 8px, ativo 24px na cor de destaque (#ec4899), inativo 8px #d1d5db, gap-1.5 mt-4` | `core/carousel` |
+| Curtir e reagir | D: Coração sobre a foto, em fundo escuro |  | `cartão: h-8 bg-black/50 texto branco 10px; pasta: h-7 w-7 bg-slate-50; visualização: h-10 w-10 bg-slate-100, curtido bg-red-50 text-red-500` | novo |
+| Comentário | A: Cartão cinza com Gostei e Responder |  | `item: rounded-lg bg-gray-50 p-3, avatar 36px (resposta 30px, sem fundo), nome text-sm semibold, tempo text-xs text-gray-500; campo: rounded-2xl border border-gray-200 bg-gray-50 py-1 pl-4 pr-1, enviar ícone azul 20px` | novo |
+| Lista de quem curtiu | A: Janela com abas por reação |  | `popover w-96 (no celular, folha de baixo); abas h-11 text-sm semibold com sublinhado; linha flex items-center gap-3 rounded-lg p-1.5; avatar 40px com ícone da reação 18px` | novo |
+| Formato da data | C: 12 de mar. 2026 às 14:30 | data sem hora usa o mesmo formato, sem “às” | `date-fns formatDate(..., "d 'de' MMM'.' yyyy 'às' HH:mm"), text-[13px] sm:text-xs text-gray-500` | `core/date-picker` |
+| Conteúdo sem capa | A: Foto genérica de banco de imagens |  | `getImageWithFallback: URL fixa do Unsplash (escritório/notícia) para qualquer notícia sem capa` | novo |
+| Foto em tela cheia | D: Fundo claro, atividade ao lado |  | `fixed inset-0 bg-slate-100/95 backdrop-blur-sm; cartão rounded-2xl border bg-white shadow-2xl, grade [imagem / 390px]; setas brancas com anel p-2 shadow-md` | novo |
+
+### Portal: estrutura da tela
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Título da página ≠ | D: 24, com uma linha embaixo |  | `wrapper: mb-6 border-b border-slate-100 pb-5; título: text-2xl font-bold tracking-normal text-slate-900; subtítulo: mt-1 text-sm font-medium text-slate-500` | `platform/page-title` |
+| Trilha de navegação ≠ | D: Seta redonda e nome em cinza-azulado |  | `flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-400; voltar: rounded-full p-1 text-slate-500 hover:bg-slate-100; último nível: font-bold text-slate-700` | `core/breadcrumb` |
+| Voltar | E: Texto escuro em negrito, com seta |  | `flex items-center gap-1 text-sm font-semibold text-foreground hover:underline` | `core/button` |
+| Abas ≠ | C: Pílulas soltas |  | `busca: px-5 py-2 rounded-full text-sm font-semibold transition-all; ativa bg-gray-900 text-white; inativa border border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-800. Fonte de dados: rounded-full px-3 py-1 text-sm font-medium, inativa bg-gray-100 text-gray-600 (ativa com cor do bloco). Quiz: ativa border-orange-200 bg-orange-50 text-orange-500.` | `core/tabs` |
+| Janela (modal) ≠ | E: Pequena, ícone no centro e botão largo | duas formas (Rick, 16/12/2026): ver as regras acima | `bg-white rounded-lg max-w-md w-full p-6 (sem borda; botão com a cor da marca em style)` | `core/dialog` |
+| Painel lateral | C: À direita, título maior |  | `organograma: fixed z-50 flex flex-col overflow-hidden bg-white text-slate-800 inset-y-0 right-0 w-[min(480px,100%)] border-l border-gray-200 shadow-[-12px_0_32px_rgba(15,23,42,0.12)]; notícia: fixed right-0 top-0 bottom-0 w-full md:w-[45%] bg-white shadow-2xl; galeria: absolute right-0 top-0 flex h-full w-full max-w-[430px] flex-col bg-white shadow-2xl` | `core/sheet` |
+| Confirmar exclusão | design system: Botão em vermelho fechado |  | — | `core/alert-dialog` |
+| Ações do item ≠ | C: Botão redondo sobre a imagem |  | `colaboradores: w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full shadow-sm; campanhas: h-8 w-8 bg-white/95 text-slate-700 shadow-sm; Drive: h-7 w-7 rounded-lg bg-white/95 text-gray-600 shadow-sm ring-1 ring-gray-200/80; galeria: h-9 w-9 rounded-full bg-black/45 text-white backdrop-blur` | `platform/row-actions` |
+| Menu que abre | B: Canto de 12, negrito, destaque laranja | destaque na cor do cliente (Rick, 16/12/2026) | `w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-950/15 (barra lateral/árvore: p-1.5); item: flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-[13px] font-bold text-gray-700 focus:bg-orange-50 focus:text-orange-600` | `core/dropdown-menu` |
+| Aviso rápido | A: Cartão menor, uma linha, com ícone |  | `Sonner sem opções (<SonnerToaster />): o CSS é o da biblioteca: caixa de 356px, fundo branco, borda cinza-clara, cantos 8px, sombra suave, fonte 13px, canto inferior direito. As classes da amostra reproduzem esses valores; não existem no código do portal.` | `core/toast` |
+| Aviso na tela | B: Caixas claras, cada tela com o seu tom | um tom só por tipo; a opção reunia variações | `rounded-xl border border-red-100 bg-red-50 p-5 text-sm text-red-700 (Painel); rounded-lg border border-red-200 bg-red-50 px-4 py-6 text-center text-red-800 (Galeria); rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-600 (Top); rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-[12px] font-semibold text-red-600 (Drive); rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 (Documentos)` | `core/alert` |
+| Dica ao passar o mouse | design system: Caixa clara com borda |  | — | `core/tooltip` |
+| Seção que abre e fecha | B: Bloco com cabeçalho cinza |  | `overflow-hidden rounded-xl border border-border/70 bg-background; cabeçalho: flex w-full items-center gap-3 bg-muted/40 px-4 py-4 text-left transition-colors hover:bg-muted/50; título text-sm font-semibold leading-tight text-foreground` | `core/accordion` |
+| Menu lateral de uma área | A: Ícone e texto, item ativo em azul claro |  | `grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)]; botão: flex min-h-11 w-full items-center gap-3 rounded-md py-2 pl-4 pr-3 text-left text-sm font-semibold leading-tight transition-colors; ativo: fundo #F7F9FC (style) e cor primária; inativo: #64748B; título de grupo: mb-2 px-4 text-[11px] font-bold uppercase tracking-wide text-[#123043]` | novo |
+
+### Portal: botões e selos
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Botão de ação principal ≠ | C: Cantos arredondados |  | `h-10 gap-2 rounded-xl px-4 (variações: h-11/h-12, w-full, font-semibold; raio 2xl com texto em caixa-alta no modal de reconhecimento)` | `core/button` |
+| Botão secundário | C: Contorno com cantos arredondados, negrito |  | `h-10 rounded-xl font-semibold border border-input bg-background hover:bg-accent` | `core/button` |
+| Botão só com ícone | A: Sem fundo, 32 |  | `h-8 w-8 hover:bg-accent hover:text-accent-foreground rounded-md (Button ghost size=icon; há também h-7 w-7 em 10 botões do HyDrive e da tabela)` | `core/button` |
+| Link de ação | design system: Texto na cor do cliente, sem seta |  | — | `core/button` |
+| Indicador de status ≠ | B: Pílula em tom suave |  | `gap-1.5 rounded-full px-2.5 py-1 + border-transparent bg-yellow-800/15 text-yellow-800 / bg-blue-700/15 text-blue-700 / bg-emerald-500/15 text-emerald-700` | `core/badge` |
+| Etiqueta de categoria | design system: Pílula cinza neutra | “Opção A porém colorido”: pílula clara na cor da categoria | — | `core/badge` |
+| Contador | B: Círculo vermelho pequeno sobre o ícone |  | `absolute -top-1 -right-1 bg-red-500 rounded-full text-xs text-white flex items-center justify-center h-4 w-4 (azul: bg-blue-500)` | `core/badge` |
+
+### Portal: formulários
+
+| Elemento | Escolha | Observação | Classes da amostra | Base |
+|---|---|---|---|---|
+| Campo de texto | design system: Canto de 4, os dois campos iguais |  | — | `core/input` |
+| Rótulo de campo | design system: Semibold, cinza-azulado escuro |  | — | `core/label` |
+| Mensagem de erro | design system: 14, vermelho, colado ao campo |  | — | `core/form-message` |
+| Seleção | design system: Canto de 4, igual ao campo de texto |  | — | `core/select` |
+| Seleção de vários itens | A: Etiquetas cinza dentro do campo |  | `w-full justify-between items-center gap-2 h-auto min-h-[40px] (Button outline) + chips Badge secondary px-1 text-gray-700 text-xs` | `platform/multi-select` |
+| Escolha de data | design system: Campo com calendário próprio, sempre em dd/mm/aaaa | “Opção A porém com opção de horas”: calendário do design system com hora opcional | — | `core/date-picker` |
+| Marcar e ligar | design system: Os três na cor do cliente |  | — | `core/checkbox`, `radio-group`, `switch` |
+| Cartão de opção | design system: Bolinha à esquerda, título e descrição |  | — | `platform/choice-card` |
+| Área de upload ≠ | B: Vertical, link laranja | link na cor do cliente (Rick, 16/12/2026) | `border-2 border-dashed rounded-lg p-5 transition-colors border-gray-200 hover:border-gray-300 (arrastando: border-[#E9501B] bg-orange-50)` | `platform/upload-area` |
+| Progresso | A: Barra de 8, preta | na cor do cliente (Rick, 16/12/2026) | `relative h-2 w-full overflow-hidden rounded-full bg-secondary > h-full bg-primary (rewards: h-1.5)` | `core/progress` |

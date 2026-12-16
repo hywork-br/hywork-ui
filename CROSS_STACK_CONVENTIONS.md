@@ -165,6 +165,21 @@ Estado (sucesso, atenção, erro, informação) e destrutivo **não** seguem a
 marca. O modo escuro continua referência técnica: a tinta é calculada contra o
 fundo branco.
 
+### Blocos do construtor de páginas — `@hywork/ui/blocks`
+
+O padrão do design system é o ponto de partida, e o que o administrador configurou fica por cima
+(Rick, 16/12/2026, HCK-137). O Craft.js grava na página também os valores padrão que ninguém
+escolheu, então trocar só o default não muda página existente, e ignorar o gravado apaga escolha.
+
+| Função | Quem chama | O que faz |
+|---|---|---|
+| `resolveBlocks(content)` | portal, ao desenhar; editor, ao abrir | valor igual a um padrão antigo conta como “não escolhido”; o resto vence o padrão. Marca o bloco (`custom.standard`) |
+| `packBlocks(content)` | editor, ao gravar | tira do bloco marcado o que é igual ao padrão, para ele acompanhar a próxima mudança |
+| `blockCraftDefaults(nome)` | editor, no `craft` do bloco | o bloco novo já nasce no padrão e marcado |
+
+Bloco fora de `blockStandards` passa intacto. **Ordem ao incluir um bloco:** o portal sobe com a
+versão nova antes do editor (ou junto), porque é ele que precisa ler o formato novo.
+
 ### A trava — `@hywork/ui/consumer-check`
 
 Para a regra não depender de revisão, o consumidor a cobra num teste:

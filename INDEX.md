@@ -117,10 +117,15 @@ src/
 ├── theme/
 │   └── brand.ts           brandThemeVars(hex) — puro, sem React
 │
+├── blocks/
+│   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults — puro, sem React
+│   └── standards.ts       o padrão de cada bloco e os padrões antigos (vazio na 0.27.0)
+│
 ├── platform.ts            entrada pública → core + platform
 ├── builder.ts             entrada pública → core + builder
 ├── charts.ts              entrada pública → gráficos; a única que importa o recharts
 ├── theme.ts               entrada pura (sem "use client") → brandThemeVars
+├── blocks.ts              entrada pura → padrão + escolhas do administrador nos blocos do construtor
 └── consumer-check.ts      entrada pura → trava contra sobrescrita de token
 
 tokens/
@@ -149,6 +154,7 @@ tailwind/
 | `src/builder.ts` | API pública para o `hw-cloud-builder` |
 | `src/charts.ts` | `@hywork/ui/charts` — gráficos; exige `recharts` (`>=3.1 <4`) no consumidor, e só esta entrada o importa |
 | `src/theme.ts` | `@hywork/ui/theme` — `brandThemeVars`, sem "use client" (Server Component, Node) |
+| `src/blocks.ts` | `@hywork/ui/blocks` — padrão dos blocos do construtor com as escolhas do administrador por cima, sem "use client" |
 | `src/consumer-check.ts` | `@hywork/ui/consumer-check` — `assertNoTokenOverrides`, para o teste do consumidor |
 | `tokens/core.css` | tokens comuns e as variáveis da aplicação — obrigatório nos dois consumidores, que não declaram cor própria |
 | `tailwind/<produto>-preset.cjs` | preset Tailwind por consumidor |
