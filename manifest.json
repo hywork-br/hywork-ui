@@ -268,6 +268,10 @@
   ],
   "native": [
     {
+      "name": "bar-list",
+      "file": "src/core/bar-list/index.tsx"
+    },
+    {
       "name": "brand-theme",
       "file": "src/core/brand-theme/index.tsx"
     },
@@ -286,6 +290,10 @@
     {
       "name": "date-picker",
       "file": "src/core/date-picker/index.tsx"
+    },
+    {
+      "name": "description-list",
+      "file": "src/core/description-list/index.tsx"
     },
     {
       "name": "file-thumbnail",
@@ -326,6 +334,10 @@
     {
       "name": "stat-card",
       "file": "src/core/stat-card/index.tsx"
+    },
+    {
+      "name": "stepper",
+      "file": "src/core/stepper/index.tsx"
     },
     {
       "name": "toast",

@@ -70,6 +70,9 @@ src/
 │   ├── stat-card/         📋  cartão de indicador; `iconTone`, `tone="highlight"`, `valueDetail` e `progress` na 0.16.0 (HCK-255, HCK-259); cabeçalho de 2 linhas com ícone na 0.16.1 — aguarda aval da PO — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
 │   ├── file-thumbnail/    📋  arquivo como miniatura clicável: imagem ou ícone do tipo, nome e tamanho; `src` opcional para URL que chega depois, imagem que falha cai no ícone — HCK-360, aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
 │   ├── podium/            📋  pódio 2º-1º-3º (1º em `primary`, com coroa), avatar com iniciais — HCK-382 (Rewards), aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── stepper/           📋  trilha de passos de wizard — aguarda aval da PO — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── bar-list/          📋  lista de barras proporcionais — lançado na 0.13.0; `marker`, `markerLabel` e `tone` por item na 0.16.0 (HCK-259) — aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
+│   ├── description-list/  📋  lista de leitura rótulo/valor (`<dl>`), 1 a 3 colunas com `span`, "—" no valor vazio — HCK-308; rótulo em peso normal e cor secundária, valor semibold (aval da PO, 03/11/2026, HCK-360); o resto do visual, aval da PO pendente — subiu para o core na 0.27.0 (segundo consumidor, HCK-137)
 │   └── …                  demais primitivas — todas com story
 │
 ├── platform/              Padrões do admin (hywork-plataform)
@@ -90,9 +93,6 @@ src/
 │   ├── page-title/        ✅  substitui 9 combinações
 │   ├── row-actions/       ✅  substitui botões soltos em 15 telas
 │   ├── upload-area/       ✅
-│   ├── stepper/           📋  trilha de passos de wizard — aguarda aval da PO
-│   ├── bar-list/          📋  lista de barras proporcionais — lançado na 0.13.0; `marker`, `markerLabel` e `tone` por item na 0.16.0 (HCK-259) — aval da PO pendente
-│   ├── description-list/  📋  lista de leitura rótulo/valor (`<dl>`), 1 a 3 colunas com `span`, "—" no valor vazio — HCK-308; rótulo em peso normal e cor secundária, valor semibold (aval da PO, 03/11/2026, HCK-360); o resto do visual, aval da PO pendente
 │   ├── search-combobox/   📋  busca com sugestões: o `SearchInput` com uma lista abaixo (combobox/listbox), itens filtrados e desenhados pela tela; ↑/↓, Enter, Esc fecha só a lista — HCK-435, aval da PO pendente
 │   ├── contained-sheet/   📋  painel que abre dentro do elemento, sem portal: ao lado (até 480px, não modal, sem fundo, o resto clicável) ou embaixo (modal, fundo só no elemento, alça, preso ao pé da tela); o `Sheet` não muda — HCK-435, aval da PO pendente
 │   ├── timeline/          📋  histórico em `<ol>` com ponto por tom — HCK-382, aval da PO pendente

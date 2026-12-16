@@ -8,7 +8,8 @@ Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-
   o portal nascem aqui, com o nome e a API do `core`/`platform` (lista no `INDEX.md`, escolhas no
   `DOMAIN_MODEL.md`). Cor de destaque é sempre a do workspace (`--primary`).
 - **Sobem para o `core`**, com o mesmo export em `@hywork/ui/platform`: `ItemCard`, `StatCard`,
-  `Podium`, `ChoiceCard` e `FileThumbnail`.
+  `Podium`, `ChoiceCard`, `FileThumbnail`, `Stepper`, `BarList` e `DescriptionList`. `ItemCard`
+  ganha `mediaSize` (forma vertical) e `Podium`, `avatar` por entrada.
 - **`@hywork/ui/blocks`** (entrada nova, sem React): `resolveBlocks`, `packBlocks` e
   `blockCraftDefaults` põem o padrão do design system embaixo e a escolha do administrador por cima
   em 55 blocos do construtor de páginas. `BRAND_COLOR`, `BRAND_FOREGROUND` e `withAlpha` dão a cor

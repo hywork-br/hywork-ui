@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/montserrat";
 import { Progress, RatingScale } from "../../src/core";
 import { StatCard } from "../../src/core";
-import { BarList } from "../../src/platform/index";
+import { BarList } from "../../src/core/index";
 import { brandThemeVars } from "../../src/theme";
 
 // The DHO result screens of 19/10/2026 (HCK-255, HCK-259, HCK-235) on the

@@ -24,7 +24,7 @@ const cargo: DescriptionListItem[] = [
 ];
 
 const meta = {
-  title: "Platform/Padrões/DescriptionList",
+  title: "Core/DescriptionList",
   component: DescriptionList,
   args: { items: pessoais, columns: 3, className: "w-full max-w-[920px]" },
   parameters: {

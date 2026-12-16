@@ -11,7 +11,7 @@ const passos: StepperStep[] = [
 ];
 
 const meta = {
-  title: "Platform/Padrões/Stepper",
+  title: "Core/Stepper",
   component: Stepper,
   args: { steps: passos },
   parameters: {

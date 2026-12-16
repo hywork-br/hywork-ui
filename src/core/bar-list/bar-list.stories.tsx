@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../../core/card";
-import { EmptyState } from "../empty-state";
+import { EmptyState } from "../../platform/empty-state";
 import { BarList, type BarListItem } from "./index";
 
 const areas: BarListItem[] = [
@@ -14,7 +14,7 @@ const areas: BarListItem[] = [
 ];
 
 const meta = {
-  title: "Platform/Padrões/BarList",
+  title: "Core/BarList",
   component: BarList,
   args: { items: areas, "aria-label": "Adesão por área", className: "w-full max-w-[420px]" },
   parameters: {
