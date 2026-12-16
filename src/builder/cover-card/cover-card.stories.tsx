@@ -25,3 +25,18 @@ export const SemCapa: Story = { args: { imageUrl: undefined, progress: 100 } };
 export const TituloLongo: Story = {
   args: { title: "Liderança na prática: como conduzir conversas difíceis com o time e entregar feedback que muda resultados", progress: 70 },
 };
+
+/** Capa alternativa, descrição e ação do card (campanha, cartões do construtor). */
+export const ComDescricaoEAcao: Story = {
+  args: {
+    imageUrl: undefined,
+    badges: ["Em andamento"],
+    description: "Some pontos a cada treino registrado e troque por prêmios na loja.",
+    fallback: <div className="absolute inset-0 bg-primary" />,
+    footer: (
+      <button type="button" className="h-9 rounded-xl bg-white px-4 text-sm font-semibold text-slate-900">
+        Participar
+      </button>
+    ),
+  },
+};

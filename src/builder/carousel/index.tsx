@@ -17,13 +17,15 @@ export interface CarouselIndicatorsProps extends Omit<React.HTMLAttributes<HTMLD
   onSelect: (index: number) => void;
   /** Cor escolhida pelo administrador; sem ela, a do cliente. */
   activeColor?: string;
+  /** Cor das outras bolinhas, quando o administrador escolheu. */
+  inactiveColor?: string;
 }
 
 /**
  * Uma bolinha por página: a ativa alonga (24x8) na cor do cliente, as outras são 8x8 cinza.
  * Solto, serve ao carrossel com motor próprio.
  */
-const CarouselIndicators = ({ count, selected, onSelect, activeColor, className, ...props }: CarouselIndicatorsProps) => {
+const CarouselIndicators = ({ count, selected, onSelect, activeColor, inactiveColor, className, ...props }: CarouselIndicatorsProps) => {
   if (count < 2) return null;
   return (
     <div className={cn("mt-4 flex justify-center gap-1.5", className)} {...props}>
@@ -38,7 +40,7 @@ const CarouselIndicators = ({ count, selected, onSelect, activeColor, className,
             "h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:!transition-none",
             i === selected ? "w-6 bg-primary" : "w-2 bg-gray-300",
           )}
-          style={i === selected && activeColor ? { backgroundColor: activeColor } : undefined}
+          style={{ backgroundColor: i === selected ? activeColor : inactiveColor }}
         />
       ))}
     </div>

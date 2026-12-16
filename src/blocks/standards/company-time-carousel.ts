@@ -34,7 +34,14 @@ export const companyTimeCarousel: BlockStandard = {
     buttonColor: "#ffffff",
     buttonTextColor: "#1a1a1a"
   },
+  // Sem valor no padrão: a faixa colorida e o confete só aparecem no card vertical quando alguém os escolheu.
   legacy: {
+    cardBackgroundColor: [
+      "#3b82f6"
+    ],
+    showConfetti: [
+      true
+    ],
     headerSize: [
       16,
       32

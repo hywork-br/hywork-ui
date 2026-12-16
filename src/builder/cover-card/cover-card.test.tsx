@@ -29,6 +29,27 @@ describe("CoverCard", () => {
     expect(onOpen).toHaveBeenCalled();
   });
 
+  it("descrição, rodapé clicável e capa alternativa quando não há foto", () => {
+    const onOpen = vi.fn();
+    const onBuy = vi.fn();
+    const { rerender } = render(
+      <CoverCard
+        title="T"
+        description="Resumo"
+        fallback={<i data-testid="degrade" />}
+        footer={<button onClick={onBuy}>Participar</button>}
+        onOpen={onOpen}
+      />,
+    );
+    expect(screen.getByText("Resumo").className).toContain("line-clamp-2");
+    expect(screen.getByTestId("degrade")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Participar" }));
+    expect(onBuy).toHaveBeenCalled();
+    expect(onOpen).not.toHaveBeenCalled();
+    rerender(<CoverCard title="T" imageUrl="/a.png" fallback={<i data-testid="degrade" />} />);
+    expect(screen.queryByTestId("degrade")).toBeNull();
+  });
+
   it("style por parte vence", () => {
     render(<CoverCard title="T" styles={{ title: { color: "rgb(1, 2, 3)" } }} />);
     expect(screen.getByText("T")).toHaveStyle({ color: "rgb(1, 2, 3)" });
