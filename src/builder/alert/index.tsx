@@ -6,7 +6,7 @@ import { Alert as CoreAlert, AlertDescription, AlertTitle } from "../../core/ale
 /**
  * Aviso na tela do portal (HCK-137, escolha da PO "B": caixas claras, um tom por tipo).
  * Mesma API do `Alert` do core (variantes e `action`); só troca o tom: fundo -50,
- * borda -200 e texto escuro do mesmo matiz, cantos 8. Cores de estado, fixas.
+ * borda -200 e texto escuro do mesmo matiz, cantos 8px. Cores de estado, fixas.
  * `warning` usa o amarelo da paleta (a amostra tinha âmbar e laranja, fora dela).
  */
 const tone = {
@@ -20,7 +20,7 @@ const tone = {
 
 const Alert = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<typeof CoreAlert>>(
   ({ className, variant, ...props }, ref) => (
-    <CoreAlert ref={ref} variant={variant} className={cn("rounded-lg", tone[variant ?? "default"], className)} {...props} />
+    <CoreAlert ref={ref} variant={variant} className={cn("rounded-md", tone[variant ?? "default"], className)} {...props} />
   ),
 );
 Alert.displayName = "Alert";

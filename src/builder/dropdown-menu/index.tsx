@@ -14,13 +14,13 @@ import {
 } from "../../core/dropdown-menu";
 
 /**
- * Menu suspenso do portal (HCK-137, escolha da PO "B": cantos 12, negrito, destaque).
+ * Menu suspenso do portal (HCK-137, escolha da PO "B": cantos 12px, negrito, destaque).
  * Mesma API do core. O destaque laranja da amostra segue a cor do cliente, em tom
  * suave (`primary-soft` com `primary-soft-foreground`, contraste calculado no DS).
- * Item destrutivo: a tela passa `text-destructive focus:text-destructive`, como no core.
+ * Item destrutivo: a tela passa `destructive` (texto vermelho e, no foco, fundo `red-50`).
  */
-const panel = "w-56 rounded-xl border-gray-200 bg-popover p-2 shadow-2xl shadow-gray-950/15";
-const item = "cursor-pointer gap-2.5 rounded-lg px-2.5 py-2.5 text-[13px] font-bold text-gray-700 focus:bg-primary-soft focus:text-primary-soft-foreground";
+const panel = "w-56 rounded-lg border-gray-200 bg-popover p-2 shadow-2xl shadow-gray-950/15";
+const item = "cursor-pointer gap-2.5 rounded-md px-2.5 py-2.5 text-[13px] font-bold text-gray-700 focus:bg-primary-soft focus:text-primary-soft-foreground";
 
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof CoreContent>,
@@ -34,10 +34,15 @@ const DropdownMenuSubContent = React.forwardRef<
 >(({ className, ...props }, ref) => <CoreSubContent ref={ref} className={cn(panel, className)} {...props} />);
 DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
+// Fica fora do `item` para valer também nos checkbox/radio quando a tela marca o destrutivo.
+const destructive = "text-destructive focus:bg-red-50 focus:text-destructive";
+
 const DropdownMenuItem = React.forwardRef<
   React.ElementRef<typeof CoreItem>,
-  React.ComponentPropsWithoutRef<typeof CoreItem>
->(({ className, ...props }, ref) => <CoreItem ref={ref} className={cn(item, className)} {...props} />);
+  React.ComponentPropsWithoutRef<typeof CoreItem> & { destructive?: boolean }
+>(({ className, destructive: isDestructive, ...props }, ref) => (
+  <CoreItem ref={ref} className={cn(item, isDestructive && destructive, className)} {...props} />
+));
 DropdownMenuItem.displayName = "DropdownMenuItem";
 
 const DropdownMenuSubTrigger = React.forwardRef<

@@ -16,7 +16,7 @@ describe("Accordion do portal", () => {
         </AccordionItem>
       </Accordion>,
     );
-    expect(screen.getByTestId("item")).toHaveClass("rounded-xl", "border-border/70", "overflow-hidden");
+    expect(screen.getByTestId("item")).toHaveClass("rounded-lg", "border-border/70", "overflow-hidden");
     expect(screen.getByTestId("item")).not.toHaveClass("border-b");
     const gatilho = screen.getByRole("button", { name: "1. Fundamentos" });
     expect(gatilho).toHaveClass("bg-muted/40", "px-4", "py-4", "font-semibold");

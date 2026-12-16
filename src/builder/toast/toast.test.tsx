@@ -11,7 +11,7 @@ describe("Toast do portal", () => {
       toast({ title: "Evidência enviada. Ela está em análise." });
     });
     const cartao = screen.getByText("Evidência enviada. Ela está em análise.").closest("li");
-    expect(cartao).toHaveClass("rounded-lg", "border-gray-200", "bg-background", "text-[13px]");
+    expect(cartao).toHaveClass("rounded-md", "border-gray-200", "bg-background", "text-[13px]");
     expect(cartao?.querySelector("svg.text-emerald-600")).not.toBeNull();
     expect(container).toBeTruthy();
   });

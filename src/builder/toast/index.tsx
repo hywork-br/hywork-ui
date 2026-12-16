@@ -22,7 +22,7 @@ import {
  * branco nos dois: o fundo vermelho cheio do erro sai de uso.
  */
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center gap-1.5 overflow-hidden rounded-lg border border-gray-200 bg-background p-4 pr-8 text-[13px] text-gray-900 shadow-lg transition-all motion-reduce:!transition-none data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out motion-reduce:!animate-none data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
+  "group pointer-events-auto relative flex w-full items-center gap-1.5 overflow-hidden rounded-md border border-gray-200 bg-background p-4 pr-8 text-[13px] text-gray-900 shadow-lg transition-all motion-reduce:!transition-none data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out motion-reduce:!animate-none data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
   {
     variants: { variant: { default: "", destructive: "" } },
     defaultVariants: { variant: "default" },

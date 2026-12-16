@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialog, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "../../core/alert-dialog";
-import { buttonVariants } from "../../core/button";
+import { AlertDialogAction, AlertDialogCancel } from "./index";
 
-describe("Confirmar exclusão (core/alert-dialog como está)", () => {
+describe("Confirmar exclusão (core/alert-dialog; botões do portal)", () => {
   it("a ação vermelha fechada vem de buttonVariants destructive, sem sobra do primário", () => {
     render(
       <AlertDialog open>
@@ -18,14 +18,14 @@ describe("Confirmar exclusão (core/alert-dialog como está)", () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction className={buttonVariants({ variant: "destructive" })}>Excluir</AlertDialogAction>
+            <AlertDialogAction variant="destructive">Excluir</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>,
     );
     const excluir = screen.getByRole("button", { name: "Excluir" });
     expect(excluir).toHaveClass("bg-destructive", "text-destructive-foreground");
-    expect(excluir).not.toHaveClass("bg-primary");
+    expect(excluir.className).not.toMatch(/primary/);
     expect(screen.getByRole("button", { name: "Cancelar" })).toHaveClass("border", "bg-background");
   });
 });

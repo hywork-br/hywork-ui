@@ -15,7 +15,7 @@ import {
 /**
  * Janela do portal (HCK-137, escolha da PO "E" + decisão do Rick, 16/12/2026).
  *
- * Mesma API do `Dialog` do core. Duas formas, o mesmo estilo (cantos 8, sem borda,
+ * Mesma API do `Dialog` do core. Duas formas, o mesmo estilo (cantos 8 do portal, sem borda,
  * título 20 semibold, texto cinza):
  *  - padrão: formulário e conteúdo; alinhada à esquerda, rolagem por dentro.
  *  - `compact`: aviso ou confirmação curta; pequena, ícone no centro (`DialogIcon`)
@@ -31,7 +31,7 @@ const DialogContent = React.forwardRef<
     ref={ref}
     // O X some na forma curta: a amostra fecha pelo botão.
     showCloseButton={showCloseButton ?? !compact}
-    className={cn("max-w-lg rounded-lg border-0", compact && "max-w-md", className)}
+    className={cn("max-w-lg rounded-md border-0 sm:rounded-md", compact && "max-w-md", className)}
     {...props}
   >
     <CompactContext.Provider value={compact}>{children}</CompactContext.Provider>

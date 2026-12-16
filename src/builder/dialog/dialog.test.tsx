@@ -24,7 +24,7 @@ describe("Dialog do portal", () => {
   it("forma padrão: esquerda, sem borda, com X, largura que a tela pode trocar", () => {
     abrir();
     const janela = screen.getByRole("dialog");
-    expect(janela).toHaveClass("rounded-lg", "border-0", "max-w-lg");
+    expect(janela).toHaveClass("rounded-md", "sm:rounded-md", "border-0", "max-w-lg");
     expect(screen.getByText("Domínio não autorizado").parentElement).toHaveClass("text-left");
     expect(screen.getByRole("button", { name: "Fechar" })).toBeInTheDocument();
   });

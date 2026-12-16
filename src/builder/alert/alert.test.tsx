@@ -12,7 +12,7 @@ describe("Alert do portal", () => {
   ] as const)("tom %s: caixa clara", (variant, fundo, borda) => {
     render(<Alert variant={variant}><AlertTitle>Aviso</AlertTitle></Alert>);
     const aviso = screen.getByRole("alert");
-    expect(aviso).toHaveClass("rounded-lg", fundo, borda);
+    expect(aviso).toHaveClass("rounded-md", fundo, borda);
     // O tom do core não sobra por baixo.
     expect(aviso.className).not.toMatch(/\/10|\/50/);
   });

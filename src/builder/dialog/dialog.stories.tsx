@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlertCircle } from "lucide-react";
-import { Button } from "../../core/button";
+import { Button } from "../button";
 import { Input } from "../../core/input";
 import { Label } from "../../core/label";
 import { Dialog } from "../../core/dialog";

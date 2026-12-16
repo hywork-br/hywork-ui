@@ -14,7 +14,7 @@ describe("RowActions do portal", () => {
     await user.click(gatilho);
     const item = await screen.findByRole("menuitem", { name: "Excluir" });
     expect(item).toHaveClass("text-destructive");
-    expect(screen.getByRole("menu")).toHaveClass("rounded-xl");
+    expect(screen.getByRole("menu")).toHaveClass("rounded-lg");
     await user.click(item);
     expect(excluir).toHaveBeenCalled();
   });

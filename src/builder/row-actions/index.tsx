@@ -4,7 +4,7 @@ import * as React from "react";
 import { MoreVertical } from "lucide-react";
 
 import { cn } from "../../lib/cn";
-import { Button } from "../../core/button";
+import { Button } from "../button";
 import { DropdownMenu, DropdownMenuSeparator, DropdownMenuTrigger } from "../../core/dropdown-menu";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel } from "../dropdown-menu";
 
@@ -39,7 +39,7 @@ function RowActions({ actions, label, disabled = false, triggerLabel = "Ações 
       key={action.label}
       onSelect={action.onSelect}
       disabled={action.disabled}
-      className={cn(action.destructive && "text-destructive focus:text-destructive")}
+      destructive={action.destructive}
     >
       {action.icon}
       {action.label}

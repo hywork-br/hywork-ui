@@ -14,7 +14,7 @@ export const Padrao: Story = {
       <DropdownMenuTrigger>Ações</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem><Download className="h-4 w-4" />Baixar</DropdownMenuItem>
-        <DropdownMenuItem className="text-destructive focus:text-destructive">
+        <DropdownMenuItem destructive>
           <Trash2 className="h-4 w-4" />Excluir
         </DropdownMenuItem>
       </DropdownMenuContent>

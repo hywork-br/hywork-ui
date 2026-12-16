@@ -12,7 +12,7 @@ import {
 
 /**
  * Acordeão do portal (HCK-137, escolha da PO "B": bloco com cabeçalho cinza).
- * Mesma API do core; cada item é um bloco com borda e cantos 12.
+ * Mesma API do core; cada item é um bloco com borda e cantos 12px.
  */
 const AccordionItem = React.forwardRef<
   React.ElementRef<typeof CoreAccordionItem>,
@@ -20,7 +20,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CoreAccordionItem
     ref={ref}
-    className={cn("mt-3 overflow-hidden rounded-xl border border-border/70 bg-background first:mt-0", className)}
+    className={cn("mt-3 overflow-hidden rounded-lg border border-border/70 bg-background first:mt-0", className)}
     {...props}
   />
 ));
