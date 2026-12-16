@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blockCraftDefaults, packBlocks, resolveBlocks, type BlockStandard } from "./index";
+import { blockCraftDefaults, blockStandards, BRAND_COLOR, packBlocks, resolveBlocks, withAlpha, type BlockStandard } from "./index";
 
 const standards: BlockStandard[] = [
   {
@@ -51,7 +51,7 @@ describe("resolveBlocks", () => {
   it("devolve o mesmo objeto quando nenhum bloco segue o padrão", () => {
     const content = page({ borderRadius: 4 }, {}, "Feed");
     expect(resolveBlocks(content, standards)).toBe(content);
-    expect(resolveBlocks(page({ borderRadius: 4 })).a.props).toEqual({ borderRadius: 4 });
+    expect(resolveBlocks(page({ borderRadius: 4 }), []).a.props).toEqual({ borderRadius: 4 });
     expect(resolveBlocks(null, standards)).toBeNull();
   });
 });
@@ -88,5 +88,26 @@ describe("blockCraftDefaults", () => {
   it("dá o padrão e a marca do bloco novo", () => {
     expect(blockCraftDefaults("Botao", standards)).toEqual({ props: standards[0]!.props, custom: { standard: true } });
     expect(blockCraftDefaults("Feed", standards)).toBeUndefined();
+  });
+});
+
+describe("blockStandards", () => {
+  it("cada nome de bloco aparece uma vez só", () => {
+    const names = blockStandards.flatMap((standard) => standard.names);
+    expect(names.length).toBe(new Set(names).size);
+  });
+
+  it("troca a cor antiga pela do cliente e mantém a escolhida", () => {
+    expect(resolveBlocks(page({ backgroundColor: "#014973" }, {}, "Button")).a.props).toMatchObject({ backgroundColor: BRAND_COLOR });
+    expect(resolveBlocks(page({ backgroundColor: "#ff0000" }, {}, "Button")).a.props).toMatchObject({ backgroundColor: "#ff0000" });
+  });
+});
+
+describe("withAlpha", () => {
+  it("aceita hexadecimal, a cor do cliente e devolve o resto como veio", () => {
+    expect(withAlpha("#ff0000", 0.1)).toBe("rgba(255, 0, 0, 0.1)");
+    expect(withAlpha("#f00", 0.1)).toBe("rgba(255, 0, 0, 0.1)");
+    expect(withAlpha(BRAND_COLOR, 0.1)).toBe("hsl(var(--primary) / 0.1)");
+    expect(withAlpha("transparent", 0.1)).toBe("transparent");
   });
 });

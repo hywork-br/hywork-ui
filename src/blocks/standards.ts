@@ -1,3 +1,59 @@
+import { academyElement } from "./standards/academy-element";
+import { accordionComponent } from "./standards/accordion-component";
+import { ambassadorsRanking } from "./standards/ambassadors-ranking";
+import { birthdayCarousel } from "./standards/birthday-carousel";
+import { birthdayDisplay } from "./standards/birthday-display";
+import { birthdayList } from "./standards/birthday-list";
+import { breadcrumb } from "./standards/breadcrumb";
+import { button } from "./standards/button";
+import { calendar } from "./standards/calendar";
+import { campaignChallenges } from "./standards/campaign-challenges";
+import { campaignRanking } from "./standards/campaign-ranking";
+import { campaigns } from "./standards/campaigns";
+import { cardCarousel } from "./standards/card-carousel";
+import { cardGrid } from "./standards/card-grid";
+import { collaboratorsList } from "./standards/collaborators-list";
+import { collaboratorsPage } from "./standards/collaborators-page";
+import { collapsibleSidebar } from "./standards/collapsible-sidebar";
+import { commentsSystem } from "./standards/comments-system";
+import { companyTimeCarousel } from "./standards/company-time-carousel";
+import { companyTimeList } from "./standards/company-time-list";
+import { countdown } from "./standards/countdown";
+import { destaqueColaboradores } from "./standards/destaque-colaboradores";
+import { documentManagementElement } from "./standards/document-management-element";
+import { dynamicTable } from "./standards/dynamic-table";
+import { engagedRanking } from "./standards/engaged-ranking";
+import { enhancedImageGallery } from "./standards/enhanced-image-gallery";
+import { eventCalendar } from "./standards/event-calendar";
+import { feed } from "./standards/feed";
+import { fileMedia } from "./standards/file-media";
+import { formBuilder } from "./standards/form-builder";
+import { forumComponent } from "./standards/forum-component";
+import { heroSection } from "./standards/hero-section";
+import { highlightedLinks } from "./standards/highlighted-links";
+import { hydrive } from "./standards/hydrive";
+import { kanbanBoard } from "./standards/kanban-board";
+import { mediaGalleryElement } from "./standards/media-gallery-element";
+import { moodMeter } from "./standards/mood-meter";
+import { myPendingActions } from "./standards/my-pending-actions";
+import { newHiresCarousel } from "./standards/new-hires-carousel";
+import { newHiresList } from "./standards/new-hires-list";
+import { newsArticleLayout } from "./standards/news-article-layout";
+import { newsListPageWithData } from "./standards/news-list-page-with-data";
+import { newsWebpart } from "./standards/news-webpart";
+import { organograma } from "./standards/organograma";
+import { pessoas } from "./standards/pessoas";
+import { productTabs } from "./standards/product-tabs";
+import { quickLinks } from "./standards/quick-links";
+import { recognitionsElement } from "./standards/recognitions-element";
+import { recognitionWall } from "./standards/recognition-wall";
+import { rewardsMonthRanking } from "./standards/rewards-month-ranking";
+import { rewardsMyChallenges } from "./standards/rewards-my-challenges";
+import { sourceBlock } from "./standards/source-block";
+import { tabPanel } from "./standards/tab-panel";
+import { teamListing } from "./standards/team-listing";
+import { topRecognitions } from "./standards/top-recognitions";
+
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
   /** Todos os `resolvedName` com que o bloco aparece no conteúdo das páginas. */
@@ -16,4 +72,61 @@ export interface BlockStandard {
  * funções de `index.ts`. Antes de incluir um, suba esta versão no portal: ele
  * precisa saber ler a página antes de o editor gravá-la no formato novo.
  */
-export const blockStandards: readonly BlockStandard[] = [];
+export const blockStandards: readonly BlockStandard[] = [
+  academyElement,
+  accordionComponent,
+  ambassadorsRanking,
+  birthdayCarousel,
+  birthdayDisplay,
+  birthdayList,
+  breadcrumb,
+  button,
+  calendar,
+  campaignChallenges,
+  campaignRanking,
+  campaigns,
+  cardCarousel,
+  cardGrid,
+  collaboratorsList,
+  collaboratorsPage,
+  collapsibleSidebar,
+  commentsSystem,
+  companyTimeCarousel,
+  companyTimeList,
+  countdown,
+  destaqueColaboradores,
+  documentManagementElement,
+  dynamicTable,
+  engagedRanking,
+  enhancedImageGallery,
+  eventCalendar,
+  feed,
+  fileMedia,
+  formBuilder,
+  forumComponent,
+  heroSection,
+  highlightedLinks,
+  hydrive,
+  kanbanBoard,
+  mediaGalleryElement,
+  moodMeter,
+  myPendingActions,
+  newHiresCarousel,
+  newHiresList,
+  newsArticleLayout,
+  newsListPageWithData,
+  newsWebpart,
+  organograma,
+  pessoas,
+  productTabs,
+  quickLinks,
+  recognitionsElement,
+  recognitionWall,
+  rewardsMonthRanking,
+  rewardsMyChallenges,
+  sourceBlock,
+  tabPanel,
+  teamListing,
+  topRecognitions,
+];
+
