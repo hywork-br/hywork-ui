@@ -78,6 +78,10 @@ export interface TablePersonCellProps extends Omit<React.TdHTMLAttributes<HTMLTa
   /** Linha de apoio abaixo do nome (cargo, área). */
   description?: string;
   imageUrl?: string;
+  /** Foto pronta, no lugar da de `imageUrl`. */
+  avatar?: React.ReactNode;
+  /** Ao lado do nome: selos. */
+  nameExtra?: React.ReactNode;
 }
 
 const initials = (name: string) =>
@@ -90,17 +94,22 @@ const initials = (name: string) =>
 
 /** Célula de pessoa: foto de 40px (iniciais se não houver) ao lado do nome. */
 const TablePersonCell = React.forwardRef<HTMLTableCellElement, TablePersonCellProps>(
-  ({ name, description, imageUrl, className, ...props }, ref) => (
+  ({ name, description, imageUrl, avatar, nameExtra, className, ...props }, ref) => (
     <TableCell ref={ref} className={className} {...props}>
       <div className="flex min-w-0 items-center gap-3">
-        <Avatar className="size-10">
-          {imageUrl && <AvatarImage src={imageUrl} alt="" />}
-          <AvatarFallback tone={avatarToneFor(name)} aria-hidden="true">
-            {initials(name)}
-          </AvatarFallback>
-        </Avatar>
+        {avatar ?? (
+          <Avatar className="size-10">
+            {imageUrl && <AvatarImage src={imageUrl} alt="" />}
+            <AvatarFallback tone={avatarToneFor(name)} aria-hidden="true">
+              {initials(name)}
+            </AvatarFallback>
+          </Avatar>
+        )}
         <div className="min-w-0">
-          <p className="line-clamp-2 break-words font-semibold text-slate-900">{name}</p>
+          <div className="flex items-center gap-1.5">
+            <p className="line-clamp-2 break-words font-semibold text-slate-900">{name}</p>
+            {nameExtra}
+          </div>
           {description && <p className="line-clamp-1 text-xs font-medium text-slate-500">{description}</p>}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FileThumbnail } from "../../core/file-thumbnail";
+import { Badge } from "../badge";
 import { DocumentCard } from "./index";
 
 const meta = {
@@ -20,7 +20,9 @@ export const NomeLongo: Story = {
   args: { name: "Relatório trimestral de resultados consolidados da operação nacional.pdf" },
 };
 
-/** Em lista ou visualização menor, a escolha é o `FileThumbnail` (opção C), que vive no core. */
-export const EmListaUsaFileThumbnail: Story = {
-  render: () => <FileThumbnail name="Relatório trimestral.pdf" mime="application/pdf" sizeLabel="2,4 MB" onOpen={() => {}} />,
+/** Em lista ou visualização menor: opção C. */
+export const EmLista: Story = {
+  render: () => (
+    <DocumentCard layout="list" name="Políticas internas" sizeLabel="8 documentos" status={<Badge variant="warning">2 pendentes</Badge>} onOpen={() => {}} />
+  ),
 };

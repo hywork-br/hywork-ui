@@ -17,8 +17,10 @@ export type PodiumEntry = {
   name: string;
   subtitle?: string;
   avatarUrl?: string | null;
+  /** Foto pronta, no lugar da de `avatarUrl`. Cuida do próprio tamanho. */
+  avatar?: React.ReactNode;
   /** Já formatado pela tela ("1.250 pts"). */
-  value: string;
+  value: React.ReactNode;
   highlight?: boolean;
 };
 
@@ -57,10 +59,12 @@ export function Podium({ entries, crownLabel = "1º lugar", className, ...props 
             )}
           >
             {first && <Crown role="img" aria-label={crownLabel} className="h-6 w-6 text-primary-ink" />}
-            <Avatar className={cn("h-14 w-14", first && "h-16 w-16 ring-2 ring-primary")}>
-              {e.avatarUrl && <AvatarImage src={e.avatarUrl} alt="" />}
-              <AvatarFallback className="text-sm font-medium">{initials(e.name)}</AvatarFallback>
-            </Avatar>
+            {e.avatar ?? (
+              <Avatar className={cn("h-14 w-14", first && "h-16 w-16 ring-2 ring-primary")}>
+                {e.avatarUrl && <AvatarImage src={e.avatarUrl} alt="" />}
+                <AvatarFallback className="text-sm font-medium">{initials(e.name)}</AvatarFallback>
+              </Avatar>
+            )}
             <div className="min-w-0 max-w-full">
               <p className="truncate text-sm font-medium" title={e.name}>
                 {e.name}

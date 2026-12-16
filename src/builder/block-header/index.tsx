@@ -15,11 +15,13 @@ export interface BlockHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>
   /** Com `href` o link é uma âncora; só com `onAction`, um botão. */
   href?: string;
   onAction?: () => void;
+  /** Botão, dica ou outro controle à direita, no lugar do link. */
+  action?: React.ReactNode;
 }
 
 /** Cabeçalho do bloco (PO, HCK-137, opção C): título de 20, linha de apoio e link com seta. */
 const BlockHeader = React.forwardRef<HTMLElement, BlockHeaderProps>(
-  ({ title, description, actionLabel, href, onAction, classNames, styles, className, style, ...props }, ref) => {
+  ({ title, description, actionLabel, href, onAction, action, classNames, styles, className, style, ...props }, ref) => {
     const actionClass = cn(
       "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-primary-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       classNames?.action,
@@ -47,7 +49,8 @@ const BlockHeader = React.forwardRef<HTMLElement, BlockHeaderProps>(
             </p>
           )}
         </div>
-        {actionLabel &&
+        {action}
+        {!action && actionLabel &&
           (href ? (
             <a href={href} onClick={onAction} className={actionClass} style={styles?.action}>
               {inner}

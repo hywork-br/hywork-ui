@@ -30,4 +30,14 @@ describe("DocumentCard", () => {
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.queryByRole("link")).toBeNull();
   });
+
+  it("em lista: ícone à esquerda, sem a prévia grande, com selo e ações", () => {
+    const { container } = render(
+      <DocumentCard layout="list" name="Políticas" sizeLabel="8 documentos" status="2 pendentes" actions={<button type="button">Baixar</button>} />,
+    );
+    expect(container.querySelector(".bg-hw-document-preview")).toBeNull();
+    expect(screen.getByText("8 documentos")).toBeInTheDocument();
+    expect(screen.getByText("2 pendentes")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Baixar" })).toBeInTheDocument();
+  });
 });

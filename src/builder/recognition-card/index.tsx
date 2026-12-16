@@ -46,9 +46,9 @@ const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
           </p>
           {nameExtra}
         </div>
-        <p className={cn("text-center text-sm text-gray-700", classNames?.message)} style={styles?.message}>
+        <div className={cn("text-center text-sm text-gray-700", classNames?.message)} style={styles?.message}>
           {message}
-        </p>
+        </div>
         {footer}
       </div>
     </div>
