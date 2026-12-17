@@ -16,6 +16,11 @@ describe("RecognitionCard", () => {
     expect(screen.getByText("AR")).toBeInTheDocument();
   });
 
+  it("o selo da categoria fica junto da foto, dentro da moldura", () => {
+    const { container } = render(<RecognitionCard name="Ana" message="Valeu" photoBadge={<span>selo</span>} />);
+    expect(container.querySelector(".rotate-1")).toContainElement(screen.getByText("selo"));
+  });
+
   it("style por parte vence", () => {
     render(<RecognitionCard name="Ana" message="Valeu" styles={{ message: { color: "rgb(1, 2, 3)" } }} />);
     expect(screen.getByText("Valeu")).toHaveStyle({ color: "rgb(1, 2, 3)" });

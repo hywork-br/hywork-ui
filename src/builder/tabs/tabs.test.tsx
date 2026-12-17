@@ -39,7 +39,7 @@ describe("Tabs do portal", () => {
     render(abas);
     const aba = screen.getByRole("tab", { name: "Tudo" });
     expect(aba).not.toHaveClass("border-b-2", "h-12", "rounded-none", "-mb-px");
-    expect(screen.getByRole("tablist")).not.toHaveClass("h-12", "grid");
+    expect(screen.getByRole("tablist")).not.toHaveClass("h-12", "grid", "w-full");
   });
 
   it("no celular quebra para a linha de baixo, sem cortar o texto", () => {

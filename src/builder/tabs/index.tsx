@@ -16,7 +16,8 @@ import {
  * do cliente (a amostra usava preto, laranja e a cor do bloco: todas viram a
  * marca); as outras têm borda cinza. Mesma API do `Tabs` do core.
  *
- * As pílulas que não cabem quebram para a linha de baixo, também no celular.
+ * As pílulas que não cabem quebram para a linha de baixo, também no celular. A
+ * lista tem a largura das pílulas: numa barra, os botões ao lado não descem.
  * A orientação vertical segue o core.
  */
 const TabsList = React.forwardRef<
@@ -26,7 +27,7 @@ const TabsList = React.forwardRef<
   <CoreTabsList
     ref={ref}
     className={cn(
-      "flex h-auto flex-wrap gap-2 data-[orientation=horizontal]:overflow-visible data-[orientation=horizontal]:shadow-none",
+      "flex h-auto w-auto flex-wrap gap-2 data-[orientation=horizontal]:overflow-visible data-[orientation=horizontal]:shadow-none",
       className,
     )}
     {...props}
