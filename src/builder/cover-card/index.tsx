@@ -50,7 +50,7 @@ const CoverCard = React.forwardRef<HTMLElement, CoverCardProps>(
         </div>
         {/* sem posição aqui: o link do título precisa cobrir o card todo */}
         <div className="z-[1] flex min-w-0 flex-1 flex-col justify-end p-4 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
-          <div className="space-y-2">
+          <div className="space-y-3">
             {badges && badges.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {badges.map((badge, i) => (

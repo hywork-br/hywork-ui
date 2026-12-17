@@ -19,11 +19,13 @@ export interface RecognitionCardProps extends Omit<React.HTMLAttributes<HTMLDivE
   footer?: React.ReactNode;
   /** O texto do reconhecimento. */
   message: React.ReactNode;
+  /** Selo da categoria, preso ao canto da foto (PO, validação de 17/12). */
+  photoBadge?: React.ReactNode;
 }
 
 /** Reconhecimento (PO, HCK-137, opção D): a foto numa moldura de polaroid, levemente inclinada. */
 const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
-  ({ name, imageUrl, nameExtra, message, footer, classNames, styles, className, style, ...props }, ref) => (
+  ({ name, imageUrl, nameExtra, message, footer, photoBadge, classNames, styles, className, style, ...props }, ref) => (
     <div
       ref={ref}
       className={cn("rounded bg-white p-4 shadow-sm ring-1 ring-gray-100", className, classNames?.root)}
@@ -31,7 +33,7 @@ const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
       {...props}
     >
       <div className="flex flex-col items-center gap-3">
-        <div className="rotate-1 rounded-sm border border-gray-200 bg-white p-2 shadow-lg">
+        <div className="relative rotate-1 rounded-sm border border-gray-200 bg-white p-2 shadow-lg">
           <Avatar
             className={cn("block h-32 w-32 rounded-sm", classNames?.photo)}
             style={styles?.photo}
@@ -39,6 +41,7 @@ const RecognitionCard = React.forwardRef<HTMLDivElement, RecognitionCardProps>(
             {imageUrl && <AvatarImage src={imageUrl} alt={name} />}
             <AvatarFallback className="rounded-sm text-2xl">{initials(name)}</AvatarFallback>
           </Avatar>
+          {photoBadge && <div className="absolute -bottom-3 -right-5 -rotate-1">{photoBadge}</div>}
         </div>
         <div className="flex items-center gap-1.5">
           <p className={cn("text-sm font-semibold text-gray-900", classNames?.name)} style={styles?.name}>

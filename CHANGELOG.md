@@ -18,6 +18,9 @@ Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-
 - **Tokens**: `tokens/builder.css` com a borda e o contorno do portal; cinco tokens novos em
   `core.css` (borda do carregamento, título de grupo do menu, brilho da falha ao carregar, fundo da
   prévia de documento, sombra do avatar).
+- **Validação da PO (17/12)**: `RecognitionCard` ganha `photoBadge` (o selo da categoria preso à
+  foto); `CoverCard` dá mais respiro entre os selos e o texto; `TabsList` do portal tem a largura
+  das pílulas, e os botões ao lado dela não descem de linha.
 - **`exports`**: as entradas JS usam `default` no lugar de `import` e carregam também por `require`.
 
 ## 0.26.3 — faixa do selo medida no protótipo
