@@ -272,6 +272,10 @@
       "file": "src/core/bar-list/index.tsx"
     },
     {
+      "name": "block-states",
+      "file": "src/core/block-states/index.tsx"
+    },
+    {
       "name": "brand-theme",
       "file": "src/core/brand-theme/index.tsx"
     },

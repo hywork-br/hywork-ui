@@ -1,8 +1,10 @@
+import { BRAND_FOREGROUND, THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const birthdayCarousel: BlockStandard = {
-  names: ["BirthdayCarousel"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     headerSize: 20,
     headerColor: "#111827",
     textColor: "#374151",
@@ -33,9 +35,35 @@ export const birthdayCarousel: BlockStandard = {
     fontSize: 16,
     buttonColor: "#ffffff",
     buttonTextColor: "#1a1a1a"
+  };
+
+export const birthdayCarousel: BlockStandard = {
+  names: ["BirthdayCarousel"],
+  // HCK-888: tipografia, espaço e borda pelos BLOCK_TOKENS; cor pelo tema.
+  props: {
+    headerSize: BLOCK_TOKENS.typography.title.fontSize,
+    headerColor: THEME_TEXT,
+    textColor: THEME_TEXT,
+    backgroundColor: BLOCK_TOKENS.background.block,
+    padding: { top: BLOCK_TOKENS.spacing.structurePadding, right: BLOCK_TOKENS.spacing.structurePadding, bottom: BLOCK_TOKENS.spacing.structurePadding, left: BLOCK_TOKENS.spacing.structurePadding },
+    margin: { top: BLOCK_TOKENS.spacing.margin.top, right: BLOCK_TOKENS.spacing.margin.side, bottom: BLOCK_TOKENS.spacing.margin.bottom, left: BLOCK_TOKENS.spacing.margin.side },
+    showArrows: true,
+    showDots: true,
+    cardWidth: 240,
+    cardSpacing: BLOCK_TOKENS.spacing.itemGap,
+    avatarSize: 108,
+    cardSurfaceColor: BLOCK_TOKENS.background.card,
+    cardBorder: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.border.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } },
+    nameSize: BLOCK_TOKENS.typography.itemTitle.fontSize,
+    fontSize: BLOCK_TOKENS.typography.caption.fontSize,
+    accentColor: THEME_PRIMARY,
+    dateColor: THEME_PRIMARY,
+    buttonColor: THEME_PRIMARY,
+    buttonTextColor: BRAND_FOREGROUND
   },
   // Sem valor no padrão: a faixa colorida e o confete só aparecem no card vertical quando alguém os escolheu.
-  legacy: {
+  legacy: withHistory(before, {
+    ...{
     cardBackgroundColor: [
       "#ec4899"
     ],
@@ -140,5 +168,7 @@ export const birthdayCarousel: BlockStandard = {
       "#ffffff"
     ]
   },
+    ...{"accentColor": ["#ec4899"], "dateColor": ["#ec4899"], "margin": [{"top": 0, "right": 0, "bottom": 0, "left": 0}]},
+  }),
   pairs: [["buttonColor", "buttonTextColor"]],
 };

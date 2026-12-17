@@ -19,3 +19,16 @@ describe("BlockFrame", () => {
     expect(f).toHaveStyle({ backgroundColor: "rgb(1, 2, 3)", borderRadius: "20px" });
   });
 });
+
+describe("BlockFrame variant=element", () => {
+  it("segue os BLOCK_TOKENS: transparente, borda 1px #E5E7EB, canto 8, sem sombra, respiro 24", () => {
+    render(<BlockFrame variant="element" data-testid="f" />);
+    const { style } = screen.getByTestId("f");
+    expect(style.backgroundColor).toBe("transparent");
+    expect(style.border).toContain("1px solid");
+    expect(style.borderColor || style.border).toMatch(/#E5E7EB|rgb\(229, 231, 235\)/i);
+    expect(style.borderRadius).toBe("8px");
+    expect(style.boxShadow).toBe("none");
+    expect(style.padding).toBe("24px");
+  });
+});

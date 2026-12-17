@@ -58,6 +58,7 @@ src/
 │   ├── search-input/      ✅  raio 4, o mesmo dos campos e botões do filtro
 │   ├── form-message/      ✅  token --hw-error-text
 │   ├── textarea/          ✅  `showCount` + `maxLength`: "N / 1.000 caracteres" (pt-BR), ligado por aria-describedby; `countLabel` (i18n)
+│   ├── block-states/      ✅  BlockLoading, BlockEmpty, BlockError — os 3 estados dos elementos do construtor (HCK-888)
 │   ├── brand-theme/       ✅  <BrandTheme> e useBrandTheme — cor do workspace; par suave `primary-soft` (fundo/texto do item selecionado, 4.5:1) desde a HCK-308
 │   ├── date-picker/       📋  data única, calendário próprio — aguarda aval da PO
 │   ├── progress/          📋  autoral desde a 0.16.0: marca de referência (`marker`, `markerLabel`) e `tone="attention"` (HCK-259) — aval da PO pendente
@@ -123,17 +124,19 @@ src/
 │   └── cn.ts              merge de classes (clsx + tailwind-merge)
 │
 ├── theme/
-│   └── brand.ts           brandThemeVars(hex) — puro, sem React
+│   └── brand.ts           brandThemeVars(hex), themeVars(tema) — puro, sem React
 │
 ├── blocks/
-│   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults — puro, sem React
+│   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults, isCustomized — puro, sem React
 │   ├── standards.ts       a lista dos 55 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
-│   └── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, withAlpha — a cor do cliente como valor
+│   ├── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, THEME_*, THEME_COLORS, themeColorKeyOf, withAlpha — as cores do tema como valor
+│   ├── tokens.ts          BLOCK_TOKENS — a base de padrões dos elementos do construtor (HCK-888)
+│   └── legacy.ts          withHistory — passa os valores do padrão que sai para `legacy`
 │
 ├── platform.ts            entrada pública → core + platform
 ├── builder.ts             entrada pública → core + builder
 ├── charts.ts              entrada pública → gráficos; a única que importa o recharts
-├── theme.ts               entrada pura (sem "use client") → brandThemeVars
+├── theme.ts               entrada pura (sem "use client") → brandThemeVars, themeVars
 ├── blocks.ts              entrada pura → padrão + escolhas do administrador nos blocos do construtor
 └── consumer-check.ts      entrada pura → trava contra sobrescrita de token
 

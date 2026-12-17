@@ -1,8 +1,10 @@
+import { THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const birthdayList: BlockStandard = {
-  names: ["BirthdayList"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     headerSize: 20,
     headerColor: "#111827",
     fontSize: 14,
@@ -24,8 +26,22 @@ export const birthdayList: BlockStandard = {
         bottomLeft: 8
       }
     }
+  };
+
+export const birthdayList: BlockStandard = {
+  names: ["BirthdayList"],
+  // HCK-888: tipografia, espaço e borda pelos BLOCK_TOKENS; cor pelo tema.
+  props: {
+    headerSize: BLOCK_TOKENS.typography.title.fontSize,
+    headerColor: THEME_TEXT,
+    fontSize: BLOCK_TOKENS.typography.body.fontSize,
+    textColor: THEME_TEXT,
+    padding: { top: BLOCK_TOKENS.spacing.framedPadding, right: BLOCK_TOKENS.spacing.framedPadding, bottom: BLOCK_TOKENS.spacing.framedPadding, left: BLOCK_TOKENS.spacing.framedPadding },
+    margin: { top: BLOCK_TOKENS.spacing.margin.top, right: BLOCK_TOKENS.spacing.margin.side, bottom: BLOCK_TOKENS.spacing.margin.bottom, left: BLOCK_TOKENS.spacing.margin.side },
+    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.border.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } }
   },
-  legacy: {
+  legacy: withHistory(before, {
+    ...{
     headerSize: [
       32
     ],
@@ -77,4 +93,6 @@ export const birthdayList: BlockStandard = {
       8
     ]
   },
+    ...{"margin": [{"top": 0, "right": 0, "bottom": 0, "left": 0}]},
+  }),
 };

@@ -6,6 +6,7 @@ import {
   MIN_TEXT_LC,
   apcaContrast,
   brandThemeVars,
+  themeVars,
   contrastRatio,
   parseHex,
 } from "./brand";
@@ -168,5 +169,18 @@ describe("apcaContrast", () => {
     expect(apcaContrast(GRAY_888, WHITE)).toBeCloseTo(63.06, 1);
     expect(apcaContrast(WHITE, GRAY_888)).toBeCloseTo(-68.54, 1);
     expect(apcaContrast(WHITE, WHITE)).toBe(0);
+  });
+});
+
+describe("themeVars (HCK-888)", () => {
+  it("escreve a marca e as outras três cores do tema", () => {
+    const vars = themeVars({ color_primary_hex: "#434cad", color_second_hex: "#c3c3c3", color_text: "#000000", color_background: "#ebebeb" });
+    expect(Object.keys(vars).sort()).toEqual([...BRAND_VARIABLES, "--hw-theme-background", "--hw-theme-secondary", "--hw-theme-text"].sort());
+    expect(vars["--hw-theme-text"]).toBe("0 0% 0%");
+    expect(vars["--hw-brand-primary"]).toBe(brandThemeVars("#434cad")["--hw-brand-primary"]);
+  });
+
+  it("cor inválida ou ausente fica de fora", () => {
+    expect(themeVars({ color_text: "preto", color_background: null })).toEqual({});
   });
 });

@@ -1,9 +1,10 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_FOREGROUND, THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS, weightName } from "../tokens";
 
-export const birthdayDisplay: BlockStandard = {
-  names: ["BirthdayDisplay"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     padding: {
       top: 24,
       right: 24,
@@ -26,14 +27,45 @@ export const birthdayDisplay: BlockStandard = {
     titleSize: 20,
     titleWeight: "bold",
     textColor: "#374151",
-    initialsBackgroundColor: BRAND_COLOR,
+    initialsBackgroundColor: THEME_PRIMARY,
     cardBorderRadius: 8,
     cardShadow: false,
     itemBorderRadius: 8,
     itemBorderWidth: 1,
     itemBorderColor: "#e5e7eb"
+  };
+
+export const birthdayDisplay: BlockStandard = {
+  names: ["BirthdayDisplay"],
+  // HCK-888: tipografia, espaço e borda pelos BLOCK_TOKENS; cor pelo tema.
+  props: {
+    padding: { top: BLOCK_TOKENS.spacing.framedPadding, right: BLOCK_TOKENS.spacing.framedPadding, bottom: BLOCK_TOKENS.spacing.framedPadding, left: BLOCK_TOKENS.spacing.framedPadding },
+    margin: { top: BLOCK_TOKENS.spacing.margin.top, right: BLOCK_TOKENS.spacing.margin.side, bottom: BLOCK_TOKENS.spacing.margin.bottom, left: BLOCK_TOKENS.spacing.margin.side },
+    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.border.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } },
+    backgroundColor: BLOCK_TOKENS.background.block,
+    titleColor: THEME_TEXT,
+    titleSize: BLOCK_TOKENS.typography.title.fontSize,
+    titleWeight: weightName(BLOCK_TOKENS.typography.title.fontWeight),
+    textColor: THEME_TEXT,
+    accentColor: THEME_PRIMARY,
+    initialsBackgroundColor: THEME_PRIMARY,
+    initialsTextColor: BRAND_FOREGROUND,
+    nameSize: BLOCK_TOKENS.typography.itemTitle.fontSize,
+    nameWeight: weightName(BLOCK_TOKENS.typography.itemTitle.fontWeight),
+    dateSize: BLOCK_TOKENS.typography.caption.fontSize,
+    dateWeight: weightName(BLOCK_TOKENS.typography.caption.fontWeight),
+    departmentSize: BLOCK_TOKENS.typography.caption.fontSize,
+    departmentWeight: weightName(BLOCK_TOKENS.typography.caption.fontWeight),
+    itemSpacing: BLOCK_TOKENS.spacing.itemGap,
+    itemBackgroundColor: BLOCK_TOKENS.background.card,
+    cardBorderRadius: BLOCK_TOKENS.radius.card,
+    cardShadow: false,
+    itemBorderRadius: BLOCK_TOKENS.radius.card,
+    itemBorderWidth: BLOCK_TOKENS.border.width,
+    itemBorderColor: BLOCK_TOKENS.border.color
   },
-  legacy: {
+  legacy: withHistory(before, {
+    ...{
     cardBackgroundColor: [
       "#9c27b0",
       "#d345f8"
@@ -108,4 +140,6 @@ export const birthdayDisplay: BlockStandard = {
       8
     ]
   },
+    ...{"accentColor": ["#f23030"], "margin": [{"top": 0, "right": 0, "bottom": 0, "left": 0}], "initialsTextColor": ["#ffffff"], "nameSize": [16], "nameWeight": ["medium"], "dateSize": [14], "dateWeight": ["normal"], "departmentSize": [14], "departmentWeight": ["normal"], "itemSpacing": [12], "itemBackgroundColor": ["transparent"]},
+  }),
 };

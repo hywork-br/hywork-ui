@@ -903,3 +903,20 @@ Status de todos: ✅ em `@hywork/ui/builder` desde a 0.27.0. `ItemCard`, `StatCa
 | Cartão de opção | design system: Bolinha à esquerda, título e descrição |  | — | `core/choice-card` |
 | Área de upload ≠ | B: Vertical, link laranja | link na cor do cliente (Rick, 16/12/2026) | `border-2 border-dashed rounded-lg p-5 transition-colors border-gray-200 hover:border-gray-300 (arrastando: border-[#E9501B] bg-orange-50)` | `platform/upload-area` |
 | Progresso | A: Barra de 8, preta | na cor do cliente (Rick, 16/12/2026) | `relative h-2 w-full overflow-hidden rounded-full bg-secondary > h-full bg-primary (rewards: h-1.5)` | `core/progress` |
+
+
+## Elementos do construtor — base de padrões (HCK-888, PO: Luiza, 17/12/2026)
+
+Um lugar só: `BLOCK_TOKENS` (`@hywork/ui/blocks`). Tipografia, espaço, borda e cor dos elementos saem dele, com os
+valores exatamente como no card da HCK-888; trocar o valor lá muda todos os elementos.
+
+- Títulos dos elementos são h3; nenhum elemento gera h1 ou h2. Peso padrão máximo 600.
+- Cores do tema (`THEME_PRIMARY`, `THEME_TEXT`, `THEME_SECONDARY`, `THEME_BACKGROUND`): hoje a secundária não é usada por nenhum
+  padrão; existe para o seletor de cor. Texto sobre a cor principal: `BRAND_FOREGROUND` (branco ou escuro, o de maior contraste APCA).
+- Estados padrão de todo elemento que carrega dados: `BlockLoading`, `BlockEmpty`, `BlockError` (`core/block-states`).
+- Página já publicada segue a regra da HCK-137: elemento que ninguém personalizou recebe o padrão novo (o valor antigo vai para
+  `legacy`); o personalizado fica. Isto substitui a regra 8 e o critério 7 da US-01 do card.
+- Piloto: `BirthdayCarousel`, `BirthdayDisplay` e `BirthdayList`.
+- Em aberto (pergunta à PO, comentário 68375): título do elemento 18/600 (card) × 20 bold (BlockHeader da 137); borda 1px (card) ×
+  moldura sem borda (137). Os elementos do construtor usam os valores do card por `BlockHeader`/`BlockFrame` `variant="element"`;
+  as telas do portal seguem a 137 (`variant="portal"`, padrão). Trocar a decisão é trocar o token.

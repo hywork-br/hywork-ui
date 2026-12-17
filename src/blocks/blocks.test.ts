@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { blockCraftDefaults, blockStandards, BRAND_COLOR, packBlocks, resolveBlocks, withAlpha, type BlockStandard } from "./index";
+import {
+  BLOCK_TOKENS, blockCraftDefaults, blockStandards, BRAND_COLOR, isCustomized, packBlocks, resolveBlocks, THEME_COLORS, THEME_PRIMARY, THEME_TEXT,
+  themeColorKeyOf, withAlpha, type BlockStandard,
+} from "./index";
 
 const standards: BlockStandard[] = [
   {
@@ -127,5 +130,48 @@ describe("withAlpha", () => {
     expect(withAlpha("#f00", 0.1)).toBe("rgba(255, 0, 0, 0.1)");
     expect(withAlpha(BRAND_COLOR, 0.1)).toBe("hsl(var(--primary) / 0.1)");
     expect(withAlpha("transparent", 0.1)).toBe("transparent");
+  });
+});
+
+describe("base de padrões e cores do tema (HCK-888)", () => {
+  it("reconhece a cor do tema gravada numa prop", () => {
+    expect(themeColorKeyOf(THEME_PRIMARY)).toBe("primary");
+    expect(themeColorKeyOf(THEME_TEXT)).toBe("text");
+    expect(themeColorKeyOf("#ff0000")).toBeNull();
+    expect(THEME_COLORS.map(({ label }) => label)).toEqual(["Cor principal", "Cor secundária", "Cor do texto", "Cor de fundo"]);
+  });
+
+  it("isCustomized compara com o padrão do bloco, campo a campo", () => {
+    const std: BlockStandard[] = [{ names: ["X"], props: { size: 18, border: { color: "#E5E7EB" } }, legacy: {} }];
+    expect(isCustomized("X", { size: 18 }, ["size"], std)).toBe(false);
+    expect(isCustomized("X", {}, ["size"], std)).toBe(false);
+    expect(isCustomized("X", { size: 20 }, ["size", "border.color"], std)).toBe(true);
+    expect(isCustomized("X", { border: { color: "#000" } }, ["border.color"], std)).toBe(true);
+    expect(isCustomized("Outro", { size: 1 }, ["size"], std)).toBe(false);
+  });
+
+  const birthdays = ["BirthdayCarousel", "BirthdayDisplay", "BirthdayList"];
+  it("os Aniversariantes seguem os tokens e o tema, sem rosa nem vermelho fixos", () => {
+    for (const name of birthdays) {
+      const defaults = blockCraftDefaults(name)!.props;
+      expect(JSON.stringify(defaults)).not.toMatch(/#ec4899|#f23030|#d345f8/i);
+      expect(defaults.margin).toMatchObject({ bottom: BLOCK_TOKENS.spacing.margin.bottom, top: 0 });
+    }
+    expect(blockCraftDefaults("BirthdayList")!.props.border).toMatchObject({ width: 1, color: "#E5E7EB" });
+    expect(blockCraftDefaults("BirthdayDisplay")!.props).toMatchObject({ titleSize: 18, titleWeight: "semibold", titleColor: THEME_TEXT });
+  });
+
+  it("página com o padrão da 137 passa ao padrão novo; valor escolhido fica (R2)", () => {
+    const content = {
+      a: { type: { resolvedName: "BirthdayList" }, props: { headerSize: 20, headerColor: "#ff0000", border: { width: 0 } } },
+    };
+    const props = resolveBlocks(content).a.props as Record<string, any>;
+    expect(props.headerSize).toBe(18);
+    expect(props.headerColor).toBe("#ff0000");
+    expect(props.border.width).toBe(1);
+  });
+
+  it("os valores antigos de cada Aniversariante estão em legacy", () => {
+    expect(blockStandards.find(({ names }) => names.includes("BirthdayDisplay"))!.legacy.titleSize).toEqual(expect.arrayContaining([18, 20]));
   });
 });

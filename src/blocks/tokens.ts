@@ -1,0 +1,48 @@
+/**
+ * Base de padrões dos elementos do construtor de páginas (HCK-888, US-01). Um lugar só:
+ * tamanho, peso, espaço, borda e cor dos elementos saem daqui. Mudar o valor aqui muda todos.
+ * Valores exatamente como no card da HCK-888 (PO, 17/12/2026).
+ */
+const type = (fontSize: number, fontWeight: number, lineHeight: number) => ({ fontSize, fontWeight, lineHeight });
+
+export const BLOCK_TOKENS = {
+  typography: {
+    /** Título de destaque (Banner, Seção Hero). */
+    featureTitle: type(36, 600, 1.2),
+    /** Título do elemento (h3). */
+    title: type(18, 600, 1.3),
+    /** Subtítulo e descrição. */
+    subtitle: type(14, 400, 1.5),
+    /** Título de card ou de item de lista. */
+    itemTitle: type(14, 500, 1.4),
+    /** Texto corrido. */
+    body: type(14, 400, 1.5),
+    /** Rótulos, datas, legendas e selos. */
+    caption: type(12, 400, 1.4),
+    /** Texto de botão. */
+    button: type(14, 600, 1),
+  },
+  spacing: {
+    scale: [0, 4, 8, 12, 16, 24, 32, 48],
+    /** Elemento com fundo ou borda. */
+    framedPadding: 24,
+    /** Container, colunas e demais estruturas. */
+    structurePadding: 0,
+    margin: { top: 0, side: 0, bottom: 24 },
+    titleGap: 16,
+    itemGap: 16,
+  },
+  border: { width: 1, color: "#E5E7EB" },
+  radius: { card: 8, button: 8 },
+  background: { block: "transparent", card: "#FFFFFF" },
+  shadow: "none",
+  alpha: { muted: 0.6, badge: 0.1 },
+  states: {
+    empty: "Nenhum item para mostrar agora.",
+    error: "Não foi possível carregar. Tente atualizar a página.",
+  },
+} as const;
+
+/** O peso numérico como as props dos blocos o escrevem ("semibold"). */
+export const weightName = (weight: number): "normal" | "medium" | "semibold" | "bold" =>
+  weight >= 700 ? "bold" : weight >= 600 ? "semibold" : weight >= 500 ? "medium" : "normal";

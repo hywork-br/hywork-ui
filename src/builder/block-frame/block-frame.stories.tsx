@@ -27,3 +27,8 @@ export const ComEscolhaDoAdministrador: Story = {
     </div>
   ),
 };
+
+/** Elementos do construtor (HCK-888): transparente, borda 1px #E5E7EB, canto 8, sem sombra, respiro 24. */
+export const ElementoDoConstrutor: Story = {
+  render: () => <BlockFrame variant="element">Elemento com borda.</BlockFrame>,
+};
