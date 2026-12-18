@@ -17,7 +17,7 @@ export interface TimelineElementItem {
   text?: string;
   /** Nome em `BLOCK_ICON_NAMES`. */
   icon?: string;
-  /** Só no modelo `vertical`. */
+  /** Em todos os modelos: no topo do cartão (`vertical`, `milestones`) ou acima do título (`numbered`, `icons`). */
   image?: string;
   imageAlt?: string;
   /** Até 4. */
@@ -65,8 +65,12 @@ const TimelineElement = React.forwardRef<HTMLDivElement, TimelineElementProps>(
     const line = lineStyle === "none" ? undefined : `2px ${lineStyle} ${textColor}`;
     const dark = { backgroundColor: textColor, color: WHITE } as const;
 
-    const body = ({ item }: { item: TimelineElementItem }, align?: string) => (
+    const picture = (item: TimelineElementItem, className: string) =>
+      item.image && <img src={item.image} alt={item.imageAlt ?? item.title} data-item-image className={className} />;
+
+    const body = ({ item }: { item: TimelineElementItem }, align?: string, withImage = false) => (
       <div className={cn("min-w-0 flex-1", align)}>
+        {withImage && picture(item, "mb-2 aspect-video w-full rounded-lg object-cover")}
         {item.overtitle && (
           <p style={{ ...textStyle("caption", accentColor), letterSpacing: 1, fontWeight: 600 }}>{upper(item.overtitle)}</p>
         )}
@@ -95,6 +99,7 @@ const TimelineElement = React.forwardRef<HTMLDivElement, TimelineElementProps>(
         <ol className={GRID_COLS} style={colVars(clamp(columns, 2, 5, 3), 1, itemSpacing)}>
           {entries.map(({ item, index }) => (
             <li key={index} data-highlighted={item.highlighted || undefined} className="flex flex-col" style={{ ...cardStyle(p), padding: BLOCK_TOKENS.spacing.framedPadding, ...(item.highlighted && dark) }}>
+              {picture(item, "mb-3 aspect-video w-full rounded-lg object-cover")}
               <div className="flex items-start justify-between gap-2">
                 <p style={{ ...textStyle("featureTitle", item.highlighted ? WHITE : accentColor) }}>{item.marker || numberOf(index, numbering)}</p>
                 <span style={{ color: accentColor }}><BlockIcon name={item.icon} size={24} /></span>
@@ -114,7 +119,7 @@ const TimelineElement = React.forwardRef<HTMLDivElement, TimelineElementProps>(
               <li key={index} className={cn("relative md:w-1/2", left ? "md:pr-8 md:text-right" : "md:ml-auto md:pl-8")}>
                 <span aria-hidden="true" className={cn("absolute top-1.5 h-3 w-3 rounded-full", "-left-[30px]", left ? "md:-right-[6px] md:left-auto" : "md:-left-[6px]")} style={{ backgroundColor: textColor }} />
                 <div className="overflow-hidden" style={{ ...cardStyle(p), ...(item.highlighted && dark) }}>
-                  {item.image && <img src={item.image} alt={item.imageAlt ?? item.title} className="aspect-video w-full object-cover" />}
+                  {picture(item, "aspect-video w-full object-cover")}
                   <div className="p-4">
                     {item.marker && <p style={{ ...textStyle("caption", item.highlighted ? WHITE : accentColor), fontWeight: 600 }}>{item.marker}</p>}
                     {body({ item })}
@@ -171,7 +176,7 @@ const TimelineElement = React.forwardRef<HTMLDivElement, TimelineElementProps>(
                 </>
               )}
               <div className={cn("min-w-0 flex-1 md:flex-none", item.highlighted && "rounded-[var(--hw-shape-radius,8px)] p-3")} style={item.highlighted ? dark : undefined}>
-                {body({ item }, icons ? "md:text-center" : undefined)}
+                {body({ item }, icons ? "md:text-center" : undefined, true)}
               </div>
             </li>
           ))}

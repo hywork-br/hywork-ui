@@ -74,3 +74,14 @@ describe("TimelineElement", () => {
     expect(container.innerHTML).toContain("var(--hw-shape-radius, 8px)");
   });
 });
+
+describe("TimelineElement imagem do item (HCK-889 retorno 3.1)", () => {
+  it("mostra a imagem em todos os modelos", () => {
+    const withImage = [{ title: "O começo", image: "https://x.test/a.png" }];
+    const { rerender } = render(<TimelineElement {...base} items={withImage} />);
+    for (const model of ["numbered", "milestones", "vertical", "icons"]) {
+      rerender(<TimelineElement {...base} model={model} items={withImage} />);
+      expect(document.querySelectorAll("[data-item-image]")).toHaveLength(1);
+    }
+  });
+});
