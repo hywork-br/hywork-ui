@@ -44,11 +44,11 @@ const HighlightCard = React.forwardRef<HTMLDivElement, HighlightCardProps>(
     // No escuro, a letra é branca (a cor do texto do tema é o fundo). Nos outros, a cor do texto do tema.
     const fg = dark ? WHITE : (textColor ?? THEME_TEXT);
     const heading = titleColor ?? fg;
-    const divider = dark ? withAlpha(WHITE, 0.2) : BLOCK_TOKENS.border.color;
+    const divider = dark ? withAlpha(WHITE, 0.2) : BLOCK_TOKENS.divider.color;
     const [before, after] = titleHighlight && title?.includes(titleHighlight) ? title.split(titleHighlight, 2) : [title ?? "", undefined];
     const empty = !overtitle && !title && !text && !stats.length && !badges.length;
     const frame = note
-      ? { ...shell, backgroundColor: "transparent", border: { ...BLOCK_TOKENS.border, width: 0, style: "solid", radius: shell.border?.radius ?? { topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 } }, padding: { top: 0, right: 0, bottom: 0, left: 0 } }
+      ? { ...shell, backgroundColor: "transparent", border: { width: BLOCK_TOKENS.border.width, color: BLOCK_TOKENS.divider.color, style: "solid", radius: shell.border?.radius ?? { topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 } }, padding: { top: 0, right: 0, bottom: 0, left: 0 } }
       : { ...shell, backgroundColor: backgroundColor ?? (dark ? (textColor ?? THEME_TEXT) : WHITE) };
     return (
       <div ref={ref}>

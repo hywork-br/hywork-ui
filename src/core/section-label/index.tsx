@@ -27,7 +27,7 @@ const SectionLabel = React.forwardRef<HTMLDivElement, SectionLabelProps>(
       variant === "filled"
         ? { backgroundColor: textColor, color: WHITE }
         : variant === "outline"
-          ? { border: `${BLOCK_TOKENS.border.width}px solid ${accentColor}`, color: accentColor }
+          ? { border: `${BLOCK_TOKENS.divider.width}px solid ${accentColor}`, color: accentColor }
           : { backgroundColor: withAlpha(accentColor, BLOCK_TOKENS.alpha.badge), color: accentColor };
     return (
       <div

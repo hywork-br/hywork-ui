@@ -36,7 +36,7 @@ const BadgeGroup = React.forwardRef<HTMLDivElement, BadgeGroupProps>(
       variant === "soft"
         ? { backgroundColor: withAlpha(accentColor, BLOCK_TOKENS.alpha.badge), color: accentColor }
         : variant === "outline"
-          ? { border: `${BLOCK_TOKENS.border.width}px solid ${accentColor}`, color: accentColor }
+          ? { border: `${BLOCK_TOKENS.divider.width}px solid ${accentColor}`, color: accentColor }
           : { backgroundColor: withAlpha(WHITE, 0.15), color: WHITE };
     return (
       <div

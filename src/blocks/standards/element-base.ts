@@ -1,7 +1,7 @@
 import { THEME_PRIMARY, THEME_TEXT } from "../brand";
 import { BLOCK_TOKENS, weightName } from "../tokens";
 
-const { spacing, border, radius, typography } = BLOCK_TOKENS;
+const { spacing, border, divider, radius, typography } = BLOCK_TOKENS;
 const sides = (value: number) => ({ top: value, right: value, bottom: value, left: value });
 
 /**
@@ -21,11 +21,12 @@ export const elementBase = ({ framed = false } = {}) => ({
   border: {
     width: border.width,
     style: "solid",
-    color: border.color,
+    color: divider.color,
     radius: { topLeft: radius.card, topRight: radius.card, bottomRight: radius.card, bottomLeft: radius.card },
   },
-  backgroundColor: BLOCK_TOKENS.background.block,
+  // Moldura branca só no elemento com fundo próprio; os outros ficam sem fundo (estrutura).
+  backgroundColor: framed ? BLOCK_TOKENS.background.block : BLOCK_TOKENS.background.structure,
   itemSpacing: spacing.itemGap,
   itemBorderWidth: border.width,
-  itemBorderColor: border.color,
+  itemBorderColor: divider.color,
 });

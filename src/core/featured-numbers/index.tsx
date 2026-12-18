@@ -53,7 +53,7 @@ const FeaturedNumbers = React.forwardRef<HTMLDivElement, FeaturedNumbersProps>(
                   model === "inline" && index % 2 !== 0 && "max-sm:border-l",
                 )}
                 style={{
-                  ...(model === "inline" && { borderColor: BLOCK_TOKENS.border.color }),
+                  ...(model === "inline" && { borderColor: BLOCK_TOKENS.divider.color }),
                   ...(model === "boxed" && { ...cardStyle(p), backgroundColor: withAlpha(accentColor, BLOCK_TOKENS.alpha.badge), padding: BLOCK_TOKENS.spacing.framedPadding }),
                 }}
               >

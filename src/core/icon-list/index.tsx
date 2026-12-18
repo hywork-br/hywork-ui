@@ -48,7 +48,7 @@ const IconList = React.forwardRef<HTMLDivElement, IconListProps>(
                   materials ? "flex-col py-4 sm:flex-row sm:items-center" : item.description ? "items-start" : "items-center",
                   materials && index > 0 && "border-t",
                 )}
-                style={materials ? { borderColor: BLOCK_TOKENS.border.color, gap: itemSpacing } : undefined}
+                style={materials ? { borderColor: BLOCK_TOKENS.divider.color, gap: itemSpacing } : undefined}
               >
                 <span
                   className={cn("inline-flex shrink-0 items-center justify-center", materials && "h-10 w-10 rounded-full")}

@@ -75,13 +75,13 @@ export const textStyle = (
 /** Legenda em caixa alta com espaço entre as letras (sobretítulos, etiquetas). */
 export const upper = (text: string) => text.toLocaleUpperCase("pt-BR");
 
-/** Estilo de um card de dentro do elemento: fundo branco, canto de 8, sem sombra, borda pelas props. */
+/** Estilo de um card de dentro do elemento: fundo branco, canto de 8, sem sombra, sem borda (largura 0) salvo se as props pedirem. */
 export const cardStyle = (p: BlockElementProps): React.CSSProperties => ({
   backgroundColor: WHITE,
   color: p.textColor ?? THEME_TEXT,
   borderRadius: BLOCK_TOKENS.radius.card,
   boxShadow: BLOCK_TOKENS.shadow,
-  border: `${p.itemBorderWidth ?? 0}px solid ${p.itemBorderColor ?? BLOCK_TOKENS.border.color}`,
+  border: `${p.itemBorderWidth ?? 0}px solid ${p.itemBorderColor ?? BLOCK_TOKENS.divider.color}`,
 });
 
 export const targetProps = (target?: string) => ({

@@ -78,7 +78,7 @@ const IconCards = React.forwardRef<HTMLDivElement, IconCardsProps>(
                     style={{
                       ...cardStyle(p),
                       padding: BLOCK_TOKENS.spacing.framedPadding,
-                      ...(model === "modules" && { border: `${BLOCK_TOKENS.border.width}px solid ${BLOCK_TOKENS.border.color}` }),
+                      ...(model === "modules" && { border: `${BLOCK_TOKENS.divider.width}px solid ${BLOCK_TOKENS.divider.color}` }),
                       ...(on && { backgroundColor: textColor, color: WHITE }),
                     }}
                   >
