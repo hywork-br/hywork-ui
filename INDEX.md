@@ -128,9 +128,10 @@ src/
 │
 ├── blocks/
 │   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults, isCustomized — puro, sem React
-│   ├── standards.ts       a lista dos 55 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
+│   ├── standards.ts       a lista dos 60 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
 │   ├── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, THEME_*, THEME_COLORS, themeColorKeyOf, withAlpha — as cores do tema como valor
 │   ├── tokens.ts          BLOCK_TOKENS — a base de padrões dos elementos do construtor (HCK-888)
+│   ├── frame.ts           margem, espaço interno, borda sem linha, fundo e carrosséis de gente — peças da onda 1 (HCK-895)
 │   └── legacy.ts          withHistory — passa os valores do padrão que sai para `legacy`
 │
 ├── platform.ts            entrada pública → core + platform

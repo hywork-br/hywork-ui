@@ -1,0 +1,64 @@
+import { BRAND_FOREGROUND, THEME_PRIMARY, THEME_TEXT, withAlpha } from "./brand";
+import { BLOCK_TOKENS } from "./tokens";
+
+/**
+ * Peças que os padrões da onda 1 (HCK-895) repetem. Tudo sai de `BLOCK_TOKENS` e das cores do tema;
+ * este arquivo só monta os objetos que as props dos elementos do construtor esperam.
+ */
+const { spacing, radius, background, border, typography, alpha } = BLOCK_TOKENS;
+
+export const sides = (value: number) => ({ top: value, right: value, bottom: value, left: value });
+export const corners = (value: number) => ({ topLeft: value, topRight: value, bottomRight: value, bottomLeft: value });
+
+/** Espaço interno do elemento com fundo ou card, e o dos sem fundo e das estruturas. */
+export const FRAMED = sides(spacing.framedPadding);
+export const FLUSH = sides(spacing.structurePadding);
+export const MARGIN = { top: spacing.margin.top, right: spacing.margin.side, bottom: spacing.margin.bottom, left: spacing.margin.side };
+
+/**
+ * Elemento sem linha de borda, só o arredondamento (PO, 17/12/2026, comentário 68376). A largura é 0 aqui
+ * de propósito, e não `border.width` da base, que a HCK-894 está corrigindo; a cor é a dos divisores.
+ */
+export const elementBorder = (cornerRadius: number = radius.card) => ({
+  width: 0,
+  style: "solid",
+  color: border.color,
+  radius: corners(cornerRadius),
+});
+
+/** O controle de fundo do painel com cor sólida; o degradê, se a pessoa o escolher, vai da cor ao tom do tema. */
+export const solidBackground = (color: string, tint = withAlpha(THEME_PRIMARY, alpha.badge), overlay: { enabled: boolean; opacity: number } = { enabled: false, opacity: 0 }) => ({
+  type: "color",
+  color,
+  image: { url: "", size: "cover", position: "center", repeat: "no-repeat" },
+  gradient: { type: "linear", angle: 90, colors: [{ color, position: 0 }, { color: tint, position: 100 }] },
+  // Película preta sobre imagem de fundo: escurece, não é cor de tema.
+  overlay: { ...overlay, color: "#000000" },
+});
+
+/**
+ * Os dois carrosséis de gente (Novos Contratados e Tempo de Casa) têm o mesmo padrão. Sem valor aqui, de propósito:
+ * a faixa colorida (`cardBackgroundColor`) e o confete só aparecem no card vertical quando alguém os escolheu.
+ */
+export const peopleCarouselProps = () => ({
+  headerSize: typography.title.fontSize,
+  headerColor: THEME_TEXT,
+  textColor: THEME_TEXT,
+  backgroundColor: background.block,
+  padding: FLUSH,
+  margin: MARGIN,
+  showArrows: true,
+  showDots: true,
+  cardWidth: 240,
+  cardSpacing: spacing.itemGap,
+  avatarSize: 108,
+  cardSurfaceColor: background.card,
+  cardBorder: elementBorder(),
+  // O componente tira 2px de `nameSize` nos cards vertical e de lista, e de `fontSize` na data e na descrição.
+  nameSize: typography.itemTitle.fontSize + 2,
+  fontSize: typography.body.fontSize,
+  accentColor: THEME_PRIMARY,
+  dateColor: THEME_PRIMARY,
+  buttonColor: THEME_PRIMARY,
+  buttonTextColor: BRAND_FOREGROUND,
+});

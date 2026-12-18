@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  BLOCK_TOKENS, blockCraftDefaults, blockStandards, BRAND_COLOR, isCustomized, packBlocks, resolveBlocks, THEME_COLORS, THEME_PRIMARY, THEME_TEXT,
+  BLOCK_TOKENS, blockCraftDefaults, blockStandards, BRAND_COLOR, BRAND_FOREGROUND, isCustomized, packBlocks, resolveBlocks, THEME_COLORS, THEME_PRIMARY, THEME_TEXT,
   themeColorKeyOf, withAlpha, type BlockStandard,
 } from "./index";
 
@@ -116,11 +116,11 @@ describe("fundo e texto que andam juntos", () => {
 
   it("troca os dois quando nenhum foi escolhido", () => {
     const [old] = blockStandards.find(({ names }) => names.includes("NewHiresCarousel"))!.legacy.buttonColor!;
-    expect(carousel({ buttonColor: old, buttonTextColor: "#ffffff" })).toMatchObject({ buttonColor: "#ffffff", buttonTextColor: "#1a1a1a" });
+    expect(carousel({ buttonColor: old, buttonTextColor: "#ffffff" })).toMatchObject({ buttonColor: THEME_PRIMARY, buttonTextColor: BRAND_FOREGROUND });
   });
 
   it("não interfere no bloco marcado", () => {
-    expect(carousel({ buttonColor: "#1e668f" }, { standard: true })).toMatchObject({ buttonTextColor: "#1a1a1a" });
+    expect(carousel({ buttonColor: "#1e668f" }, { standard: true })).toMatchObject({ buttonTextColor: BRAND_FOREGROUND });
   });
 });
 

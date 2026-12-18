@@ -1,9 +1,11 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_COLOR, THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const newsWebpart: BlockStandard = {
-  names: ["NewsWebpart"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     backgroundColor: "#ffffff",
     background: {
       type: "color",
@@ -58,9 +60,36 @@ export const newsWebpart: BlockStandard = {
     cardShadow: "sm",
     imageHeight: 200,
     titleSize: 16,
-    excerptSize: 14
+    excerptSize: 14,
+    borderColor: "#e5e7eb",
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    dateSize: 12,
+    spacing: 16,
+  };
+
+export const newsWebpart: BlockStandard = {
+  names: ["NewsWebpart"],
+  // HCK-895: nenhuma sombra, sem borda de linha; texto e destaque pelo tema.
+  props: {
+    backgroundColor: BLOCK_TOKENS.background.block,
+    background: solidBackground(BLOCK_TOKENS.background.block),
+    border: elementBorder(),
+    borderRadius: BLOCK_TOKENS.radius.card,
+    borderColor: BLOCK_TOKENS.border.color,
+    margin: MARGIN,
+    padding: FRAMED,
+    titleColor: THEME_TEXT,
+    textColor: THEME_TEXT,
+    accentColor: THEME_PRIMARY,
+    cardShadow: BLOCK_TOKENS.shadow,
+    imageHeight: 200,
+    // O título do elemento sai de `titleSize` + 4 (14 + 4 = 18).
+    titleSize: BLOCK_TOKENS.typography.itemTitle.fontSize,
+    excerptSize: BLOCK_TOKENS.typography.body.fontSize,
+    dateSize: BLOCK_TOKENS.typography.caption.fontSize,
+    spacing: BLOCK_TOKENS.spacing.itemGap,
   },
-  legacy: {
+  legacy: withHistory(before, {
     backgroundColor: [
       "#ffffff"
     ],
@@ -218,5 +247,5 @@ export const newsWebpart: BlockStandard = {
     excerptSize: [
       14
     ]
-  },
+  }),
 };
