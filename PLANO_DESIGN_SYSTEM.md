@@ -52,10 +52,8 @@ pendente. Nenhum componente novo nesta fase.
 
 ### F1 · Tokens — Platform primeiro 🚧
 
-**Escopo desta rodada: apenas o `hywork-plataform`.** O `hw-cloud-builder`
-entra depois; o repositório já está preparado para ele (pasta `src/builder/`,
-`tokens/builder.css`, `builder-preset.cjs` e catálogo próprio), mas nenhuma
-migração foi feita lá.
+A primeira rodada foi só do `hywork-plataform`. O `hw-cloud-builder` entrou na
+HCK-137, com a 0.27.0 (18/12/2026).
 
 - [ ] Aplicar em `tokens/` os valores de [DOMAIN_MODEL.md](DOMAIN_MODEL.md): título 24/bold,
       card raio 12 e respiro 24, estado vazio respiro 64, rótulo semibold
@@ -64,14 +62,13 @@ migração foi feita lá.
 - [ ] Remover do `tailwind.config.ts` do Platform as chaves duplicadas que
       hoje vencem o preset — é o passo que muda pixel e pede captura
 
-**Adiado para a rodada do Builder:**
+**Rodada do Builder (HCK-137, 0.27.0):**
 
-- [ ] Instalar preset e tokens no `hw-cloud-builder`
-- [ ] Alinhar `--primary` e `--radius` do Builder aos do Platform
-- [ ] Corrigir `hw-cloud-builder/lib/theme-utils.ts`: o tema do workspace escreve
-      `--color-primary`, mas o Tailwind lê `--primary` — a cor de marca do
-      cliente não chega em 202 usos de `bg-primary`. Desde a 0.11.0 a correção é
-      trocar a escrita por `useBrandTheme(hex)` / `brandThemeVars(hex)` (ver F1.1)
+- [x] Instalar preset e tokens no `hw-cloud-builder`
+- [x] Cor e raio do Builder pelo mesmo preset do Platform
+- [x] `hw-cloud-builder/lib/theme-utils.ts` aplica a marca com `brandThemeVars(hex)`:
+      a cor do cliente chega a `bg-primary` e `text-primary`
+- [x] Trava `@hywork/ui/consumer-check` no teste de integração do Builder
 
 **Por que primeiro:** é a única camada que alcança até o código que nunca será
 migrado. Um token muda a cor de todo componente local que usa `bg-primary`.
@@ -116,8 +113,8 @@ contrato deixava o admin sobrescrever a cor do design system.
 6. Conferir por captura, antes e depois, três telas com listagem (listras), uma
    com abas e um workspace de cor clara (o texto do botão vira escuro).
 
-**No Builder:** o mesmo passo 2 quando ele instalar o pacote, e o passo 4 no
-lugar de `lib/theme-utils.ts`.
+**No Builder:** feito na HCK-137 (0.27.0). A marca é aplicada em
+`lib/theme-utils.ts`, com `brandThemeVars`.
 
 ### F2 · Piloto — `FilterBar` 🚧
 
@@ -180,6 +177,10 @@ lado, renderização do outro.
 
 É a causa estrutural de "fica assim no editor e assado na intranet". Fica por
 último porque sem F0–F3 não há onde colocar o núcleo compartilhado.
+
+**Primeira parte feita (HCK-137, 0.27.0):** o padrão visual dos blocos vem de um lugar
+só, `@hywork/ui/blocks`, com a escolha do administrador por cima. Os componentes que
+desenham cada bloco continuam duplicados.
 
 ---
 

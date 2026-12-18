@@ -2,7 +2,7 @@
 
 ## 0.27.0 — o visual do portal (`@hywork/ui/builder`) e `@hywork/ui/blocks`
 
-Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-137).
+Lançada em 18/12/2026. Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-137).
 
 - **`@hywork/ui/builder`**: deixa de ser só o `core`. Os elementos que a PO escolheu diferentes para
   o portal nascem aqui, com o nome e a API do `core`/`platform` (lista no `INDEX.md`, escolhas no

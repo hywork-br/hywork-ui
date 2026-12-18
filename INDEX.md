@@ -267,8 +267,8 @@ exige evidência própria.
 
 | Repositório | Entrada | Papel |
 |---|---|---|
-| `hywork-plataform` | `@hywork/ui/platform` | admin, configurações, Page Builder |
-| `hw-cloud-builder` | `@hywork/ui/builder` | intranet vista pelo colaborador |
+| `hywork-plataform` | `@hywork/ui/platform`, `@hywork/ui/blocks` | admin, configurações, Page Builder |
+| `hw-cloud-builder` | `@hywork/ui/builder`, `@hywork/ui/blocks` | intranet vista pelo colaborador (desde a 0.27.0) |
 
 Os demais repositórios do workspace (`hywork-cloud-core-api`, `hycloud-academy`,
 `hywork-cloud-autenticator`, `hywork-dora-ai`) são backends, e `hycloud-community`
