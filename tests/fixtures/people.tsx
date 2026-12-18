@@ -2,7 +2,8 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/montserrat";
 import { Avatar, AvatarFallback, Badge, Button } from "../../src/core";
-import { FilterBar, ItemCard } from "../../src/platform/index";
+import { ItemCard } from "../../src/core";
+import { FilterBar } from "../../src/platform/index";
 import { brandThemeVars } from "../../src/theme";
 
 // A card grid like the people list of HCK-308, on the package CSS: the

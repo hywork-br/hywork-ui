@@ -13,7 +13,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../src/core";
-import { DescriptionList, type DescriptionListItem } from "../../src/platform/index";
+import { DescriptionList, type DescriptionListItem } from "../../src/core/index";
 import { brandThemeVars } from "../../src/theme";
 
 // The person profile of HCK-308 on the package CSS: vertical tabs with a

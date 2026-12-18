@@ -73,7 +73,9 @@ test('public API consists only of the selected Platform families', () => {
 test('each consumer entry composes core plus its own patterns', () => {
   for (const produto of ['platform', 'builder']) {
     const entry = read('src/'+produto+'.ts');
-    assert.ok(entry.includes('export * from "./core";'), produto+' entry must re-export core');
+    // No builder o core entra por builder/index.ts, onde o export do portal o vence.
+    const core = produto === 'builder' ? read('src/builder/index.ts') : entry;
+    assert.match(core, /export \* from "\.\.?\/core";/, produto+' entry must re-export core');
     assert.ok(entry.includes('export * from "./'+produto+'/index";'), produto+' entry must re-export its patterns');
   }
 });

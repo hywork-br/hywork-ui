@@ -23,16 +23,19 @@ next build                   vira parte do bundle do consumidor
 
 ## 2. Instalação
 
-O `package.json` tem `private: true`, o que bloqueia `npm publish`. O
-repositório é público e tem `prepare`, então a via mais simples funciona sem
-infraestrutura adicional:
+O `package.json` tem `private: true`, o que bloqueia `npm publish`. Cada tag
+`vX.Y.Z` gera, pelo `release.yml`, o tarball `hywork-ui-X.Y.Z.tgz` como asset do
+GitHub Release. O repositório é público, então o consumidor aponta para ele sem
+token:
 
 ```jsonc
-"@hywork/ui": "github:hywork-br/hywork-ui#v0.8.0"
+"@hywork/ui": "https://github.com/hywork-br/hywork-ui/releases/download/v0.26.3/hywork-ui-0.26.3.tgz"
 ```
 
-Alternativas: baixar o tarball do GitHub Release (`gh release download`) ou
-publicar no GitHub Packages — esta última exige token no CI e na Vercel.
+Não use `github:hywork-br/hywork-ui#vX.Y.Z`. Funciona, mas dependência via git
+clona o repositório, instala as devDependencies e roda o `prepare` (build da lib)
+a cada instalação: eram ~40s em todo deploy da Vercel (hywork-plataform#749). O
+tarball já vem com o `dist` e entra no lockfile com `integrity`.
 Em qualquer caso, **versão fixa e lockfile versionado**. Nunca aponte um
 consumidor para branch flutuante.
 
@@ -161,6 +164,21 @@ Select, DropdownMenu, Toast), que o Radix monta fora da árvore da página.
 Estado (sucesso, atenção, erro, informação) e destrutivo **não** seguem a
 marca. O modo escuro continua referência técnica: a tinta é calculada contra o
 fundo branco.
+
+### Blocos do construtor de páginas — `@hywork/ui/blocks`
+
+O padrão do design system é o ponto de partida, e o que o administrador configurou fica por cima
+(Rick, 16/12/2026, HCK-137). O Craft.js grava na página também os valores padrão que ninguém
+escolheu, então trocar só o default não muda página existente, e ignorar o gravado apaga escolha.
+
+| Função | Quem chama | O que faz |
+|---|---|---|
+| `resolveBlocks(content)` | portal, ao desenhar; editor, ao abrir | valor igual a um padrão antigo conta como “não escolhido”; o resto vence o padrão. Marca o bloco (`custom.standard`) |
+| `packBlocks(content)` | editor, ao gravar | tira do bloco marcado o que é igual ao padrão, para ele acompanhar a próxima mudança |
+| `blockCraftDefaults(nome)` | editor, no `craft` do bloco | o bloco novo já nasce no padrão e marcado |
+
+Bloco fora de `blockStandards` passa intacto. **Ordem ao incluir um bloco:** o portal sobe com a
+versão nova antes do editor (ou junto), porque é ele que precisa ler o formato novo.
 
 ### A trava — `@hywork/ui/consumer-check`
 
@@ -467,7 +485,8 @@ PR no hywork-ui
    → CI (tipos · bundle · axe · Playwright ×2)
    → merge na develop
    → PR develop → main (1 aprovação)
-   → tag v0.8.x no commit da main    ← aqui o pacote existe
+   → tag vX.Y.Z no commit da main
+   → release.yml anexa o tarball ao Release   ← aqui o pacote existe
    → PR no consumidor trocando a versão   ← passo manual, de propósito
    → preview da Vercel
    → merge
@@ -475,18 +494,13 @@ PR no hywork-ui
 
 No consumidor:
 
-```jsonc
-"@hywork/ui": "github:hywork-br/hywork-ui#v0.8.1"
-```
-
 ```bash
-rtk npm install "github:hywork-br/hywork-ui#v0.8.1"
+rtk npm install "https://github.com/hywork-br/hywork-ui/releases/download/vX.Y.Z/hywork-ui-X.Y.Z.tgz"
 rtk next build          # confirme antes de abrir o PR
 ```
 
-> **Atenção:** o npm guarda a resolução do git no lockfile. Só trocar a linha e
-> rodar `npm install` pode servir a versão anterior do cache — instale passando
-> a referência explícita, como acima, e confira o commit em `package-lock.json`.
+> **Atenção:** instale passando a URL, como acima, e confira a URL e o
+> `integrity` do `@hywork/ui` no `package-lock.json`.
 
 **Os dois consumidores sobem na mesma sprint.** Atraso máximo tolerado: uma
 minor, registrado no PR. Sem isso a divergência volta — desta vez por versão,

@@ -47,12 +47,13 @@ componentes server-safe.
 `private: true` bloqueia `npm publish`. O consumo é por versão fixa:
 
 ```jsonc
-"@hywork/ui": "github:hywork-br/hywork-ui#v0.8.0"
+"@hywork/ui": "https://github.com/hywork-br/hywork-ui/releases/download/vX.Y.Z/hywork-ui-X.Y.Z.tgz"
 ```
 
-Funciona porque o repositório é público e tem `prepare` (o npm roda o build ao
-instalar de git). Alternativas: tarball do Release ou GitHub Packages — esta
-exige token no CI e na Vercel.
+O tarball é o asset que o `release.yml` anexa a cada tag; o repositório é
+público, então não precisa de token. Não use `github:hywork-br/hywork-ui#vX.Y.Z`:
+via git o npm clona o repositório e roda o `prepare` (build da lib) a cada
+instalação, ~40s em todo deploy da Vercel (hywork-plataform#749).
 
 ## Tokens e Tailwind
 

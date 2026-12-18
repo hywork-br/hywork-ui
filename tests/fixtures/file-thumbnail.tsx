@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/montserrat";
-import { FileThumbnail } from "../../src/platform/index";
+import { FileThumbnail } from "../../src/core";
 import { brandThemeVars } from "../../src/theme";
 
 // FileThumbnail (HCK-360) on the package CSS. What jsdom cannot measure lives

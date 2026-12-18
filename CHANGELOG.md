@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.27.0 — o visual do portal (`@hywork/ui/builder`) e `@hywork/ui/blocks`
+
+Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-137).
+
+- **`@hywork/ui/builder`**: deixa de ser só o `core`. Os elementos que a PO escolheu diferentes para
+  o portal nascem aqui, com o nome e a API do `core`/`platform` (lista no `INDEX.md`, escolhas no
+  `DOMAIN_MODEL.md`). Cor de destaque é sempre a do workspace (`--primary`).
+- **Sobem para o `core`**, com o mesmo export em `@hywork/ui/platform`: `ItemCard`, `StatCard`,
+  `Podium`, `ChoiceCard`, `FileThumbnail`, `Stepper`, `BarList` e `DescriptionList`. `ItemCard`
+  ganha `mediaSize` (forma vertical) e `Podium`, `avatar` por entrada.
+- **`@hywork/ui/blocks`** (entrada nova, sem React): `resolveBlocks`, `packBlocks` e
+  `blockCraftDefaults` põem o padrão do design system embaixo e a escolha do administrador por cima
+  em 55 blocos do construtor de páginas. `BRAND_COLOR`, `BRAND_FOREGROUND` e `withAlpha` dão a cor
+  do cliente como valor, para props de cor. Fundo e texto que andam juntos (`pairs`)
+  trocam juntos: com um dos dois escolhido, o outro fica como estava.
+- **Tokens**: `tokens/builder.css` com a borda e o contorno do portal; cinco tokens novos em
+  `core.css` (borda do carregamento, título de grupo do menu, brilho da falha ao carregar, fundo da
+  prévia de documento, sombra do avatar).
+- **Validação da PO (17/12)**: `RecognitionCard` ganha `photoBadge` (o selo da categoria preso à
+  foto); `CoverCard` dá mais respiro entre os selos e o texto; `TabsList` do portal tem a largura
+  das pílulas, e os botões ao lado dela não descem de linha.
+- **`exports`**: as entradas JS usam `default` no lugar de `import` e carregam também por `require`.
+
 ## 0.26.3 — faixa do selo medida no protótipo
 
 Lançada em 10/12/2026. Nenhuma API muda.

@@ -22,7 +22,7 @@ export default defineConfig([
     // Component (`<html style={brandThemeVars(hex)}>`), e a trava de tokens
     // roda em Node, no teste do consumidor.
     dts: true,
-    entry: ["src/theme.ts", "src/consumer-check.ts"],
+    entry: ["src/theme.ts", "src/blocks.ts", "src/consumer-check.ts"],
     format: ["esm"],
     minify: false,
     sourcemap: true,

@@ -37,11 +37,12 @@ GitHub Release com o `.tgz` (`gh release create … --generate-notes --verify-ta
 7. Confira o run do `release` e o asset: `rtk gh release view vX.Y.Z -R hywork-br/hywork-ui`.
 
 ### Consumo nos fronts
-8. `hywork-plataform`: PR de bump no front, nunca automático. Instale passando a referência
-   (só trocar a linha pode servir a versão anterior do cache do npm):
-   `rtk npm install "github:hywork-br/hywork-ui#vX.Y.Z"`, confira o commit no
-   `package-lock.json`, rode build e testes e valide no preview da Vercel (skill
-   `front-release` do front).
+8. `hywork-plataform`: PR de bump no front, nunca automático. Instale pelo tarball do passo 7:
+   `rtk npm install "https://github.com/hywork-br/hywork-ui/releases/download/vX.Y.Z/hywork-ui-X.Y.Z.tgz"`,
+   confira a URL e o `integrity` no `package-lock.json`, rode build e testes e valide no
+   preview da Vercel (skill `front-release` do front). Não use `github:hywork-br/hywork-ui#vX.Y.Z`:
+   dependência via git clona o repositório e roda o `prepare` (build da lib) a cada
+   instalação, ~40s em todo deploy da Vercel (hywork-plataform#749).
 9. `hw-cloud-builder`: **ainda não instala o pacote** (`INDEX.md`, "Consumidores"). Quando
    adotar, a entrada é `@hywork/ui/builder`, fixada numa tag do mesmo jeito.
 10. Os dois consumidores sobem na mesma sprint; atraso máximo de uma minor, registrado no PR.

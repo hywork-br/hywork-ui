@@ -7,7 +7,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../../core/button";
 import { Spinner } from "../../core/spinner";
 import { UploadArea } from "../upload-area";
-import { FileThumbnail } from "../file-thumbnail";
+import { FileThumbnail } from "../../core/file-thumbnail";
 
 export type ImagePickerImage = { id: string; url: string; alt?: string };
 
