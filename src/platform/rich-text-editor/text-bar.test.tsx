@@ -93,6 +93,15 @@ describe("limites", () => {
     expect(input.value).toBe("120");
   });
 
+  it("a mensagem do Enter continua depois que o foco sai do campo", () => {
+    render(<RichTextEditor value="<p>Oi</p>" onChange={() => undefined} textStyles={[{ key: "display", label: "Display" }]} />);
+    const input = screen.getByLabelText("Tamanho no computador (px)") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "150" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    fireEvent.blur(input);
+    expect(screen.getByRole("alert").textContent).toBe("O tamanho máximo é 120px.");
+  });
+
   it("no tablet, 5 vira 10 e a barra tem o peso", () => {
     render(<RichTextEditor value="<p>Oi</p>" onChange={() => undefined} textStyles={[{ key: "display", label: "Display" }]} />);
     const input = screen.getByLabelText("Tamanho no tablet (px)") as HTMLInputElement;

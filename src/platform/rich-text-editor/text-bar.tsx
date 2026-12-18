@@ -140,7 +140,8 @@ function NumberField({ label, value, limits, tooMin, tooMax, onCommit }: {
         className={`${field} w-20`}
         value={draft ?? value ?? ""}
         onChange={(e) => setDraft(e.target.value)}
-        onBlur={(e) => commit(e.target.value)}
+        // Sem digitação desde o último commit (ex.: Enter, que tira o foco), o blur não apaga a mensagem.
+        onBlur={(e) => { if (draft !== null) commit(e.target.value); }}
         onKeyDown={(e) => { if (e.key === "Enter") commit(e.currentTarget.value); }}
       />
       {message && <span role="alert" className="text-destructive">{message}</span>}
