@@ -1,5 +1,5 @@
 import type { EditorView } from "@tiptap/pm/view";
-import { Mark, getMarkAttributes } from "@tiptap/core";
+import { Extension, Mark, getMarkAttributes } from "@tiptap/core";
 
 // Declara o comando de cor no tipo do tiptap, como a biblioteca prevê para
 // extensões próprias.
@@ -116,11 +116,13 @@ export const ColorMark = Mark.create({
     };
   },
   parseHTML() {
+    const ours = (node: HTMLElement | string) => (node instanceof HTMLElement && isOurSpan(node) ? {} : false);
     return [
-      {
-        tag: "span",
-        getAttrs: (node) => (node instanceof HTMLElement && isOurSpan(node) ? {} : false),
-      },
+      { tag: "span", getAttrs: ours },
+      // Cor e tamanho gravados direto no <em>, <strong>, <u>, <s> ou <a> (a Filó grava assim): sem estas regras sumiam
+      // ao abrir o editor (HCK-889). `consuming: false` deixa o itálico, o negrito etc. lerem a mesma tag.
+      // Prioridade acima das regras do itálico/negrito: elas consomem a tag e esta regra nunca rodava.
+      ...["em", "i", "strong", "b", "u", "s", "a"].map((tag) => ({ tag, consuming: false, priority: 60, getAttrs: ours })),
     ];
   },
   renderHTML({ HTMLAttributes }) {
@@ -187,4 +189,34 @@ export const TagBold = Mark.create({
   addKeyboardShortcuts() {
     return { "Mod-b": () => this.editor.commands.toggleBold(), "Mod-B": () => this.editor.commands.toggleBold() };
   },
+});
+
+/**
+ * Estilo e classe de bloco (h1–h6, p, li, citação) vindos do HTML salvo. Sem isto o editor descartava o tamanho, o peso
+ * e a cor gravados no bloco (pela Filó ou pelo editor antigo), e a personalização sumia ao clicar no texto (HCK-889).
+ * O `text-align` fica de fora: quem cuida dele é o TextAlign.
+ */
+export const KeepBlockStyle = Extension.create({
+  name: "keepBlockStyle",
+  addGlobalAttributes: () => [
+    {
+      types: ["paragraph", "heading", "listItem", "blockquote"],
+      attributes: {
+        blockStyle: {
+          default: null,
+          parseHTML: (el: HTMLElement) => {
+            const copy = el.cloneNode(false) as HTMLElement;
+            copy.style.removeProperty("text-align");
+            return copy.style.cssText || null;
+          },
+          renderHTML: (a: Record<string, unknown>) => (a.blockStyle ? { style: String(a.blockStyle) } : {}),
+        },
+        blockClass: {
+          default: null,
+          parseHTML: (el: HTMLElement) => el.getAttribute("class") || null,
+          renderHTML: (a: Record<string, unknown>) => (a.blockClass ? { class: String(a.blockClass) } : {}),
+        },
+      },
+    },
+  ],
 });

@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 
 import StarterKit from "@tiptap/starter-kit";
-import { ColorMark, TagBold, plainTextPaste } from "./color-mark";
+import { ColorMark, KeepBlockStyle, TagBold, plainTextPaste } from "./color-mark";
 import { DEFAULT_TEXT_BAR_LABELS, TextBar, type TextBarFonts, type TextBarLabels, type TextColorOption, type TextStyleOption } from "./text-bar";
 
 export type { TextBarFonts, TextBarLabels, TextColorOption, TextStyleOption };
@@ -85,6 +85,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textSt
         alignments: ["left", "center", "right", "justify"],
       }),
       ColorMark,
+      KeepBlockStyle,
       Underline.configure({
         HTMLAttributes: {
           class: "underline",
