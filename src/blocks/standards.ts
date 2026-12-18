@@ -53,6 +53,8 @@ import { sourceBlock } from "./standards/source-block";
 import { tabPanel } from "./standards/tab-panel";
 import { teamListing } from "./standards/team-listing";
 import { topRecognitions } from "./standards/top-recognitions";
+import { badgeGroup } from "./standards/badge-group";
+import { sectionLabel } from "./standards/section-label";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -133,5 +135,8 @@ export const blockStandards: readonly BlockStandard[] = [
   tabPanel,
   teamListing,
   topRecognitions,
+  // Elementos novos da HCK-889.
+  sectionLabel,
+  badgeGroup,
 ];
 

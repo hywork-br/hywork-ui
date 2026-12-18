@@ -50,3 +50,8 @@ export * from "./tabs";
 export * from "./textarea";
 export * from "./toast";
 export * from "./tooltip";
+
+// Elementos novos do construtor de páginas (HCK-889). Props = props do nó Craft.
+export * from "./block-element";
+export * from "./section-label";
+export * from "./badge-group";
