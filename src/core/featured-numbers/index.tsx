@@ -57,7 +57,7 @@ const FeaturedNumbers = React.forwardRef<HTMLDivElement, FeaturedNumbersProps>(
                 {item.overtitle && (
                   <p style={{ ...textStyle("caption", textColor, true), letterSpacing: 1 }}>{upper(item.overtitle)}</p>
                 )}
-                <p className={textStyleClassName(valueSize === "display" ? "display" : "title_large")} style={{ color: valueColor }}>
+                <p className={cn(textStyleClassName(valueSize === "display" ? "display" : "title_large"), "[overflow-wrap:anywhere]")} style={{ color: valueColor }}>
                   {item.value}
                 </p>
                 <p style={textStyle("body", textColor)}>{item.caption}</p>

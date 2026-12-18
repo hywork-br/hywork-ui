@@ -19,6 +19,12 @@ describe("estados dos elementos do construtor", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("Sem itens e Erro: peso normal (400), não negrito", () => {
+    render(<><BlockEmpty icon={<svg />} message="vazio" /><BlockError message="erro" /></>);
+    expect(screen.getByText("vazio")).toHaveStyle({ fontWeight: "400" });
+    expect(screen.getByRole("alert")).toHaveStyle({ fontWeight: "400" });
+  });
+
   it("Carregando: desenha `count` blocos no formato de cada variante", () => {
     const { rerender } = render(<BlockLoading variant="cards" count={4} />);
     expect(screen.getByRole("status").children).toHaveLength(4);

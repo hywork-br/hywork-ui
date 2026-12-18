@@ -13,6 +13,11 @@ describe("FeaturedNumbers", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 
+  it("marcador longo quebra linha em vez de estourar o item", () => {
+    render(<FeaturedNumbers {...base} items={[{ value: "[Preencher: número de voluntários]", caption: "x" }]} />);
+    expect(screen.getByText("[Preencher: número de voluntários]").className).toContain("overflow-wrap:anywhere");
+  });
+
   it("[US06-2] divisória entre os números, e não antes do primeiro", () => {
     render(<FeaturedNumbers {...base} />);
     const [first, second, third] = screen.getAllByRole("listitem");
