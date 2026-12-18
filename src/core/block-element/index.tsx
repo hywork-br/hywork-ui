@@ -115,6 +115,13 @@ export interface ElementShellProps extends BlockElementProps {
 export function ElementShell({ name, isEmpty, emptyMessage, editing, className, children, ...p }: ElementShellProps) {
   if (isEmpty && !editing) return null;
   const themeClass = textStyleClassName(p.titleTextStyle);
+  const std = BLOCK_TOKENS.typography.title;
+  // Valor igual ao padrão do standard não é personalização: o estilo do tema manda (HCK-898).
+  const custom = {
+    color: p.titleColor !== undefined && p.titleColor !== THEME_TEXT ? p.titleColor : undefined,
+    size: p.titleSize !== undefined && p.titleSize !== std.fontSize ? p.titleSize : undefined,
+    weight: p.titleWeight !== undefined && WEIGHT[p.titleWeight] !== std.fontWeight ? p.titleWeight : undefined,
+  };
   return (
     <BlockFrame
       variant="element"
@@ -133,9 +140,9 @@ export function ElementShell({ name, isEmpty, emptyMessage, editing, className, 
             // Com estilo do tema, só o que o elemento personalizou vai inline; o resto vem da classe.
             title: themeClass
               ? {
-                  ...(p.titleColor && { color: p.titleColor }),
-                  ...(p.titleSize && { fontSize: p.titleSize }),
-                  ...(p.titleWeight && { fontWeight: WEIGHT[p.titleWeight] }),
+                  ...(custom.color && { color: custom.color }),
+                  ...(custom.size && { fontSize: custom.size }),
+                  ...(custom.weight && { fontWeight: WEIGHT[custom.weight] }),
                 }
               : {
                   color: p.titleColor ?? THEME_TEXT,

@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 
 import { textStyleClassName } from "../../blocks/index";
 import { ElementShell } from "./index";
+import { standardProps } from "./standard";
 
 const title = () => screen.getByRole("heading", { level: 3 });
 
@@ -20,6 +21,21 @@ describe("estilo de texto do tema no título (HCK-898)", () => {
     expect(title().style.fontSize).toBe("");
     expect(title().style.fontWeight).toBe("");
     expect(title().style.color).toBe("");
+  });
+
+  it("estilo + defaults do standard: a classe vale, sem inline", () => {
+    const { titleSize, titleWeight, titleColor } = standardProps("IconList");
+    render(<ElementShell name="X" title="Olá" titleTextStyle="title" titleSize={titleSize} titleWeight={titleWeight} titleColor={titleColor} />);
+    expect(title()).toHaveClass("hw-text-title");
+    expect(title().style.fontSize).toBe("");
+    expect(title().style.fontWeight).toBe("");
+    expect(title().style.color).toBe("");
+  });
+
+  it("estilo + titleSize 24: 24 inline, o resto da classe", () => {
+    render(<ElementShell name="X" title="Olá" titleTextStyle="title" titleSize={24} titleWeight="semibold" />);
+    expect(title()).toHaveStyle({ fontSize: "24px" });
+    expect(title().style.fontWeight).toBe("");
   });
 
   it("titleSize, titleWeight e titleColor explícitos vencem a classe", () => {
