@@ -52,6 +52,7 @@ import { quickLinks } from "./standards/quick-links";
 import { recognitionsElement } from "./standards/recognitions-element";
 import { recognitionWall } from "./standards/recognition-wall";
 import { richText } from "./standards/rich-text";
+import { text } from "./standards/text";
 import { rewardsMonthRanking } from "./standards/rewards-month-ranking";
 import { rewardsMyChallenges } from "./standards/rewards-my-challenges";
 import { sourceBlock } from "./standards/source-block";
@@ -152,6 +153,7 @@ export const blockStandards: readonly BlockStandard[] = [
   recognitionsElement,
   recognitionWall,
   richText,
+  text,
   rewardsMonthRanking,
   rewardsMyChallenges,
   sourceBlock,
