@@ -57,6 +57,9 @@ import { badgeGroup } from "./standards/badge-group";
 import { sectionLabel } from "./standards/section-label";
 import { timelineElement } from "./standards/timeline-element";
 import { iconCards } from "./standards/icon-cards";
+import { featuredNumbers } from "./standards/featured-numbers";
+import { iconList } from "./standards/icon-list";
+import { highlightCard } from "./standards/highlight-card";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -142,5 +145,8 @@ export const blockStandards: readonly BlockStandard[] = [
   badgeGroup,
   timelineElement,
   iconCards,
+  featuredNumbers,
+  iconList,
+  highlightCard,
 ];
 

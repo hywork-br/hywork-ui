@@ -57,7 +57,7 @@ export const boxStyle = (p: BlockElementProps): React.CSSProperties => ({
   ...(p.margin && { margin: px(p.margin) }),
   ...(p.backgroundColor && { backgroundColor: p.backgroundColor }),
   ...(p.border && {
-    border: p.border.width > 0 ? `${p.border.width}px ${p.border.style} ${p.border.color}` : "none",
+    border: p.border.width > 0 ? `${p.border.width}px ${p.border.style} ${p.border.color}` : "0",
     borderRadius: `${p.border.radius.topLeft}px ${p.border.radius.topRight}px ${p.border.radius.bottomRight}px ${p.border.radius.bottomLeft}px`,
   }),
 });

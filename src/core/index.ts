@@ -57,3 +57,6 @@ export * from "./section-label";
 export * from "./badge-group";
 export * from "./timeline-element";
 export * from "./icon-cards";
+export * from "./featured-numbers";
+export * from "./icon-list";
+export * from "./highlight-card";

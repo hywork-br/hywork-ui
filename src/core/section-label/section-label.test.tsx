@@ -18,9 +18,9 @@ describe("SectionLabel", () => {
   });
 
   it("modelo Médio tem 12px, o Contorno usa a cor principal e o ícone vem antes do texto", () => {
-    const { container } = render(<SectionLabel text="a" size="md" variant="outline" icon="star" />);
+    const { container } = render(<SectionLabel text="a" size="md" variant="outline" icon="star" accentColor="#ff0000" />);
     const label = container.querySelector("span")!;
-    expect(label).toHaveStyle({ fontSize: "12px", color: "hsl(var(--primary))" });
+    expect(label).toHaveStyle({ fontSize: "12px", color: "#ff0000" });
     expect(label.firstElementChild?.tagName.toLowerCase()).toBe("svg");
   });
 });

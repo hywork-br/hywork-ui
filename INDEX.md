@@ -64,6 +64,9 @@ src/
 │   ├── badge-group/       ✅  `BadgeGroup` — selos com ícone e link que quebram linha (Suave, Contorno, Escuro) — HCK-889 US-05, aval da PO pendente
 │   ├── timeline-element/  ✅  `TimelineElement` — linha do tempo em 4 modelos (etapas numeradas, grade de marcos, vertical com imagem, etapas com ícones) — HCK-889 US-03, aval da PO pendente
 │   ├── icon-cards/        ✅  `IconCards` — cards informativos com ícone, de conteúdo digitado (ao lado, em cima, subtítulo, módulos) — HCK-889 US-04, aval da PO pendente
+│   ├── featured-numbers/  ✅  `FeaturedNumbers` — números grandes com legenda (em linha, em caixa, ao lado) — HCK-889 US-06, aval da PO pendente
+│   ├── icon-list/         ✅  `IconList` — lista com ícones; modelo de materiais com botão e download — HCK-889 US-07, aval da PO pendente
+│   ├── highlight-card/    ✅  `HighlightCard` — card de destaque (escuro, claro) e nota com barra lateral — HCK-889 US-08, aval da PO pendente
 │   ├── brand-theme/       ✅  <BrandTheme> e useBrandTheme — cor do workspace; par suave `primary-soft` (fundo/texto do item selecionado, 4.5:1) desde a HCK-308
 │   ├── date-picker/       📋  data única, calendário próprio — aguarda aval da PO
 │   ├── progress/          📋  autoral desde a 0.16.0: marca de referência (`marker`, `markerLabel`) e `tone="attention"` (HCK-259) — aval da PO pendente

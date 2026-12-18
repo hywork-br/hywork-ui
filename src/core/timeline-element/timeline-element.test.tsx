@@ -62,10 +62,10 @@ describe("TimelineElement", () => {
   });
 
   it("título do elemento é h3 de 18px, 600; ícones, datas e sobretítulo usam a cor principal", () => {
-    render(<TimelineElement {...base} title="Nossa história" model="milestones" items={[{ marker: "1992", title: "A", overtitle: "x" }]} />);
+    render(<TimelineElement {...base} accentColor="#ff0000" title="Nossa história" model="milestones" items={[{ marker: "1992", title: "A", overtitle: "x" }]} />);
     const title = screen.getByRole("heading", { level: 3, name: "Nossa história" });
     expect(title).toHaveStyle({ fontSize: "18px", fontWeight: "600" });
-    expect(screen.getByText("1992")).toHaveStyle({ color: "hsl(var(--primary))" });
-    expect(screen.getByText("X")).toHaveStyle({ color: "hsl(var(--primary))" });
+    expect(screen.getByText("1992")).toHaveStyle({ color: "#ff0000" });
+    expect(screen.getByText("X")).toHaveStyle({ color: "#ff0000" });
   });
 });
