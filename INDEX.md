@@ -59,7 +59,7 @@ src/
 │   ├── form-message/      ✅  token --hw-error-text
 │   ├── textarea/          ✅  `showCount` + `maxLength`: "N / 1.000 caracteres" (pt-BR), ligado por aria-describedby; `countLabel` (i18n)
 │   ├── block-states/      ✅  BlockLoading, BlockEmpty, BlockError — os 3 estados dos elementos do construtor (HCK-888)
-│   ├── block-element/     ✅  base dos elementos novos do construtor (HCK-889): `ElementShell` (BlockFrame + título h3 + estado vazio), `BlockIcon`/`BLOCK_ICON_NAMES` (lista fechada de ícones), `boxStyle`, `standardProps`
+│   ├── block-element/     ✅  base dos elementos novos do construtor (HCK-889): `ElementShell` (BlockFrame + título h3 + estado vazio), `BlockIcon`/`BLOCK_ICON_NAMES` (lista fechada de ícones; `icon` também aceita URL de SVG próprio, `https://…svg` ou `/…svg`, desenhado por máscara em `currentColor`; `isSvgIconUrl`), `boxStyle`, `standardProps`
 │   ├── section-label/     ✅  `SectionLabel` — etiqueta de seção em caixa alta (Preenchida, Contorno, Suave) — HCK-889 US-05, aval da PO pendente
 │   ├── badge-group/       ✅  `BadgeGroup` — selos com ícone e link que quebram linha (Suave, Contorno, Escuro) — HCK-889 US-05, aval da PO pendente
 │   ├── timeline-element/  ✅  `TimelineElement` — linha do tempo em 4 modelos (etapas numeradas, grade de marcos, vertical com imagem, etapas com ícones) — HCK-889 US-03, aval da PO pendente

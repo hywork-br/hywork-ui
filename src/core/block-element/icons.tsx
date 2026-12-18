@@ -22,14 +22,31 @@ export const BLOCK_ICONS: Readonly<Record<string, LucideIcon>> = {
 
 export const BLOCK_ICON_NAMES = Object.keys(BLOCK_ICONS);
 
+/** Ícone próprio: URL de SVG absoluta (`https://…`) ou do próprio site (`/…`), terminada em `.svg` (aceita `?query`). */
+export const isSvgIconUrl = (name?: string): name is string => !!name && /^(https:\/\/|\/(?!\/)).*\.svg(\?[^\s]*)?$/i.test(name);
+
 export interface BlockIconProps extends React.SVGAttributes<SVGElement> {
-  /** O nome do ícone em `BLOCK_ICON_NAMES`. Nome desconhecido ou vazio não desenha nada. */
+  /** O nome do ícone em `BLOCK_ICON_NAMES` ou a URL de um SVG próprio (`isSvgIconUrl`). Outro valor ou vazio não desenha nada. */
   name?: string;
   size?: number;
 }
 
-/** Ícone de um elemento do construtor, decorativo (o texto ao lado diz o que é). */
+/**
+ * Ícone de um elemento do construtor, decorativo (o texto ao lado diz o que é).
+ * O SVG próprio é desenhado por máscara sobre `currentColor`, então assume a cor do elemento.
+ */
 export function BlockIcon({ name, size = 20, ...props }: BlockIconProps) {
+  if (isSvgIconUrl(name)) {
+    const mask = `url("${encodeURI(name)}") center / contain no-repeat`;
+    return (
+      <span
+        aria-hidden="true"
+        data-icon-url
+        className={props.className}
+        style={{ display: "inline-block", flexShrink: 0, width: size, height: size, backgroundColor: "currentColor", mask, WebkitMask: mask, ...(props.style as React.CSSProperties) }}
+      />
+    );
+  }
   const Icon = name ? BLOCK_ICONS[name] : undefined;
   return Icon ? <Icon width={size} height={size} aria-hidden="true" {...props} /> : null;
 }

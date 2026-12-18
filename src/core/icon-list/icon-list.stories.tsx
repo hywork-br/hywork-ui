@@ -21,3 +21,8 @@ export const ListaDeMateriais: Story = {
     ],
   },
 };
+
+/** Ícone próprio: URL de SVG (`https://…svg` ou `/…svg`) assume a cor do elemento (`accentColor`). */
+export const IconeProprioEmSvg: Story = {
+  args: { ...base, icon: "/ds-icon-exemplo.svg", accentColor: "#c026d3" },
+};

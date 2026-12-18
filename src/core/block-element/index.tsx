@@ -7,7 +7,7 @@ import { BlockFrame } from "../../builder/block-frame";
 import { BlockHeader } from "../../builder/block-header";
 import { BlockEmpty } from "../block-states";
 
-export { BLOCK_ICON_NAMES, BLOCK_ICONS, BlockIcon } from "./icons";
+export { BLOCK_ICON_NAMES, BLOCK_ICONS, BlockIcon, isSvgIconUrl } from "./icons";
 export type { BlockIconProps } from "./icons";
 
 export type Sides = { top: number; right: number; bottom: number; left: number };
