@@ -60,3 +60,6 @@ export * from "./icon-cards";
 export * from "./featured-numbers";
 export * from "./icon-list";
 export * from "./highlight-card";
+export * from "./image-cards";
+export * from "./logo-grid";
+export * from "./testimonial";

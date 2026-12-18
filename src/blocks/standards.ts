@@ -60,6 +60,9 @@ import { iconCards } from "./standards/icon-cards";
 import { featuredNumbers } from "./standards/featured-numbers";
 import { iconList } from "./standards/icon-list";
 import { highlightCard } from "./standards/highlight-card";
+import { imageCards } from "./standards/image-cards";
+import { logoGrid } from "./standards/logo-grid";
+import { testimonial } from "./standards/testimonial";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -148,5 +151,8 @@ export const blockStandards: readonly BlockStandard[] = [
   featuredNumbers,
   iconList,
   highlightCard,
+  imageCards,
+  logoGrid,
+  testimonial,
 ];
 

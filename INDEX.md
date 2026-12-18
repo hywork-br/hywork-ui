@@ -67,6 +67,9 @@ src/
 │   ├── featured-numbers/  ✅  `FeaturedNumbers` — números grandes com legenda (em linha, em caixa, ao lado) — HCK-889 US-06, aval da PO pendente
 │   ├── icon-list/         ✅  `IconList` — lista com ícones; modelo de materiais com botão e download — HCK-889 US-07, aval da PO pendente
 │   ├── highlight-card/    ✅  `HighlightCard` — card de destaque (escuro, claro) e nota com barra lateral — HCK-889 US-08, aval da PO pendente
+│   ├── image-cards/       ✅  `ImageCards`, `validateImageCards` — cards com imagem, título, texto e link, de conteúdo fixo (em cima, ao lado, texto sobre a imagem) — HCK-889 US-11, aval da PO pendente
+│   ├── logo-grid/         ✅  `LogoGrid` — grade de logos de mesma altura, original ou em cinza — HCK-889 US-12, aval da PO pendente
+│   ├── testimonial/       ✅  `Testimonial`, `initialsOf` — depoimento com foto (ou iniciais), nome e cargo; destaque e cards — HCK-889 US-13, aval da PO pendente
 │   ├── brand-theme/       ✅  <BrandTheme> e useBrandTheme — cor do workspace; par suave `primary-soft` (fundo/texto do item selecionado, 4.5:1) desde a HCK-308
 │   ├── date-picker/       📋  data única, calendário próprio — aguarda aval da PO
 │   ├── progress/          📋  autoral desde a 0.16.0: marca de referência (`marker`, `markerLabel`) e `tone="attention"` (HCK-259) — aval da PO pendente
