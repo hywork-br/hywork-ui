@@ -68,6 +68,11 @@ import { highlightCard } from "./standards/highlight-card";
 import { imageCards } from "./standards/image-cards";
 import { logoGrid } from "./standards/logo-grid";
 import { testimonial } from "./standards/testimonial";
+import { video } from "./standards/video";
+import { embedElement } from "./standards/embed-element";
+import { collaboratorProfile } from "./standards/collaborator-profile";
+import { divider } from "./standards/divider";
+import { footer } from "./standards/footer";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -164,5 +169,11 @@ export const blockStandards: readonly BlockStandard[] = [
   imageCards,
   logoGrid,
   testimonial,
+  // HCK-896 (onda 2 da HCK-888).
+  video,
+  embedElement,
+  collaboratorProfile,
+  divider,
+  footer,
 ];
 

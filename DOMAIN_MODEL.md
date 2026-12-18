@@ -922,3 +922,4 @@ valores exatamente como no card da HCK-888; trocar o valor lá muda todos os ele
   sombra). Substitui "borda suave 1px" e "fundo transparente" do card. Divisores e separadores seguem no cinza claro da base
   (`BLOCK_TOKENS.divider`). `BlockFrame variant="element"` é a moldura da opção A; a estrutura (container, colunas) fica sem fundo.
 - Item dentro da moldura branca: sem fundo nem borda, como em "Listagem em linhas" da 137 (opção A).
+- Onda 2 (HCK-896): padrões de Vídeo, Arquivo e Mídia, Embed, Breadcrumb, Desafios e Ranking da Campanha, Galeria de Imagens, Carrossel, Hydrive, Perfil do Colaborador, Destaque de colaboradores, Pessoas, Organograma, Calendário de Eventos, Tab de Conteúdo, FAQ, Divisor, Contagem Regressiva, Feed e Rodapé na base: título 18/600, textos 14, sem borda de linha, divisor no cinza da base, cores só do tema. Barra de Navegação (Navbar Global) e Fórum não têm prop visual de padrão.

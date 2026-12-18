@@ -62,3 +62,17 @@ export const peopleCarouselProps = () => ({
   buttonColor: THEME_PRIMARY,
   buttonTextColor: BRAND_FOREGROUND,
 });
+
+/** Texto de apoio (datas, legendas, rótulos): a cor do texto do tema, mais clara. */
+export const MUTED_TEXT = withAlpha(THEME_TEXT, alpha.muted);
+/** Fundo de selo, destaque e passar do mouse: a cor principal a 10%. */
+export const SOFT_PRIMARY = withAlpha(THEME_PRIMARY, alpha.badge);
+
+/** O fundo branco com degradê que os componentes gravavam antes da base (só para o `legacy`). */
+export const oldWhiteBackground = (angle: number, end: string, opacity = 0.5) => ({
+  type: "color",
+  color: "#ffffff",
+  image: { url: "", size: "cover", position: "center", repeat: "no-repeat" },
+  gradient: { type: "linear", angle, colors: [{ color: "#ffffff", position: 0 }, { color: end, position: 100 }] },
+  overlay: { enabled: false, color: "#000000", opacity },
+});

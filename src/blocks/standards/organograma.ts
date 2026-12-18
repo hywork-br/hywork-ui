@@ -1,8 +1,15 @@
+import { THEME_PRIMARY } from "../brand";
+import { FRAMED, elementBorder } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const organograma: BlockStandard = {
-  names: ["Organograma"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ accentColor: null },
+  ...{
     backgroundColor: "#ffffff",
     border: {
       width: 0,
@@ -24,7 +31,13 @@ export const organograma: BlockStandard = {
     titleFontSize: 20,
     descriptionFontSize: 14
   },
-  legacy: {
+};
+
+export const organograma: BlockStandard = {
+  names: ["Organograma"],
+  // HCK-896: título 18, texto 14, destaque no tema.
+  props: { backgroundColor: BG.block, border: elementBorder(), padding: FRAMED, titleFontSize: T.title.fontSize, descriptionFontSize: T.body.fontSize, accentColor: THEME_PRIMARY },
+  legacy: withHistory(before, {
     backgroundColor: [
       null
     ],
@@ -64,5 +77,5 @@ export const organograma: BlockStandard = {
     descriptionFontSize: [
       null
     ]
-  },
+  }),
 };

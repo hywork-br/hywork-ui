@@ -1,9 +1,15 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_COLOR, THEME_PRIMARY } from "../brand";
+import { FRAMED, MARGIN, SOFT_PRIMARY, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const calendar: BlockStandard = {
-  names: ["Calendar"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{  },
+  ...{
     border: {
       width: 0,
       style: "solid",
@@ -55,7 +61,13 @@ export const calendar: BlockStandard = {
     hoverColor: "#f3f4f6",
     borderColor: "#e5e7eb"
   },
-  legacy: {
+};
+
+export const calendar: BlockStandard = {
+  names: ["Calendar"],
+  // HCK-896: título 18, moldura branca, destaque no tema.
+  props: { headerSize: T.title.fontSize, accentColor: THEME_PRIMARY, hoverColor: SOFT_PRIMARY, borderColor: DV.color, margin: MARGIN, padding: FRAMED, border: elementBorder(), background: solidBackground(BG.block) },
+  legacy: withHistory(before, {
     border: [
       {
         width: 1,
@@ -251,5 +263,5 @@ export const calendar: BlockStandard = {
     borderColor: [
       "#e5e7eb"
     ]
-  },
+  }),
 };
