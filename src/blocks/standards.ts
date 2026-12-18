@@ -58,6 +58,16 @@ import { sourceBlock } from "./standards/source-block";
 import { tabPanel } from "./standards/tab-panel";
 import { teamListing } from "./standards/team-listing";
 import { topRecognitions } from "./standards/top-recognitions";
+import { badgeGroup } from "./standards/badge-group";
+import { sectionLabel } from "./standards/section-label";
+import { timelineElement } from "./standards/timeline-element";
+import { iconCards } from "./standards/icon-cards";
+import { featuredNumbers } from "./standards/featured-numbers";
+import { iconList } from "./standards/icon-list";
+import { highlightCard } from "./standards/highlight-card";
+import { imageCards } from "./standards/image-cards";
+import { logoGrid } from "./standards/logo-grid";
+import { testimonial } from "./standards/testimonial";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -143,5 +153,16 @@ export const blockStandards: readonly BlockStandard[] = [
   tabPanel,
   teamListing,
   topRecognitions,
+  // Elementos novos da HCK-889.
+  sectionLabel,
+  badgeGroup,
+  timelineElement,
+  iconCards,
+  featuredNumbers,
+  iconList,
+  highlightCard,
+  imageCards,
+  logoGrid,
+  testimonial,
 ];
 

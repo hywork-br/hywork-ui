@@ -59,6 +59,17 @@ src/
 │   ├── form-message/      ✅  token --hw-error-text
 │   ├── textarea/          ✅  `showCount` + `maxLength`: "N / 1.000 caracteres" (pt-BR), ligado por aria-describedby; `countLabel` (i18n)
 │   ├── block-states/      ✅  BlockLoading, BlockEmpty, BlockError — os 3 estados dos elementos do construtor (HCK-888)
+│   ├── block-element/     ✅  base dos elementos novos do construtor (HCK-889): `ElementShell` (BlockFrame + título h3 + estado vazio), `BlockIcon`/`BLOCK_ICON_NAMES` (lista fechada de ícones), `boxStyle`, `standardProps`
+│   ├── section-label/     ✅  `SectionLabel` — etiqueta de seção em caixa alta (Preenchida, Contorno, Suave) — HCK-889 US-05, aval da PO pendente
+│   ├── badge-group/       ✅  `BadgeGroup` — selos com ícone e link que quebram linha (Suave, Contorno, Escuro) — HCK-889 US-05, aval da PO pendente
+│   ├── timeline-element/  ✅  `TimelineElement` — linha do tempo em 4 modelos (etapas numeradas, grade de marcos, vertical com imagem, etapas com ícones) — HCK-889 US-03, aval da PO pendente
+│   ├── icon-cards/        ✅  `IconCards` — cards informativos com ícone, de conteúdo digitado (ao lado, em cima, subtítulo, módulos) — HCK-889 US-04, aval da PO pendente
+│   ├── featured-numbers/  ✅  `FeaturedNumbers` — números grandes com legenda (em linha, em caixa, ao lado) — HCK-889 US-06, aval da PO pendente
+│   ├── icon-list/         ✅  `IconList` — lista com ícones; modelo de materiais com botão e download — HCK-889 US-07, aval da PO pendente
+│   ├── highlight-card/    ✅  `HighlightCard` — card de destaque (escuro, claro) e nota com barra lateral — HCK-889 US-08, aval da PO pendente
+│   ├── image-cards/       ✅  `ImageCards`, `validateImageCards` — cards com imagem, título, texto e link, de conteúdo fixo (em cima, ao lado, texto sobre a imagem) — HCK-889 US-11, aval da PO pendente
+│   ├── logo-grid/         ✅  `LogoGrid` — grade de logos de mesma altura, original ou em cinza — HCK-889 US-12, aval da PO pendente
+│   ├── testimonial/       ✅  `Testimonial`, `initialsOf` — depoimento com foto (ou iniciais), nome e cargo; destaque e cards — HCK-889 US-13, aval da PO pendente
 │   ├── brand-theme/       ✅  <BrandTheme> e useBrandTheme — cor do workspace; par suave `primary-soft` (fundo/texto do item selecionado, 4.5:1) desde a HCK-308
 │   ├── date-picker/       📋  data única, calendário próprio — aguarda aval da PO
 │   ├── progress/          📋  autoral desde a 0.16.0: marca de referência (`marker`, `markerLabel`) e `tone="attention"` (HCK-259) — aval da PO pendente
