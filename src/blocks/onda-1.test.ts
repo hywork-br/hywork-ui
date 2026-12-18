@@ -21,7 +21,7 @@ describe("padrões da onda 1 (HCK-895)", () => {
   });
 
   it("nenhum hex fixo além do cinza dos divisores, do branco dos cards e da película preta", () => {
-    const allowed = new Set([BLOCK_TOKENS.border.color, BLOCK_TOKENS.background.card, BLOCK_TOKENS.background.card.toLowerCase(), "#000000"]);
+    const allowed = new Set([BLOCK_TOKENS.divider.color, BLOCK_TOKENS.background.card, BLOCK_TOKENS.background.card.toLowerCase(), "#000000"]);
     for (const name of wave1) {
       const hexes = JSON.stringify(props(name)).match(/#[\da-f]{3,8}\b/gi) ?? [];
       expect(hexes.filter((hex) => !allowed.has(hex)), name).toEqual([]);

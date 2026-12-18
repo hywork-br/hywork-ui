@@ -75,7 +75,7 @@ export const newsWebpart: BlockStandard = {
     background: solidBackground(BLOCK_TOKENS.background.block),
     border: elementBorder(),
     borderRadius: BLOCK_TOKENS.radius.card,
-    borderColor: BLOCK_TOKENS.border.color,
+    borderColor: BLOCK_TOKENS.divider.color,
     margin: MARGIN,
     padding: FRAMED,
     titleColor: THEME_TEXT,

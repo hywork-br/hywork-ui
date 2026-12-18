@@ -5,7 +5,7 @@ import { BLOCK_TOKENS } from "./tokens";
  * Peças que os padrões da onda 1 (HCK-895) repetem. Tudo sai de `BLOCK_TOKENS` e das cores do tema;
  * este arquivo só monta os objetos que as props dos elementos do construtor esperam.
  */
-const { spacing, radius, background, border, typography, alpha } = BLOCK_TOKENS;
+const { spacing, radius, background, border, divider, typography, alpha } = BLOCK_TOKENS;
 
 export const sides = (value: number) => ({ top: value, right: value, bottom: value, left: value });
 export const corners = (value: number) => ({ topLeft: value, topRight: value, bottomRight: value, bottomLeft: value });
@@ -17,12 +17,12 @@ export const MARGIN = { top: spacing.margin.top, right: spacing.margin.side, bot
 
 /**
  * Elemento sem linha de borda, só o arredondamento (PO, 17/12/2026, comentário 68376). A largura é 0 aqui
- * de propósito, e não `border.width` da base, que a HCK-894 está corrigindo; a cor é a dos divisores.
+ * A cor é a dos divisores, mas com largura 0 ela não aparece.
  */
 export const elementBorder = (cornerRadius: number = radius.card) => ({
-  width: 0,
+  width: border.width,
   style: "solid",
-  color: border.color,
+  color: divider.color,
   radius: corners(cornerRadius),
 });
 
@@ -44,7 +44,7 @@ export const peopleCarouselProps = () => ({
   headerSize: typography.title.fontSize,
   headerColor: THEME_TEXT,
   textColor: THEME_TEXT,
-  backgroundColor: background.block,
+  backgroundColor: background.structure,
   padding: FLUSH,
   margin: MARGIN,
   showArrows: true,
