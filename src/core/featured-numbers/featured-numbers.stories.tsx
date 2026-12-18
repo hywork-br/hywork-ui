@@ -11,5 +11,8 @@ const base = standardProps("FeaturedNumbers");
 /** Como chega ao ser arrastado: Em linha, 3 números. */
 export const EmLinha: Story = { args: base };
 export const EmCaixa: Story = { args: { ...base, model: "boxed" } };
-export const NumeroAoLado: Story = { args: { ...base, model: "side", valueSize: "title" } };
+export const NumeroAoLado: Story = { args: { ...base, model: "side", valueSize: "title_large" } };
 export const QuatroNumeros: Story = { args: { ...base, columns: 4, items: [...base.items, { value: "4", caption: "grandes sazonalidades" }] } };
+
+/** Título do elemento com o estilo do tema (HCK-898): a classe `hw-text-<chave>` manda, sem fontSize inline. */
+export const TituloComEstiloDoTema: Story = { args: { ...base, title: "Nossos números", titleTextStyle: "title_large", titleSize: undefined, titleWeight: undefined, titleColor: undefined } };

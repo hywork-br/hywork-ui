@@ -6,6 +6,8 @@ export {
 } from "./brand";
 export type { ThemeColorKey } from "./brand";
 export { BLOCK_TOKENS, weightName } from "./tokens";
+export { TEXT_STYLE_KEYS, textStyleClassName } from "./text-style";
+export type { TextStyleKey } from "./text-style";
 
 /**
  * Padrão do design system embaixo, escolha do administrador por cima (HCK-137).

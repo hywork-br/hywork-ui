@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { BLOCK_TOKENS, THEME_PRIMARY, THEME_TEXT, withAlpha } from "../../blocks/index";
+import { BLOCK_TOKENS, THEME_PRIMARY, THEME_TEXT, textStyleClassName, withAlpha } from "../../blocks/index";
 import { cn } from "../../lib/cn";
 import { ElementShell, GRID_COLS, cardStyle, clamp, colVars, textStyle, upper, type BlockElementProps } from "../block-element";
 
@@ -19,14 +19,11 @@ export interface FeaturedNumbersProps extends BlockElementProps {
   items?: FeaturedNumber[];
   /** 2 a 5. No celular, sempre 2. */
   columns?: number;
-  /** `display`: 48px. `title`: 36px, o título de destaque da base. */
-  valueSize?: "display" | "title";
+  /** Estilo de texto do tema do valor (US-02). `title` é legado: vale `title_large`. */
+  valueSize?: "display" | "title_large" | "title";
   /** Cor do valor. Padrão: a cor principal do tema. */
   valueColor?: string;
 }
-
-// shortcut: o Display (US-02, HCK-898) ainda não tem token; 48 vale até a 898 definir o estilo de texto.
-const VALUE_SIZE = { display: 48, title: BLOCK_TOKENS.typography.featureTitle.fontSize } as const;
 
 /** Números em destaque (HCK-889, US-06): números grandes, digitados, com uma legenda curta. */
 const FeaturedNumbers = React.forwardRef<HTMLDivElement, FeaturedNumbersProps>(
@@ -60,7 +57,7 @@ const FeaturedNumbers = React.forwardRef<HTMLDivElement, FeaturedNumbersProps>(
                 {item.overtitle && (
                   <p style={{ ...textStyle("caption", textColor, true), letterSpacing: 1 }}>{upper(item.overtitle)}</p>
                 )}
-                <p style={{ color: valueColor, fontSize: VALUE_SIZE[valueSize], fontWeight: BLOCK_TOKENS.typography.title.fontWeight, lineHeight: 1.2 }}>
+                <p className={textStyleClassName(valueSize === "display" ? "display" : "title_large")} style={{ color: valueColor }}>
                   {item.value}
                 </p>
                 <p style={textStyle("body", textColor)}>{item.caption}</p>

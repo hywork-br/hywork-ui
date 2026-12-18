@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Layers } from "lucide-react";
 
-import { BLOCK_TOKENS, THEME_TEXT, weightName, withAlpha } from "../../blocks/index";
+import { BLOCK_TOKENS, THEME_TEXT, textStyleClassName, weightName, withAlpha } from "../../blocks/index";
 import { cardRadius } from "../../blocks/frame";
 import { BlockFrame } from "../../builder/block-frame";
 import { BlockHeader } from "../../builder/block-header";
@@ -26,6 +26,8 @@ export interface BlockBorder {
 export interface BlockElementProps {
   /** Título do elemento (h3). Vazio, sem título. */
   title?: string;
+  /** Estilo de texto do tema (HCK-898): display, title_large, title, subtitle, body, overline ou caption. */
+  titleTextStyle?: string;
   titleColor?: string;
   titleSize?: number;
   titleWeight?: BlockWeight;
@@ -112,6 +114,7 @@ export interface ElementShellProps extends BlockElementProps {
 /** A moldura comum: BlockFrame do elemento, título h3 do BlockHeader e o estado vazio. */
 export function ElementShell({ name, isEmpty, emptyMessage, editing, className, children, ...p }: ElementShellProps) {
   if (isEmpty && !editing) return null;
+  const themeClass = textStyleClassName(p.titleTextStyle);
   return (
     <BlockFrame
       variant="element"
@@ -123,13 +126,22 @@ export function ElementShell({ name, isEmpty, emptyMessage, editing, className, 
         <BlockHeader
           variant="element"
           title={p.title}
+          themed={!!themeClass}
+          classNames={{ title: themeClass }}
           style={{ marginBottom: BLOCK_TOKENS.spacing.titleGap }}
           styles={{
-            title: {
-              color: p.titleColor ?? THEME_TEXT,
-              fontSize: p.titleSize ?? BLOCK_TOKENS.typography.title.fontSize,
-              fontWeight: WEIGHT[p.titleWeight ?? weightName(BLOCK_TOKENS.typography.title.fontWeight)],
-            },
+            // Com estilo do tema, só o que o elemento personalizou vai inline; o resto vem da classe.
+            title: themeClass
+              ? {
+                  ...(p.titleColor && { color: p.titleColor }),
+                  ...(p.titleSize && { fontSize: p.titleSize }),
+                  ...(p.titleWeight && { fontWeight: WEIGHT[p.titleWeight] }),
+                }
+              : {
+                  color: p.titleColor ?? THEME_TEXT,
+                  fontSize: p.titleSize ?? BLOCK_TOKENS.typography.title.fontSize,
+                  fontWeight: WEIGHT[p.titleWeight ?? weightName(BLOCK_TOKENS.typography.title.fontWeight)],
+                },
           }}
         />
       )}

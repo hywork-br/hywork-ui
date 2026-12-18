@@ -25,11 +25,13 @@ export interface BlockHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>
    * `element`: o cabeçalho dos elementos do construtor, h3 pelos BLOCK_TOKENS (HCK-888, R3).
    */
   variant?: "portal" | "element";
+  /** Título com a classe de estilo de texto do tema (`classNames.title`): sem tipografia inline de padrão. */
+  themed?: boolean;
 }
 
 /** Cabeçalho do bloco (PO, HCK-137, opção C): título de 20, linha de apoio e link com seta. */
 const BlockHeader = React.forwardRef<HTMLElement, BlockHeaderProps>(
-  ({ title, description, variant = "portal", actionLabel, href, target, onAction, action, classNames, styles, className, style, ...props }, ref) => {
+  ({ title, description, variant = "portal", themed, actionLabel, href, target, onAction, action, classNames, styles, className, style, ...props }, ref) => {
     const actionClass = cn(
       "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-primary-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       classNames?.action,
@@ -44,7 +46,7 @@ const BlockHeader = React.forwardRef<HTMLElement, BlockHeaderProps>(
     const { title: titleType, subtitle } = BLOCK_TOKENS.typography;
     const Title = element ? "h3" : "h2";
     const titleStyle: React.CSSProperties | undefined = element
-      ? { color: THEME_TEXT, fontSize: titleType.fontSize, fontWeight: titleType.fontWeight, lineHeight: titleType.lineHeight }
+      ? themed ? {} : { color: THEME_TEXT, fontSize: titleType.fontSize, fontWeight: titleType.fontWeight, lineHeight: titleType.lineHeight }
       : undefined;
     const descriptionStyle: React.CSSProperties | undefined = element
       ? { color: withAlpha(THEME_TEXT, BLOCK_TOKENS.alpha.muted), fontSize: subtitle.fontSize, fontWeight: subtitle.fontWeight, lineHeight: subtitle.lineHeight }

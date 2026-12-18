@@ -23,8 +23,19 @@ describe("FeaturedNumbers", () => {
 
   it("[US06-3] o valor sai exatamente como digitado, na cor principal", () => {
     render(<FeaturedNumbers {...base} valueColor="#ff0000" />);
-    expect(screen.getByText("+162%")).toHaveStyle({ color: "#ff0000", fontSize: "48px" });
+    expect(screen.getByText("+162%")).toHaveStyle({ color: "#ff0000" });
+    expect(screen.getByText("+162%")).toHaveClass("hw-text-display");
+    expect(screen.getByText("+162%").style.fontSize).toBe("");
     expect(base.valueColor).toBe("hsl(var(--primary))");
+  });
+
+  it("[US02] valueSize title_large (e o legado title) usa a classe do tema, sem fontSize inline", () => {
+    for (const size of ["title_large", "title"] as const) {
+      const { unmount } = render(<FeaturedNumbers {...base} valueSize={size} />);
+      expect(screen.getByText("60")).toHaveClass("hw-text-title-large");
+      expect(screen.getByText("60").style.fontSize).toBe("");
+      unmount();
+    }
   });
 
   it("[US06-4] no celular são 2 por linha, com as divisórias recomeçando a cada linha", () => {
