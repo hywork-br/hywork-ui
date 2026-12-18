@@ -38,4 +38,17 @@ describe("RowList do portal", () => {
     );
     expect(screen.getByRole("listitem")).toHaveClass("flex-col", "py-4", "sm:flex-row", "sm:items-center", "sm:justify-between");
   });
+
+  it("com ícone e tipo, separa os itens da lista; o título pode quebrar", () => {
+    render(
+      <RowList>
+        <RowListItem icon={<svg data-testid="icone" />} iconTone="informative" eyebrow="Enquete" wrapTitle title="Você usa o estacionamento da sede?" />
+        <RowListItem title="Sem ícone" />
+      </RowList>,
+    );
+    expect(screen.getByTestId("icone").parentElement).toHaveClass("h-8", "w-8", "text-hw-status-info");
+    expect(screen.getByText("Enquete")).toBeInTheDocument();
+    expect(screen.getByText("Você usa o estacionamento da sede?")).not.toHaveClass("truncate");
+    expect(screen.getByText("Sem ícone")).toHaveClass("truncate");
+  });
 });

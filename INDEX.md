@@ -108,6 +108,7 @@ src/
 │   ├── confirmacao-destrutiva · row-actions
 │   ├── card · block-frame · block-header · avatar · carousel · news-card · cover-card · document-card
 │   ├── person-row · recognition-card · event-card · like-button · comment · reactions-list
+│   ├── interaction-card · answer-options   📋  cartão e opções de resposta da enquete e do quiz — HCK-917, aval da PO pendente
 │   └── image-with-fallback · image-viewer · date-format (`formatDateTime`)
 │
 ├── charts/                Gráficos — entrada própria, @hywork/ui/charts (D1-23, DHO)
