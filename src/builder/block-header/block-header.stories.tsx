@@ -23,3 +23,8 @@ export const TituloLongo: Story = {
 export const ComEscolhaDoAdministrador: Story = {
   args: { description: "3 itens", actionLabel: "Ver todas", href: "#", styles: { title: { color: "#be185d", fontSize: 28 } } },
 };
+
+/** Elementos do construtor (HCK-888): h3 de 18 / 600 pelos BLOCK_TOKENS, apoio a 60% do texto. */
+export const ElementoDoConstrutor: Story = {
+  args: { variant: "element", description: "5 neste mês", actionLabel: "Ver todos", href: "#" },
+};

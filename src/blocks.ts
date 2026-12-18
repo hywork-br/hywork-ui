@@ -3,5 +3,8 @@
 // usam as mesmas funções, para os dois lerem a página do mesmo jeito.
 //   import { packBlocks, resolveBlocks } from "@hywork/ui/blocks";
 
-export { BRAND_COLOR, BRAND_FOREGROUND, blockCraftDefaults, blockStandards, packBlocks, resolveBlocks, withAlpha } from "./blocks/index";
-export type { BlockStandard } from "./blocks/index";
+export {
+  BLOCK_TOKENS, BRAND_COLOR, BRAND_FOREGROUND, THEME_BACKGROUND, THEME_COLORS, THEME_PRIMARY, THEME_SECONDARY, THEME_TEXT,
+  blockCraftDefaults, blockStandards, isCustomized, packBlocks, resolveBlocks, themeColorKeyOf, weightName, withAlpha,
+} from "./blocks/index";
+export type { BlockStandard, ThemeColorKey } from "./blocks/index";

@@ -903,3 +903,24 @@ Status de todos: ✅ em `@hywork/ui/builder` desde a 0.27.0. `ItemCard`, `StatCa
 | Cartão de opção | design system: Bolinha à esquerda, título e descrição |  | — | `core/choice-card` |
 | Área de upload ≠ | B: Vertical, link laranja | link na cor do cliente (Rick, 16/12/2026) | `border-2 border-dashed rounded-lg p-5 transition-colors border-gray-200 hover:border-gray-300 (arrastando: border-[#E9501B] bg-orange-50)` | `platform/upload-area` |
 | Progresso | A: Barra de 8, preta | na cor do cliente (Rick, 16/12/2026) | `relative h-2 w-full overflow-hidden rounded-full bg-secondary > h-full bg-primary (rewards: h-1.5)` | `core/progress` |
+
+
+## Elementos do construtor — base de padrões (HCK-888, PO: Luiza, 17/12/2026)
+
+Um lugar só: `BLOCK_TOKENS` (`@hywork/ui/blocks`). Tipografia, espaço, borda e cor dos elementos saem dele, com os
+valores exatamente como no card da HCK-888; trocar o valor lá muda todos os elementos.
+
+- Títulos dos elementos são h3; nenhum elemento gera h1 ou h2. Peso padrão máximo 600.
+- Cores do tema (`THEME_PRIMARY`, `THEME_TEXT`, `THEME_SECONDARY`, `THEME_BACKGROUND`): hoje a secundária não é usada por nenhum
+  padrão; existe para o seletor de cor. Texto sobre a cor principal: `BRAND_FOREGROUND` (branco ou escuro, o de maior contraste APCA).
+- Estados padrão de todo elemento que carrega dados: `BlockLoading`, `BlockEmpty`, `BlockError` (`core/block-states`).
+- Página já publicada segue a regra da HCK-137: elemento que ninguém personalizou recebe o padrão novo (o valor antigo vai para
+  `legacy`); o personalizado fica. Isto substitui a regra 8 e o critério 7 da US-01 do card.
+- Piloto: `BirthdayCarousel`, `BirthdayDisplay` e `BirthdayList`.
+- Título do elemento: h3 de 18 seminegrito, como no card (Luiza, 68376, 17/12/2026).
+- Borda: os elementos não têm borda de linha, só o canto de 8, como na opção A da 137 (fundo branco, canto 8, sem borda, sem
+  sombra). Substitui "borda suave 1px" e "fundo transparente" do card. Divisores e separadores seguem no cinza claro da base
+  (`BLOCK_TOKENS.divider`). `BlockFrame variant="element"` é a moldura da opção A; a estrutura (container, colunas) fica sem fundo.
+- Item dentro da moldura branca: sem fundo nem borda, como em "Listagem em linhas" da 137 (opção A).
+- Onda 2 (HCK-896): padrões de Vídeo, Arquivo e Mídia, Embed, Breadcrumb, Desafios e Ranking da Campanha, Galeria de Imagens, Carrossel, Hydrive, Perfil do Colaborador, Destaque de colaboradores, Pessoas, Organograma, Calendário de Eventos, Tab de Conteúdo, FAQ, Divisor, Contagem Regressiva, Feed e Rodapé na base: título 18/600, textos 14, sem borda de linha, divisor no cinza da base, cores só do tema. Barra de Navegação (Navbar Global) e Fórum não têm prop visual de padrão.
+- Onda 3 (HCK-897): padrões de Mural de Reconhecimentos, Reconhecimentos, Top Reconhecimentos, Rankings de Embaixadores e de Engajados, Academy, Meus desafios, Ranking do mês, Página de Notícias e Página de Colaboradores: mesma base da onda 2 (moldura branca, cards sem fundo nem borda, laranja e azul fixos viram cor principal). O Agente da intranet não tem componente no construtor, então não tem padrão.

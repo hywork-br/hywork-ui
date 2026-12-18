@@ -1,9 +1,11 @@
-import { BRAND_COLOR, BRAND_FOREGROUND } from "../brand";
+import { BRAND_COLOR, BRAND_FOREGROUND, THEME_PRIMARY } from "../brand";
+import { MARGIN, elementBorder } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const button: BlockStandard = {
-  names: ["Button"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     backgroundColor: BRAND_COLOR,
     textColor: BRAND_FOREGROUND,
     borderRadius: 12,
@@ -17,9 +19,21 @@ export const button: BlockStandard = {
         bottomRight: 12,
         bottomLeft: 12
       }
-    }
+    },
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+
+export const button: BlockStandard = {
+  names: ["Button"],
+  // HCK-895: raio dos botões e margem pela base; cores pelo tema.
+  props: {
+    backgroundColor: THEME_PRIMARY,
+    textColor: BRAND_FOREGROUND,
+    borderRadius: BLOCK_TOKENS.radius.button,
+    border: elementBorder(BLOCK_TOKENS.radius.button),
+    margin: MARGIN,
   },
-  legacy: {
+  legacy: withHistory(before, {
     backgroundColor: [
       "#014973"
     ],
@@ -50,6 +64,6 @@ export const button: BlockStandard = {
     "border.style": [
       "solid"
     ]
-  },
+  }),
   pairs: [["backgroundColor", "textColor"]],
 };

@@ -4,6 +4,29 @@
  */
 export const BRAND_COLOR = "hsl(var(--primary))";
 
+/**
+ * As quatro cores do tema da intranet como valor de prop (HCK-888, US-03). `THEME_PRIMARY` é a marca.
+ * As outras leem `--theme-*`, que o tokens/core.css resolve a partir do gancho `--hw-theme-*`
+ * escrito por `themeVars()`. A secundária existe para o seletor; nenhum padrão a usa (PO, 17/12/2026).
+ */
+export const THEME_PRIMARY = BRAND_COLOR;
+export const THEME_TEXT = "hsl(var(--theme-text))";
+export const THEME_SECONDARY = "hsl(var(--theme-secondary))";
+export const THEME_BACKGROUND = "hsl(var(--theme-background))";
+
+export type ThemeColorKey = "primary" | "secondary" | "text" | "background";
+
+export const THEME_COLORS: readonly { key: ThemeColorKey; label: string; value: string }[] = [
+  { key: "primary", label: "Cor principal", value: THEME_PRIMARY },
+  { key: "secondary", label: "Cor secundária", value: THEME_SECONDARY },
+  { key: "text", label: "Cor do texto", value: THEME_TEXT },
+  { key: "background", label: "Cor de fundo", value: THEME_BACKGROUND },
+];
+
+/** Qual cor do tema é o valor gravado numa prop; `null` para cor personalizada. */
+export const themeColorKeyOf = (value: string): ThemeColorKey | null =>
+  THEME_COLORS.find((color) => color.value === value)?.key ?? null;
+
 /** Texto e ícone sobre a cor do cliente: branco ou escuro, o que se lê melhor. */
 export const BRAND_FOREGROUND = "hsl(var(--primary-foreground))";
 

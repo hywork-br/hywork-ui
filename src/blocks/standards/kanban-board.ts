@@ -4,12 +4,7 @@ import type { BlockStandard } from "../standards";
 export const kanbanBoard: BlockStandard = {
   names: ["KanbanBoard"],
   props: {
-    padding: {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: 24
-    },
+    padding: { top: 20, right: 20, bottom: 20, left: 20 },
     titleSize: 20,
     accentColor: BRAND_COLOR,
     background: {

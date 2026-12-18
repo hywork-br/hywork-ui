@@ -1,9 +1,15 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_COLOR, THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, MUTED_TEXT, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const countdown: BlockStandard = {
-  names: ["Countdown"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ headerColor: "#1f2937", textColor: "#374151", subtitleColor: "#6b7280", fontSize: 16, headerSize: 24, progressBarBackgroundColor: "#e5e7eb", expiredMessageColor: "#ef4444", expiredMessageSize: 24, margin: { top: 20, right: 0, bottom: 20, left: 0 }, padding: { top: 20, right: 20, bottom: 20, left: 20 } },
+  ...{
     padding: {
       top: 24,
       right: 24,
@@ -54,7 +60,13 @@ export const countdown: BlockStandard = {
     progressBarColor: BRAND_COLOR,
     progressBarHeight: 8
   },
-  legacy: {
+};
+
+export const countdown: BlockStandard = {
+  names: ["Countdown"],
+  // HCK-896: título 18, texto 14, moldura branca, destaque no tema.
+  props: { headerSize: T.title.fontSize, headerColor: THEME_TEXT, textColor: THEME_TEXT, subtitleColor: MUTED_TEXT, fontSize: T.body.fontSize, accentColor: THEME_PRIMARY, progressBarColor: THEME_PRIMARY, progressBarBackgroundColor: DV.color, progressBarHeight: 8, expiredMessageColor: THEME_TEXT, expiredMessageSize: T.title.fontSize, margin: MARGIN, padding: FRAMED, border: elementBorder(), background: solidBackground(BG.block), },
+  legacy: withHistory(before, {
     padding: [
       {
         top: 20,
@@ -233,5 +245,5 @@ export const countdown: BlockStandard = {
     progressBarHeight: [
       8
     ]
-  },
+  }),
 };

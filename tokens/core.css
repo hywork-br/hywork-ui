@@ -301,6 +301,12 @@
   --primary-soft: var(--hw-brand-primary-soft, var(--hw-color-primary-50));
   --primary-soft-foreground: var(--hw-brand-primary-soft-foreground, var(--hw-color-primary-soft-foreground));
 
+  /* Outras cores do tema da intranet (HCK-888), escritas por themeVars(). Sem elas, valem o texto e o
+     fundo do design system. A secundária só existe para o seletor de cor do construtor. */
+  --theme-secondary: var(--hw-theme-secondary, var(--hw-color-secondary-default));
+  --theme-text: var(--hw-theme-text, var(--hw-color-foreground));
+  --theme-background: var(--hw-theme-background, var(--hw-color-background));
+
   --secondary: var(--hw-color-secondary-default);
   --secondary-foreground: var(--hw-color-secondary-foreground);
   --muted: var(--hw-color-muted-default);

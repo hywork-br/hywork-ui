@@ -1,8 +1,10 @@
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const documentManagementElement: BlockStandard = {
-  names: ["DocumentManagement", "DocumentsAndAcceptances", "DocumentosAceites", "DocumentManagementElement", "documentmanagement", "documentsandacceptances", "documentosaceites", "documentosaceite", "gestaodedocumentoseaceites", "gestodedocumentoseaceites"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     padding: {
       top: 24,
       right: 24,
@@ -48,9 +50,20 @@ export const documentManagementElement: BlockStandard = {
         color: "#000000",
         opacity: 0
       }
-    }
+    },
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+
+export const documentManagementElement: BlockStandard = {
+  names: ["DocumentManagement", "DocumentsAndAcceptances", "DocumentosAceites", "DocumentManagementElement", "documentmanagement", "documentsandacceptances", "documentosaceites", "documentosaceite", "gestaodedocumentoseaceites", "gestodedocumentoseaceites"],
+  // HCK-895: espaço, canto e fundo pela base.
+  props: {
+    margin: MARGIN,
+    padding: FRAMED,
+    border: elementBorder(),
+    background: solidBackground(BLOCK_TOKENS.background.block),
   },
-  legacy: {
+  legacy: withHistory(before, {
     padding: [
       {
         top: 16,
@@ -136,5 +149,5 @@ export const documentManagementElement: BlockStandard = {
         }
       }
     ]
-  },
+  }),
 };

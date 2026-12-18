@@ -1,8 +1,15 @@
+import { THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const hydrive: BlockStandard = {
-  names: ["Hydrive"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ headerColor: "#1f2937", textColor: "#374151", backgroundColor: "#ffffff", margin: { top: 16, right: 16, bottom: 16, left: 16 } },
+  ...{
     padding: {
       top: 24,
       right: 24,
@@ -50,7 +57,13 @@ export const hydrive: BlockStandard = {
       }
     }
   },
-  legacy: {
+};
+
+export const hydrive: BlockStandard = {
+  names: ["Hydrive"],
+  // HCK-896: moldura branca, cores do tema.
+  props: { headerColor: THEME_TEXT, textColor: THEME_TEXT, backgroundColor: BG.block, margin: MARGIN, padding: FRAMED, border: elementBorder(), background: solidBackground(BG.block), },
+  legacy: withHistory(before, {
     padding: [
       {
         top: 16,
@@ -136,5 +149,5 @@ export const hydrive: BlockStandard = {
         }
       }
     ]
-  },
+  }),
 };

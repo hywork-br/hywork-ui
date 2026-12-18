@@ -37,7 +37,7 @@ test('status and destructive never follow the brand', () => {
 
 test('every other app variable is a plain alias of a --hw-color token', () => {
   for (const [name, value] of Object.entries(contract)) {
-    if (name.startsWith('--primary') || name === '--ring') continue;
+    if (name.startsWith('--primary') || name.startsWith('--theme-') || name === '--ring') continue;
     assert.match(value, /^var\(--hw-color-[\w-]+\)$/, name);
   }
 });
