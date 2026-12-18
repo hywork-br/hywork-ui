@@ -29,7 +29,7 @@ describe("padrões da onda 3 (HCK-897)", () => {
 
   it("moldura branca com canto 8, margem 24 embaixo e cards sem fundo", () => {
     for (const name of ["RecognitionWall", "RecognitionsElement", "TopRecognitions", "AcademyElement", "NewsListPageWithData", "CollaboratorsPage"]) {
-      expect(props(name), name).toMatchObject({ padding: { top: 24, right: 24, bottom: 24, left: 24 }, margin: { top: 0, right: 0, bottom: 24, left: 0 } });
+      expect(props(name), name).toMatchObject({ padding: { top: 20, right: 20, bottom: 20, left: 20 }, margin: { top: 0, right: 0, bottom: 24, left: 0 } });
     }
     for (const name of ["RecognitionsElement", "TopRecognitions", "NewsListPageWithData", "CollaboratorsPage"]) expect(props(name).cardBackgroundColor, name).toBe("transparent");
   });

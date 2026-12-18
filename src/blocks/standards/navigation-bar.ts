@@ -1,10 +1,10 @@
 import { THEME_PRIMARY, THEME_TEXT } from "../brand";
-import { MARGIN, elementBorder } from "../frame";
+import { FRAMED, MARGIN, elementBorder } from "../frame";
 import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
 import { BLOCK_TOKENS } from "../tokens";
 
-const { background: BG, spacing: SP } = BLOCK_TOKENS;
+const { background: BG } = BLOCK_TOKENS;
 
 /** O que o componente gravava antes da base (`craft.props`). */
 const before = {
@@ -18,7 +18,7 @@ export const navigationBar: BlockStandard = {
   // HCK-896: só cores do tema, espaço e canto da base. O tamanho do texto do menu é fixo no componente (sem prop).
   props: {
     backgroundColor: BG.block, textColor: THEME_TEXT, hoverTextColor: THEME_PRIMARY, activeColor: THEME_PRIMARY,
-    margin: MARGIN, padding: { top: SP.itemGap, right: SP.framedPadding, bottom: SP.itemGap, left: SP.framedPadding }, border: elementBorder(),
+    margin: MARGIN, padding: FRAMED, border: elementBorder(),
   },
   legacy: withHistory(before, {}),
 };

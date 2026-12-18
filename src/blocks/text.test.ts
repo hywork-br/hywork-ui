@@ -3,8 +3,8 @@ import { THEME_TEXT } from "./index";
 import { props, resolved } from "./onda-helpers";
 
 describe("padrão do Texto (HCK-895)", () => {
-  it("padrão novo: cor do tema, 14px, sem espaço interno e sem hex", () => {
-    expect(props("Text")).toMatchObject({ fontSize: 14, color: THEME_TEXT, fontWeight: "normal", padding: { top: 0, left: 0 }, margin: { top: 0, bottom: 24 } });
+  it("padrão novo: cor do tema, 14px, 20 de espaço interno e sem hex", () => {
+    expect(props("Text")).toMatchObject({ fontSize: 14, color: THEME_TEXT, fontWeight: "normal", padding: { top: 20, left: 20 }, margin: { top: 0, bottom: 24 } });
     expect(JSON.stringify(props("Text"))).not.toMatch(/#[\da-f]{3,8}\b/i);
   });
   it("página com os valores antigos segue o padrão; personalizado fica", () => {

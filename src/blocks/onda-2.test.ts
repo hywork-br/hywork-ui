@@ -34,12 +34,12 @@ describe("padrões da onda 2 (HCK-896)", () => {
     expect(props("Countdown")).toMatchObject({ accentColor: THEME_PRIMARY, progressBarColor: THEME_PRIMARY });
   });
 
-  it("divisor no cinza da base; elementos soltos sem fundo e sem espaço interno", () => {
+  it("divisor no cinza da base; elementos soltos sem fundo, com 20 de espaço interno", () => {
     expect(props("Divider")).toMatchObject({ color: "#E5E7EB", thickness: 1, margin: { top: 0, right: 0, bottom: 24, left: 0 } });
-    expect(props("EmbedElement").padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
-    expect(props("Video")).toMatchObject({ padding: { top: 0, right: 0, bottom: 0, left: 0 }, backgroundColor: "transparent" });
-    expect(props("Breadcrumb").padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
-    expect(props("Feed").padding).toEqual({ top: 24, right: 24, bottom: 24, left: 24 });
+    expect(props("EmbedElement").padding).toEqual({ top: 20, right: 20, bottom: 20, left: 20 });
+    expect(props("Video")).toMatchObject({ padding: { top: 20, right: 20, bottom: 20, left: 20 }, backgroundColor: "transparent" });
+    expect(props("Breadcrumb").padding).toEqual({ top: 20, right: 20, bottom: 20, left: 20 });
+    expect(props("Feed").padding).toEqual({ top: 20, right: 20, bottom: 20, left: 20 });
   });
 
   it("legados que o editor lê nos craft.props antigos: página publicada com o padrão antigo recebe o novo", () => {
@@ -55,7 +55,7 @@ describe("padrões da onda 2 (HCK-896)", () => {
   it("Calendário de Eventos: base completa e o antigo vira o padrão", () => {
     expect(props("EventCalendar")).toMatchObject({ headerSize: 18, headerColor: THEME_TEXT, textColor: THEME_TEXT, accentColor: THEME_PRIMARY, eventTextColor: BRAND_FOREGROUND, fontSize: 14, eventSize: 12, borderColor: "#E5E7EB" });
     expect(resolved("EventCalendar", { headerSize: 32, accentColor: "#3b82f6", eventSize: 11, padding: { top: 16, right: 16, bottom: 16, left: 16 }, backgroundColor: "#ffffff" })).toMatchObject({
-      headerSize: 18, accentColor: THEME_PRIMARY, eventSize: 12, padding: { top: 24, right: 24, bottom: 24, left: 24 },
+      headerSize: 18, accentColor: THEME_PRIMARY, eventSize: 12, padding: { top: 20, right: 20, bottom: 20, left: 20 },
     });
   });
 
@@ -81,7 +81,7 @@ describe("padrões da onda 2 (HCK-896)", () => {
 
   it("página com o que o componente gravava passa ao padrão novo, e o escolhido fica", () => {
     expect(resolved("Feed", { headerSize: 32, margin: { top: 50, right: 0, bottom: 50, left: 0 }, padding: { top: 0, right: 20, bottom: 0, left: 20 } })).toMatchObject({
-      headerSize: 18, margin: { top: 0, right: 0, bottom: 24, left: 0 }, padding: { top: 24, right: 24, bottom: 24, left: 24 },
+      headerSize: 18, margin: { top: 0, right: 0, bottom: 24, left: 0 }, padding: { top: 20, right: 20, bottom: 20, left: 20 },
     });
     expect(resolved("CampaignRanking", { accentColor: "#f97316" }).accentColor).toBe(THEME_PRIMARY);
     expect(resolved("CampaignRanking", { accentColor: "#123456" }).accentColor).toBe("#123456");

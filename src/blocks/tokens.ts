@@ -24,10 +24,10 @@ export const BLOCK_TOKENS = {
   },
   spacing: {
     scale: [0, 4, 8, 12, 16, 24, 32, 48],
-    /** Elemento com fundo ou borda. */
-    framedPadding: 24,
-    /** Container, colunas e demais estruturas. */
-    structurePadding: 0,
+    /** Elemento com fundo ou borda. PO, 18/12/2026 (HCK-888): 20 nos 4 lados em todo elemento novo. */
+    framedPadding: 20,
+    /** Container e demais elementos sem fundo: também 20. A coluna interna das colunas fica com 0 (column-layouts). */
+    structurePadding: 20,
     margin: { top: 0, side: 0, bottom: 24 },
     titleGap: 16,
     itemGap: 16,

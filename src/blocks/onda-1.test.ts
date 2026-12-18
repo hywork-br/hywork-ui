@@ -43,8 +43,8 @@ describe("padrões da onda 1 (HCK-895)", () => {
     expect(props("Image").shadow).toBe("none");
   });
 
-  it("estruturas nascem com espaço interno zero", () => {
-    expect(props("Container").padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+  it("todo elemento novo nasce com 20 nos 4 lados; a coluna interna fica com 0 (HCK-888, 18/12)", () => {
+    expect(props("Container").padding).toEqual({ top: 20, right: 20, bottom: 20, left: 20 });
     for (const name of ["TwoEqualColumns", "ThreeEqualColumns", "SidebarMainLayout", "ThreeColumnsWideCenter"]) {
       expect(props(name)).toMatchObject({ padding: 0, gap: 16 });
     }
@@ -94,7 +94,7 @@ describe("padrões da onda 1 (HCK-895)", () => {
     expect(resolved("Banner", { titleFontSize: 36, subtitleFontSize: 18, backgroundColor: "#014973", textColor: "#ffffff", margin: { top: 0, right: 20, bottom: 0, left: 20 } })).toMatchObject({
       subtitleFontSize: 14, backgroundColor: THEME_PRIMARY, textColor: BRAND_FOREGROUND, margin: { top: 0, right: 0, bottom: 24, left: 0 },
     });
-    expect(resolved("Container", { padding: { top: 16, right: 16, bottom: 16, left: 16 } }).padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+    expect(resolved("Container", { padding: { top: 16, right: 16, bottom: 16, left: 16 } }).padding).toEqual({ top: 20, right: 20, bottom: 20, left: 20 });
     expect(resolved("Container", { padding: { top: 40, right: 40, bottom: 40, left: 40 } }).padding).toEqual({ top: 40, right: 40, bottom: 40, left: 40 });
     expect(resolved("TwoEqualColumns", { padding: 16, gap: 24 })).toMatchObject({ padding: 0, gap: 24 });
     expect(resolved("Button", { backgroundColor: "#ff0000" })).toMatchObject({ backgroundColor: "#ff0000", borderRadius: 8 });

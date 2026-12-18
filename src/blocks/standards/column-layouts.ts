@@ -10,9 +10,9 @@ const before = {
 
 export const columnLayouts: BlockStandard = {
   names: ["TwoEqualColumns", "ThreeEqualColumns", "SidebarMainLayout", "ThreeColumnsWideCenter"],
-  // HCK-895: estrutura sem espaço interno; o espaço entre colunas é o entre itens.
+  // HCK-888 (18/12/2026): o espaço de 20 é do Container e dos elementos; a coluna interna fica com 0 para não dobrar.
   props: {
-    padding: BLOCK_TOKENS.spacing.structurePadding,
+    padding: 0,
     gap: BLOCK_TOKENS.spacing.itemGap,
   },
   legacy: withHistory(before, {}),
