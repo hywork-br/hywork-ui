@@ -917,6 +917,8 @@ valores exatamente como no card da HCK-888; trocar o valor lá muda todos os ele
 - Página já publicada segue a regra da HCK-137: elemento que ninguém personalizou recebe o padrão novo (o valor antigo vai para
   `legacy`); o personalizado fica. Isto substitui a regra 8 e o critério 7 da US-01 do card.
 - Piloto: `BirthdayCarousel`, `BirthdayDisplay` e `BirthdayList`.
-- Em aberto (pergunta à PO, comentário 68375): título do elemento 18/600 (card) × 20 bold (BlockHeader da 137); borda 1px (card) ×
-  moldura sem borda (137). Os elementos do construtor usam os valores do card por `BlockHeader`/`BlockFrame` `variant="element"`;
-  as telas do portal seguem a 137 (`variant="portal"`, padrão). Trocar a decisão é trocar o token.
+- Título do elemento: h3 de 18 seminegrito, como no card (Luiza, 68376, 17/12/2026).
+- Borda: os elementos não têm borda de linha, só o canto de 8, como na opção A da 137 (fundo branco, canto 8, sem borda, sem
+  sombra). Substitui "borda suave 1px" e "fundo transparente" do card. Divisores e separadores seguem no cinza claro da base
+  (`BLOCK_TOKENS.divider`). `BlockFrame variant="element"` é a moldura da opção A; a estrutura (container, colunas) fica sem fundo.
+- Item dentro da moldura branca: sem fundo nem borda, como em "Listagem em linhas" da 137 (opção A).

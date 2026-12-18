@@ -28,7 +28,7 @@ export const ComEscolhaDoAdministrador: Story = {
   ),
 };
 
-/** Elementos do construtor (HCK-888): transparente, borda 1px #E5E7EB, canto 8, sem sombra, respiro 24. */
+/** Elementos do construtor (HCK-888): a mesma moldura da opção A, sem borda. */
 export const ElementoDoConstrutor: Story = {
-  render: () => <BlockFrame variant="element">Elemento com borda.</BlockFrame>,
+  render: () => <BlockFrame variant="element">Elemento do construtor.</BlockFrame>,
 };

@@ -157,7 +157,11 @@ describe("base de padrões e cores do tema (HCK-888)", () => {
       expect(JSON.stringify(defaults)).not.toMatch(/#ec4899|#f23030|#d345f8/i);
       expect(defaults.margin).toMatchObject({ bottom: BLOCK_TOKENS.spacing.margin.bottom, top: 0 });
     }
-    expect(blockCraftDefaults("BirthdayList")!.props.border).toMatchObject({ width: 1, color: "#E5E7EB" });
+    // PO, 68376: sem borda de linha, só canto 8; o divisor segue no cinza da base.
+    expect(blockCraftDefaults("BirthdayList")!.props.border).toMatchObject({ width: 0, radius: { topLeft: 8 } });
+    expect(blockCraftDefaults("BirthdayCarousel")!.props.cardBorder).toMatchObject({ width: 0 });
+    expect(blockCraftDefaults("BirthdayDisplay")!.props).toMatchObject({ backgroundColor: "#FFFFFF", itemBorderWidth: 0, itemBackgroundColor: "transparent" });
+    expect(BLOCK_TOKENS.divider.color).toBe("#E5E7EB");
     expect(blockCraftDefaults("BirthdayDisplay")!.props).toMatchObject({ titleSize: 18, titleWeight: "semibold", titleColor: THEME_TEXT });
   });
 
@@ -168,7 +172,7 @@ describe("base de padrões e cores do tema (HCK-888)", () => {
     const props = resolveBlocks(content).a.props as Record<string, any>;
     expect(props.headerSize).toBe(18);
     expect(props.headerColor).toBe("#ff0000");
-    expect(props.border.width).toBe(1);
+    expect(props.border.width).toBe(0);
   });
 
   it("os valores antigos de cada Aniversariante estão em legacy", () => {

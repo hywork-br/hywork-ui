@@ -1,7 +1,7 @@
 /**
  * Base de padrões dos elementos do construtor de páginas (HCK-888, US-01). Um lugar só:
  * tamanho, peso, espaço, borda e cor dos elementos saem daqui. Mudar o valor aqui muda todos.
- * Valores exatamente como no card da HCK-888 (PO, 17/12/2026).
+ * Valores como no card da HCK-888, salvo a borda e o fundo do elemento (PO, Luiza, 68376, 17/12/2026).
  */
 const type = (fontSize: number, fontWeight: number, lineHeight: number) => ({ fontSize, fontWeight, lineHeight });
 
@@ -32,9 +32,13 @@ export const BLOCK_TOKENS = {
     titleGap: 16,
     itemGap: 16,
   },
-  border: { width: 1, color: "#E5E7EB" },
+  /** Sem borda de linha nos elementos (PO, 17/12/2026, opção A da 137). Só divisores e separadores usam este cinza. */
+  divider: { width: 1, color: "#E5E7EB" },
+  /** Elementos não têm borda, só o canto. */
+  border: { width: 0 },
   radius: { card: 8, button: 8 },
-  background: { block: "transparent", card: "#FFFFFF" },
+  /** `block`: moldura do elemento, o branco da opção A da 137. `card`: superfície de card. `structure`: sem fundo. */
+  background: { block: "#FFFFFF", card: "#FFFFFF", structure: "transparent" },
   shadow: "none",
   alpha: { muted: 0.6, badge: 0.1 },
   states: {

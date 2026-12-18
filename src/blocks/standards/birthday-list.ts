@@ -38,7 +38,7 @@ export const birthdayList: BlockStandard = {
     textColor: THEME_TEXT,
     padding: { top: BLOCK_TOKENS.spacing.framedPadding, right: BLOCK_TOKENS.spacing.framedPadding, bottom: BLOCK_TOKENS.spacing.framedPadding, left: BLOCK_TOKENS.spacing.framedPadding },
     margin: { top: BLOCK_TOKENS.spacing.margin.top, right: BLOCK_TOKENS.spacing.margin.side, bottom: BLOCK_TOKENS.spacing.margin.bottom, left: BLOCK_TOKENS.spacing.margin.side },
-    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.border.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } }
+    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.divider.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } }
   },
   legacy: withHistory(before, {
     ...{

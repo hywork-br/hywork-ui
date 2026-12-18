@@ -41,7 +41,7 @@ export const birthdayDisplay: BlockStandard = {
   props: {
     padding: { top: BLOCK_TOKENS.spacing.framedPadding, right: BLOCK_TOKENS.spacing.framedPadding, bottom: BLOCK_TOKENS.spacing.framedPadding, left: BLOCK_TOKENS.spacing.framedPadding },
     margin: { top: BLOCK_TOKENS.spacing.margin.top, right: BLOCK_TOKENS.spacing.margin.side, bottom: BLOCK_TOKENS.spacing.margin.bottom, left: BLOCK_TOKENS.spacing.margin.side },
-    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.border.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } },
+    border: { width: BLOCK_TOKENS.border.width, style: "solid", color: BLOCK_TOKENS.divider.color, radius: { topLeft: BLOCK_TOKENS.radius.card, topRight: BLOCK_TOKENS.radius.card, bottomRight: BLOCK_TOKENS.radius.card, bottomLeft: BLOCK_TOKENS.radius.card } },
     backgroundColor: BLOCK_TOKENS.background.block,
     titleColor: THEME_TEXT,
     titleSize: BLOCK_TOKENS.typography.title.fontSize,
@@ -57,12 +57,13 @@ export const birthdayDisplay: BlockStandard = {
     departmentSize: BLOCK_TOKENS.typography.caption.fontSize,
     departmentWeight: weightName(BLOCK_TOKENS.typography.caption.fontWeight),
     itemSpacing: BLOCK_TOKENS.spacing.itemGap,
-    itemBackgroundColor: BLOCK_TOKENS.background.card,
+    // Itens sem fundo nem borda sobre a moldura branca: a opção A de "Listagem em linhas" da 137.
+    itemBackgroundColor: BLOCK_TOKENS.background.structure,
     cardBorderRadius: BLOCK_TOKENS.radius.card,
     cardShadow: false,
     itemBorderRadius: BLOCK_TOKENS.radius.card,
     itemBorderWidth: BLOCK_TOKENS.border.width,
-    itemBorderColor: BLOCK_TOKENS.border.color
+    itemBorderColor: BLOCK_TOKENS.divider.color
   },
   legacy: withHistory(before, {
     ...{
