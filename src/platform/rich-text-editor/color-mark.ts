@@ -1,4 +1,5 @@
-import { Mark } from "@tiptap/core";
+import type { EditorView } from "@tiptap/pm/view";
+import { Mark, getMarkAttributes } from "@tiptap/core";
 
 // Declara o comando de cor no tipo do tiptap, como a biblioteca prevê para
 // extensões próprias.
@@ -8,11 +9,54 @@ declare module "@tiptap/core" {
       setColor: (color: string) => ReturnType;
       unsetColor: () => ReturnType;
     };
+    textSpan: {
+      /** Mescla os atributos no trecho; `null` limpa o atributo. Sem atributo sobrando, tira o span. */
+      setTextSpan: (attrs: Partial<TextSpanAttrs>) => ReturnType;
+      /** "Restaurar estilo do tema": tira estilo, destaque, cor e ajustes do trecho. */
+      unsetTextSpan: () => ReturnType;
+    };
   }
 }
 
+export interface TextSpanAttrs {
+  color: string | null;
+  /** Chave do estilo do tema (`title-large`): grava `class="hw-text-title-large"`. */
+  textStyle: string | null;
+  /** Cor de destaque do tema: grava `class="hw-text-accent"`. */
+  accent: boolean | null;
+  fontFamily: string | null;
+  /** px, computador. */
+  fontSize: string | null;
+  /** px, celular: grava `style="--hw-fs-m:<px>px"`. */
+  fontSizeMobile: string | null;
+  textTransform: "uppercase" | "capitalize" | null;
+  /** px. */
+  letterSpacing: string | null;
+  lineHeight: string | null;
+}
+
+const ACCENT_CLASS = "hw-text-accent";
+const STYLE_CLASS = /^hw-text-(?!accent$)([a-z-]+)$/;
+const classesOf = (el: Element) => Array.from(el.classList);
+const num = (v: string) => (v && !Number.isNaN(parseFloat(v)) ? String(parseFloat(v)) : null);
+
+/** Um atributo que vira uma declaração de estilo: `name` é a chave em TextSpanAttrs. */
+const styled = (name: keyof TextSpanAttrs, cssProp: string, parse: (el: HTMLElement) => string | null, fmt: (v: string) => string = (v) => v) => [
+  name,
+  {
+    default: null,
+    parseHTML: (el: Element) => (el instanceof HTMLElement ? parse(el) : null),
+    renderHTML: (a: Record<string, unknown>) => (a[name] ? { style: `${cssProp}: ${fmt(String(a[name]))}` } : {}),
+  },
+] as const;
+
+/** O span é nosso quando traz cor ou qualquer ajuste do trecho. */
+const isOurSpan = (el: HTMLElement) =>
+  !!(el.style.color || el.style.fontFamily || el.style.fontSize || el.style.textTransform || el.style.letterSpacing || el.style.lineHeight ||
+    el.style.getPropertyValue("--hw-fs-m") || classesOf(el).some((c) => c === ACCENT_CLASS || STYLE_CLASS.test(c)));
+
 /**
- * Marca de cor do texto.
+ * Marca de cor do texto — e do resto do trecho (estilo do tema, destaque, fonte, tamanho, caixa, espaço e altura).
  *
  * O parse é feito por `tag: "span"` com cor inline, e NÃO por `{ style: "color" }`.
  * A regra baseada em `style` não re-extrai o atributo `color` ao re-parsear o HTML
@@ -30,6 +74,24 @@ export const ColorMark = Mark.create({
   },
   addAttributes() {
     return {
+      ...Object.fromEntries([
+        styled("fontFamily", "font-family", (el) => el.style.fontFamily || null),
+        styled("fontSize", "font-size", (el) => num(el.style.fontSize), (v) => `${v}px`),
+        styled("fontSizeMobile", "--hw-fs-m", (el) => num(el.style.getPropertyValue("--hw-fs-m")), (v) => `${v}px`),
+        styled("textTransform", "text-transform", (el) => el.style.textTransform || null),
+        styled("letterSpacing", "letter-spacing", (el) => num(el.style.letterSpacing), (v) => `${v}px`),
+        styled("lineHeight", "line-height", (el) => num(el.style.lineHeight)),
+      ]),
+      textStyle: {
+        default: null,
+        parseHTML: (el: Element) => classesOf(el).map((c) => STYLE_CLASS.exec(c)?.[1]).find(Boolean) ?? null,
+        renderHTML: (a: Record<string, unknown>) => (a.textStyle ? { class: `hw-text-${a.textStyle}` } : {}),
+      },
+      accent: {
+        default: null,
+        parseHTML: (el: Element) => (el.classList.contains(ACCENT_CLASS) ? true : null),
+        renderHTML: (a: Record<string, unknown>) => (a.accent ? { class: ACCENT_CLASS } : {}),
+      },
       color: {
         default: null,
         parseHTML: (element) =>
@@ -50,8 +112,7 @@ export const ColorMark = Mark.create({
     return [
       {
         tag: "span",
-        getAttrs: (node) =>
-          node instanceof HTMLElement && node.style.color ? {} : false,
+        getAttrs: (node) => (node instanceof HTMLElement && isOurSpan(node) ? {} : false),
       },
     ];
   },
@@ -70,6 +131,32 @@ export const ColorMark = Mark.create({
         ({ commands }) => {
           return commands.unsetMark(this.name);
         },
+      setTextSpan:
+        (attrs) =>
+        ({ state, commands }) => {
+          const next = { ...getMarkAttributes(state, this.name), ...attrs };
+          return Object.values(next).every((v) => v == null) ? commands.unsetMark(this.name) : commands.setMark(this.name, next);
+        },
+      unsetTextSpan:
+        () =>
+        ({ commands }) =>
+          commands.unsetMark(this.name),
     };
   },
 });
+
+/**
+ * `handlePaste` da barra de texto (US-02): colar entra como texto puro, no estilo Texto, sem a formatação de origem.
+ * Sem texto no clipboard (imagem), segue o fluxo normal.
+ */
+let pasting = false; // pasteText volta a chamar handlePaste: sem a trava, entra em laço
+export const plainTextPaste = (view: EditorView, event: ClipboardEvent): boolean => {
+  const text = event.clipboardData?.getData("text/plain");
+  if (!text || pasting) return false;
+  pasting = true;
+  try {
+    return view.pasteText(text, event);
+  } finally {
+    pasting = false;
+  }
+};

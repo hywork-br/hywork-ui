@@ -31,14 +31,30 @@ import {
   Code,
 } from "lucide-react";
 
-import { ColorMark } from "./color-mark";
+import { ColorMark, plainTextPaste } from "./color-mark";
+import { DEFAULT_TEXT_BAR_LABELS, TextBar, type TextBarFonts, type TextBarLabels, type TextColorOption, type TextStyleOption } from "./text-bar";
+
+export type { TextBarFonts, TextBarLabels, TextColorOption, TextStyleOption };
 
 export interface RichTextEditorProps {
   value: string;
   onChange: (content: string) => void;
+  /**
+   * Estilos de texto do tema. Passar liga a barra de texto (US-02): estilo do tema, nível (título, subtítulo, texto),
+   * tamanho, caixa, espaço e altura; colar entra como texto puro. Sem isto o editor é o de sempre.
+   */
+  textStyles?: TextStyleOption[];
+  /** Chamado ao escolher um estilo (`null` = "Restaurar estilo do tema"). O editor já grava a classe. */
+  onTextStyle?: (key: string | null) => void;
+  /** As 2 fontes do tema, para a fonte do trecho. */
+  fonts?: TextBarFonts;
+  /** Cores do tema primeiro; a de chave `accent` grava `class="hw-text-accent"`, as outras a cor. */
+  colors?: TextColorOption[];
+  /** Troca de textos da barra (padrão pt-BR). */
+  labels?: Partial<TextBarLabels>;
 }
 
-const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
+const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textStyles, onTextStyle, fonts, colors, labels }) => {
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
   const savedSelectionRef = useRef<{ from: number; to: number } | null>(null);
@@ -74,6 +90,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
       }),
     ],
     content: value,
+    editorProps: textStyles ? { handlePaste: (_view, event) => plainTextPaste(_view, event) } : undefined,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
@@ -304,6 +321,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
 
         <div className="border-r mx-1 h-6"></div>
 
+        {!textStyles && (
+          <>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
@@ -328,6 +347,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         >
           <Heading3 size={16} />
         </button>
+          </>
+        )}
         <button
           type="button"
           onClick={() => editor.chain().focus().setParagraph().run()}
@@ -378,6 +399,10 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
           title="Cor do texto"
         />
       </div>
+
+      {textStyles && (
+        <TextBar editor={editor} textStyles={textStyles} onTextStyle={onTextStyle} fonts={fonts} colors={colors} labels={{ ...DEFAULT_TEXT_BAR_LABELS, ...labels }} />
+      )}
 
       <EditorContent
         editor={editor}

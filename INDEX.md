@@ -110,7 +110,7 @@ src/
 │   ├── timeline/          📋  histórico em `<ol>` com ponto por tom — HCK-382, aval da PO pendente
 │   ├── image-picker/      📋  galeria + envio próprio com prévia, valida tipo/tamanho, `max` 1 substitui (usa `UploadArea` e `FileThumbnail`) — HCK-382, aval da PO pendente
 │   ├── sortable-list/     📋  lista reordenável por botões e Alt+↑/↓, anúncio aria-live, sem arrastar — HCK-382, aval da PO pendente
-│   └── …                  multi-select, icon-select, rich-text-editor
+│   └── …                  multi-select, icon-select, rich-text-editor (com `textStyles` liga a barra de texto da HCK-889 US-02: estilo do tema `hw-text-<estilo>`, destaque `hw-text-accent`, tamanho 10–120 e `--hw-fs-m`, colar sem formatação)
 │
 ├── builder/               Padrões da intranet (hw-cloud-builder), escolhas da PO na HCK-137
 │   ├── button · badge · counter · date-picker · multi-select · progress · upload-area
