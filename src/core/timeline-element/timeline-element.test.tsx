@@ -68,4 +68,9 @@ describe("TimelineElement", () => {
     expect(screen.getByText("1992")).toHaveStyle({ color: "#ff0000" });
     expect(screen.getByText("X")).toHaveStyle({ color: "#ff0000" });
   });
+
+  it("[US10] o card de dentro segue o canto do tema, 8px sem a variável", () => {
+    const { container } = render(<TimelineElement {...base} />);
+    expect(container.innerHTML).toContain("var(--hw-shape-radius, 8px)");
+  });
 });

@@ -7,6 +7,12 @@ import { BLOCK_TOKENS } from "./tokens";
  */
 const { spacing, radius, background, border, divider, typography, alpha } = BLOCK_TOKENS;
 
+/**
+ * Canto de card e moldura (HCK-889, US-10): no padrão (8) segue o tema, que os fronts escrevem em `--hw-shape-radius`;
+ * valor personalizado fica em px. Sem a variável, vale 8px.
+ */
+export const cardRadius = (value: number): string => (value === radius.card ? `var(--hw-shape-radius, ${radius.card}px)` : `${value}px`);
+
 export const sides = (value: number) => ({ top: value, right: value, bottom: value, left: value });
 export const corners = (value: number) => ({ topLeft: value, topRight: value, bottomRight: value, bottomLeft: value });
 

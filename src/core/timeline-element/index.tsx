@@ -170,7 +170,7 @@ const TimelineElement = React.forwardRef<HTMLDivElement, TimelineElementProps>(
                   />
                 </>
               )}
-              <div className={cn("min-w-0 flex-1 md:flex-none", item.highlighted && "rounded-lg p-3")} style={item.highlighted ? dark : undefined}>
+              <div className={cn("min-w-0 flex-1 md:flex-none", item.highlighted && "rounded-[var(--hw-shape-radius,8px)] p-3")} style={item.highlighted ? dark : undefined}>
                 {body({ item }, icons ? "md:text-center" : undefined)}
               </div>
             </li>

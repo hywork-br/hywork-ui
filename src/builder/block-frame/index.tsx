@@ -19,7 +19,7 @@ export interface BlockFrameProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const BlockFrame = React.forwardRef<HTMLDivElement, BlockFrameProps>(
   ({ variant: _variant, className, ...props }, ref) => (
-    <Card ref={ref} className={cn("w-full rounded-md border-0 bg-white p-6 shadow-none", className)} {...props} />
+    <Card ref={ref} className={cn("w-full rounded-[var(--hw-shape-radius,8px)] border-0 bg-white p-6 shadow-none", className)} {...props} />
   ),
 );
 BlockFrame.displayName = "BlockFrame";

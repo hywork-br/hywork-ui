@@ -2,6 +2,7 @@ import * as React from "react";
 import { Layers } from "lucide-react";
 
 import { BLOCK_TOKENS, THEME_TEXT, weightName, withAlpha } from "../../blocks/index";
+import { cardRadius } from "../../blocks/frame";
 import { BlockFrame } from "../../builder/block-frame";
 import { BlockHeader } from "../../builder/block-header";
 import { BlockEmpty } from "../block-states";
@@ -58,7 +59,7 @@ export const boxStyle = (p: BlockElementProps): React.CSSProperties => ({
   ...(p.backgroundColor && { backgroundColor: p.backgroundColor }),
   ...(p.border && {
     border: p.border.width > 0 ? `${p.border.width}px ${p.border.style} ${p.border.color}` : "0",
-    borderRadius: `${p.border.radius.topLeft}px ${p.border.radius.topRight}px ${p.border.radius.bottomRight}px ${p.border.radius.bottomLeft}px`,
+    borderRadius: [p.border.radius.topLeft, p.border.radius.topRight, p.border.radius.bottomRight, p.border.radius.bottomLeft].map(cardRadius).join(" "),
   }),
 });
 
@@ -79,7 +80,7 @@ export const upper = (text: string) => text.toLocaleUpperCase("pt-BR");
 export const cardStyle = (p: BlockElementProps): React.CSSProperties => ({
   backgroundColor: WHITE,
   color: p.textColor ?? THEME_TEXT,
-  borderRadius: BLOCK_TOKENS.radius.card,
+  borderRadius: cardRadius(BLOCK_TOKENS.radius.card),
   boxShadow: BLOCK_TOKENS.shadow,
   border: `${p.itemBorderWidth ?? 0}px solid ${p.itemBorderColor ?? BLOCK_TOKENS.divider.color}`,
 });
