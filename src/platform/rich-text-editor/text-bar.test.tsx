@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import StarterKit from "@tiptap/starter-kit";
 import { ColorMark, TagBold, plainTextPaste } from "./color-mark";
-import { clampInput } from "./text-bar";
+import { DEFAULT_TEXT_BAR_LABELS, TextBar, clampInput } from "./text-bar";
 import { RichTextEditor } from "./index";
 
 const make = (content: string) =>
@@ -102,8 +102,9 @@ describe("limites", () => {
     expect(screen.getByRole("alert").textContent).toBe("O tamanho máximo é 120px.");
   });
 
-  it("no tablet, 5 vira 10 e a barra tem o peso", () => {
+  it("no tablet, 5 vira 10 e o \"…\" tem o peso", () => {
     render(<RichTextEditor value="<p>Oi</p>" onChange={() => undefined} textStyles={[{ key: "display", label: "Display" }]} />);
+    fireEvent.click(screen.getByLabelText("Mais opções"));
     const input = screen.getByLabelText("Tamanho no tablet (px)") as HTMLInputElement;
     fireEvent.change(input, { target: { value: "5" } });
     fireEvent.blur(input);
@@ -114,5 +115,65 @@ describe("limites", () => {
   it("sem textStyles não há barra nova", () => {
     const { container } = render(<RichTextEditor value="<p>Oi</p>" onChange={() => undefined} />);
     expect(container.querySelector("[data-text-bar]")).toBeNull();
+  });
+});
+
+describe("barra flutuante", () => {
+  const bar = (content = "<p>Olá mundo</p>") => {
+    const e = make(content);
+    e.commands.selectAll();
+    const textStyles = [{ key: "display", label: "Display" }, { key: "title", label: "Título" }];
+    const colors = [{ key: "accent", label: "Destaque", value: "#ee6c4d" }, { key: "text", label: "Texto", value: "#111111" }];
+    render(<TextBar editor={e} anchor={null} textStyles={textStyles} colors={colors} fonts={{ heading: "Head", body: "Body" }} labels={DEFAULT_TEXT_BAR_LABELS} onLink={() => undefined} onImage={() => undefined} />);
+    return e;
+  };
+
+  it("fica numa linha com o estilo, a fonte e o tamanho, e o resto no \"…\"", () => {
+    bar();
+    const el = document.querySelector("[data-text-bar]")!;
+    expect(el.parentElement).toBe(document.body);
+    expect(screen.getByLabelText("Estilo de texto")).toBeTruthy();
+    expect(screen.getByLabelText("Fonte")).toBeTruthy();
+    expect(screen.getByLabelText("Tamanho no computador (px)")).toBeTruthy();
+    expect(screen.queryByLabelText("Peso")).toBeNull();
+    fireEvent.click(screen.getByLabelText("Mais opções"));
+    for (const l of ["Peso", "Tamanho no tablet (px)", "Tamanho no celular (px)", "Caixa", "Nível do título"]) expect(screen.getByLabelText(l)).toBeTruthy();
+  });
+
+  it("tamanho 72 vira font-size no trecho selecionado e 150 vira 120", () => {
+    const e = bar();
+    const input = screen.getByLabelText("Tamanho no computador (px)");
+    fireEvent.change(input, { target: { value: "72" } });
+    fireEvent.blur(input);
+    expect(e.getHTML()).toContain("font-size: 72px");
+    fireEvent.change(input, { target: { value: "150" } });
+    fireEvent.blur(input);
+    expect(e.getHTML()).toContain("font-size: 120px");
+  });
+
+  it("estilo e cor do tema gravam a classe e a cor no trecho", () => {
+    const e = bar();
+    fireEvent.change(screen.getByLabelText("Estilo de texto"), { target: { value: "display" } });
+    expect(e.getHTML()).toContain("hw-text-display");
+    fireEvent.click(screen.getByLabelText("Cor do trecho"));
+    fireEvent.click(screen.getByLabelText("Texto"));
+    expect(e.getHTML()).toMatch(/color: (#111111|rgb\(17, 17, 17\))/);
+    fireEvent.click(screen.getByLabelText("Cor do trecho"));
+    fireEvent.click(screen.getByLabelText("Destaque"));
+    expect(e.getHTML()).toContain("hw-text-accent");
+  });
+
+  it("negrito e limpar formatação agem no trecho", () => {
+    const e = bar();
+    fireEvent.click(screen.getByLabelText("Negrito"));
+    expect(e.getHTML()).toContain("<strong>");
+    fireEvent.click(screen.getByLabelText("Limpar formatação"));
+    expect(e.getHTML()).toBe("<p>Olá mundo</p>");
+  });
+
+  it("clicar nos botões não tira o foco do texto (mousedown cancelado)", () => {
+    bar();
+    expect(fireEvent.mouseDown(screen.getByLabelText("Negrito"))).toBe(false);
+    expect(fireEvent.mouseDown(screen.getByLabelText("Estilo de texto"))).toBe(true);
   });
 });

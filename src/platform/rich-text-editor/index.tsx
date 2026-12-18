@@ -52,9 +52,13 @@ export interface RichTextEditorProps {
   colors?: TextColorOption[];
   /** Troca de textos da barra (padrão pt-BR). */
   labels?: Partial<TextBarLabels>;
+  /** Colunas do elemento: com `onColumns`, o "…" da barra de texto oferece 1 ou 2 colunas. */
+  columns?: 1 | 2;
+  onColumns?: (columns: 1 | 2) => void;
 }
 
-const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textStyles, onTextStyle, fonts, colors, labels }) => {
+const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textStyles, onTextStyle, fonts, colors, labels, columns, onColumns }) => {
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
   const savedSelectionRef = useRef<{ from: number; to: number } | null>(null);
@@ -158,8 +162,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textSt
   }
 
   return (
-    <div className="w-full border rounded-md overflow-hidden relative cursor-default">
-      {editor && (
+    <div ref={setAnchor} className={textStyles ? "w-full border border-dashed rounded-md relative cursor-default" : "w-full border rounded-md overflow-hidden relative cursor-default"}>
+      {!textStyles && (
         <BubbleMenu editor={editor} tippyOptions={{ duration: 100 }}>
           <div className="flex bg-popover text-popover-foreground border shadow-lg rounded-lg p-1 gap-1">
             <button
@@ -214,6 +218,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textSt
         className="hidden"
       />
 
+      {!textStyles && (
       <div className="bg-muted p-2 border-b flex flex-wrap gap-1">
         <button
           type="button"
@@ -401,14 +406,27 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textSt
           title="Cor do texto"
         />
       </div>
+      )}
 
       {textStyles && (
-        <TextBar editor={editor} textStyles={textStyles} onTextStyle={onTextStyle} fonts={fonts} colors={colors} labels={{ ...DEFAULT_TEXT_BAR_LABELS, ...labels }} />
+        <TextBar
+          editor={editor}
+          anchor={anchor}
+          textStyles={textStyles}
+          onTextStyle={onTextStyle}
+          fonts={fonts}
+          colors={colors}
+          labels={{ ...DEFAULT_TEXT_BAR_LABELS, ...labels }}
+          onLink={handleLinkClick}
+          onImage={handleImageClick}
+          columns={columns}
+          onColumns={onColumns}
+        />
       )}
 
       <EditorContent
         editor={editor}
-        className="prose max-w-none p-4 min-h-[200px] focus:outline-none rich-text-content cursor-text [&_.ProseMirror]:cursor-text"
+        className={`prose max-w-none focus:outline-none rich-text-content cursor-text [&_.ProseMirror]:cursor-text ${textStyles ? "p-2 min-h-[40px]" : "p-4 min-h-[200px]"}`}
       />
     </div>
   );
