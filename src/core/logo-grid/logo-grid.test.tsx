@@ -41,7 +41,9 @@ describe("LogoGrid", () => {
 
   it("o fundo Card põe cada logo num card branco", () => {
     render(<LogoGrid {...base} items={items} background="card" />);
-    expect(screen.getAllByRole("listitem")[0].firstElementChild).toHaveStyle({ backgroundColor: "#FFFFFF", borderRadius: "8px" });
+    expect(screen.getAllByRole("listitem")[0].firstElementChild).toHaveStyle({ backgroundColor: "#FFFFFF" });
+    // Canto 8 que segue o tema (HCK-898): o portal e o editor definem `--hw-shape-radius`.
+    expect((screen.getAllByRole("listitem")[0].firstElementChild as HTMLElement).style.borderRadius).toBe("var(--hw-shape-radius, 8px)");
   });
 
   it("sem logos, o colaborador não vê nada e o editor vê a dica", () => {
