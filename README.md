@@ -8,17 +8,15 @@ do colaborador). Nenhum dos dois cria componente genérico próprio.
 
 ## Estado
 
-Reestruturação em andamento. O repositório nasceu como extração do
-`hywork-plataform` (28 primitivas, revisão `85a66ba`) e está sendo reorganizado
-em três camadas para atender os dois consumidores.
+Os dois consumidores usam o pacote: o `hywork-plataform` desde a 0.12 e o
+`hw-cloud-builder` desde a 0.27.0 (HCK-137).
 
 | Frente | Situação |
 |---|---|
-| 28 primitivas extraídas | ✅ existem, em `src/components/` |
-| Padrões decididos pela PO | ✅ registrados em [DOMAIN_MODEL.md](DOMAIN_MODEL.md) |
-| Estrutura `core` / `platform` / `builder` | 🚧 primeira tarefa |
-| Padrões novos (filtro, listagem, card…) | 📋 a criar |
-| Storybook por componente | 📋 hoje há um catálogo único |
+| Camadas `core` / `platform` / `builder`, com story e teste por componente | ✅ |
+| Padrões decididos pela PO, do admin e do portal | ✅ registrados em [DOMAIN_MODEL.md](DOMAIN_MODEL.md) |
+| Padrão dos blocos do construtor (`@hywork/ui/blocks`) | ✅ |
+| Migração das telas do admin | 🚧 tela por tela |
 
 Acompanhamento em [PLANO_DESIGN_SYSTEM.md](PLANO_DESIGN_SYSTEM.md).
 
@@ -28,6 +26,7 @@ Acompanhamento em [PLANO_DESIGN_SYSTEM.md](PLANO_DESIGN_SYSTEM.md).
 import { FilterBar, Button } from "@hywork/ui/platform";  // no Platform
 import { FilterBar, Button } from "@hywork/ui/builder";   // no Builder
 import { ChartFrame, RadarChart } from "@hywork/ui/charts"; // gráficos — exige o recharts
+import { resolveBlocks } from "@hywork/ui/blocks";        // padrão dos blocos do construtor
 ```
 
 ```ts
@@ -101,7 +100,7 @@ oferece instalar o plugin. O guia completo, com o que cada peça faz, fica em
 
 | Skill | Quando entra |
 |---|---|
-| `/release-ds` | Ao publicar uma versão nova do design system (bump por PR, PR `develop` → `main` e tag `vX.Y.Z`), conferir se uma tag saiu ou subir a versão do pacote no `hywork-plataform`. |
+| `/release-ds` | Ao publicar uma versão nova do design system (bump por PR, PR `develop` → `main` e tag `vX.Y.Z`), conferir se uma tag saiu ou subir a versão do pacote nos dois fronts. |
 
 ## Fronteira, em uma linha
 

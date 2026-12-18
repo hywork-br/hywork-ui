@@ -69,7 +69,8 @@ São nomes diferentes: a cor chega em 10 lugares e **não chega** nos 202 usos d
 `bg-primary`/`text-primary`. O cliente configura o azul da empresa e a maior
 parte da intranet continua com a cor padrão.
 
-Correção prevista na fase de tokens do [plano](PLANO_DESIGN_SYSTEM.md).
+**Resolvido em 18/12/2026 (HCK-137, 0.27.0):** `lib/theme-utils.ts` aplica a marca com
+`brandThemeVars`, e a cor do cliente chega a `bg-primary` e `text-primary`.
 
 ---
 
@@ -80,6 +81,9 @@ São **1.097 usos** de uma classe que renderiza diferente conforme o repositóri
 e isso não estava escrito em lugar nenhum.
 
 É o tipo de divergência que só o preset compartilhado encerra.
+
+**Resolvido em 18/12/2026 (HCK-137, 0.27.0):** o Builder usa o preset do pacote, e
+`rounded-lg` vale `0.75rem` nos dois.
 
 ---
 
