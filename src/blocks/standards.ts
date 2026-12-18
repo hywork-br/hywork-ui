@@ -55,6 +55,8 @@ import { teamListing } from "./standards/team-listing";
 import { topRecognitions } from "./standards/top-recognitions";
 import { badgeGroup } from "./standards/badge-group";
 import { sectionLabel } from "./standards/section-label";
+import { timelineElement } from "./standards/timeline-element";
+import { iconCards } from "./standards/icon-cards";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -138,5 +140,7 @@ export const blockStandards: readonly BlockStandard[] = [
   // Elementos novos da HCK-889.
   sectionLabel,
   badgeGroup,
+  timelineElement,
+  iconCards,
 ];
 
