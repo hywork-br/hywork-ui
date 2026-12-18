@@ -13,7 +13,7 @@ Os dois consumidores usam o pacote: o `hywork-plataform` desde a 0.12 e o
 
 | Frente | Situação |
 |---|---|
-| Camadas `core` / `platform` / `builder`, com story e teste por componente | ✅ |
+| Camadas `core` / `platform` / `builder`, com story por componente | ✅ (13 primitivas do `core` ainda sem teste) |
 | Padrões decididos pela PO, do admin e do portal | ✅ registrados em [DOMAIN_MODEL.md](DOMAIN_MODEL.md) |
 | Padrão dos blocos do construtor (`@hywork/ui/blocks`) | ✅ |
 | Migração das telas do admin | 🚧 tela por tela |
