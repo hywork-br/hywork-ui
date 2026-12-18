@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useEditor, EditorContent, BubbleMenu } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import TextAlign from "@tiptap/extension-text-align";
 import Highlight from "@tiptap/extension-highlight";
@@ -31,7 +30,8 @@ import {
   Code,
 } from "lucide-react";
 
-import { ColorMark, plainTextPaste } from "./color-mark";
+import StarterKit from "@tiptap/starter-kit";
+import { ColorMark, TagBold, plainTextPaste } from "./color-mark";
 import { DEFAULT_TEXT_BAR_LABELS, TextBar, type TextBarFonts, type TextBarLabels, type TextColorOption, type TextStyleOption } from "./text-bar";
 
 export type { TextBarFonts, TextBarLabels, TextColorOption, TextStyleOption };
@@ -62,7 +62,9 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textSt
 
   const editor = useEditor({
     extensions: [
+      TagBold,
       StarterKit.configure({
+        bold: false,
         history: {
           depth: 10,
         },

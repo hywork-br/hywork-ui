@@ -5,6 +5,7 @@ import { Mark, getMarkAttributes } from "@tiptap/core";
 // extensões próprias.
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
+    bold: { setBold: () => ReturnType; toggleBold: () => ReturnType; unsetBold: () => ReturnType };
     color: {
       setColor: (color: string) => ReturnType;
       unsetColor: () => ReturnType;
@@ -27,6 +28,10 @@ export interface TextSpanAttrs {
   fontFamily: string | null;
   /** px, computador. */
   fontSize: string | null;
+  /** px, tablet: grava `style="--hw-fs-t:<px>px"`. */
+  fontSizeTablet: string | null;
+  /** 400, 500, 600 ou 700: grava `font-weight`. */
+  fontWeight: string | null;
   /** px, celular: grava `style="--hw-fs-m:<px>px"`. */
   fontSizeMobile: string | null;
   textTransform: "uppercase" | "capitalize" | null;
@@ -53,7 +58,7 @@ const styled = (name: keyof TextSpanAttrs, cssProp: string, parse: (el: HTMLElem
 /** O span é nosso quando traz cor ou qualquer ajuste do trecho. */
 const isOurSpan = (el: HTMLElement) =>
   !!(el.style.color || el.style.fontFamily || el.style.fontSize || el.style.textTransform || el.style.letterSpacing || el.style.lineHeight ||
-    el.style.getPropertyValue("--hw-fs-m") || classesOf(el).some((c) => c === ACCENT_CLASS || STYLE_CLASS.test(c)));
+    el.style.getPropertyValue("--hw-fs-m") || el.style.getPropertyValue("--hw-fs-t") || el.style.fontWeight || classesOf(el).some((c) => c === ACCENT_CLASS || STYLE_CLASS.test(c)));
 
 /**
  * Marca de cor do texto — e do resto do trecho (estilo do tema, destaque, fonte, tamanho, caixa, espaço e altura).
@@ -77,6 +82,8 @@ export const ColorMark = Mark.create({
       ...Object.fromEntries([
         styled("fontFamily", "font-family", (el) => el.style.fontFamily || null),
         styled("fontSize", "font-size", (el) => num(el.style.fontSize), (v) => `${v}px`),
+        styled("fontSizeTablet", "--hw-fs-t", (el) => num(el.style.getPropertyValue("--hw-fs-t")), (v) => `${v}px`),
+        styled("fontWeight", "font-weight", (el) => num(el.style.fontWeight)),
         styled("fontSizeMobile", "--hw-fs-m", (el) => num(el.style.getPropertyValue("--hw-fs-m")), (v) => `${v}px`),
         styled("textTransform", "text-transform", (el) => el.style.textTransform || null),
         styled("letterSpacing", "letter-spacing", (el) => num(el.style.letterSpacing), (v) => `${v}px`),
@@ -160,3 +167,24 @@ export const plainTextPaste = (view: EditorView, event: ClipboardEvent): boolean
     pasting = false;
   }
 };
+
+/**
+ * Negrito sem a regra `font-weight` do StarterKit: com ela, o `<span style="font-weight:600">` do peso
+ * escolhido voltava do re-parse como negrito + span (o negrito parseia 500 ou mais).
+ * Use com `StarterKit.configure({ bold: false })`. `<strong>` e `<b>` seguem valendo.
+ */
+export const TagBold = Mark.create({
+  name: "bold",
+  parseHTML: () => [{ tag: "strong" }, { tag: "b", getAttrs: (n) => (n instanceof HTMLElement && n.style.fontWeight === "normal" ? false : null) }],
+  renderHTML: ({ HTMLAttributes }) => ["strong", HTMLAttributes, 0],
+  addCommands() {
+    return {
+      setBold: () => ({ commands }) => commands.setMark(this.name),
+      toggleBold: () => ({ commands }) => commands.toggleMark(this.name),
+      unsetBold: () => ({ commands }) => commands.unsetMark(this.name),
+    };
+  },
+  addKeyboardShortcuts() {
+    return { "Mod-b": () => this.editor.commands.toggleBold(), "Mod-B": () => this.editor.commands.toggleBold() };
+  },
+});

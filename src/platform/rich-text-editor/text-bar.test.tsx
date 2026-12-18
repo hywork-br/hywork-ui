@@ -1,16 +1,16 @@
 import { Editor } from "@tiptap/core";
-import StarterKit from "@tiptap/starter-kit";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { ColorMark, plainTextPaste } from "./color-mark";
+import StarterKit from "@tiptap/starter-kit";
+import { ColorMark, TagBold, plainTextPaste } from "./color-mark";
 import { clampInput } from "./text-bar";
 import { RichTextEditor } from "./index";
 
 const make = (content: string) =>
   new Editor({
     element: document.createElement("div"),
-    extensions: [StarterKit, ColorMark],
+    extensions: [StarterKit.configure({ bold: false }), TagBold, ColorMark],
     content,
     editorProps: { handlePaste: (view, event) => plainTextPaste(view, event) },
   });
@@ -38,6 +38,15 @@ describe("trecho do texto (US-02)", () => {
     e.chain().selectAll().setTextSpan({ fontSize: "72", fontSizeMobile: "36", letterSpacing: "2", lineHeight: "1.2", textTransform: "uppercase" }).run();
     const html = e.getHTML();
     for (const part of ["font-size: 72px", "--hw-fs-m: 36px", "letter-spacing: 2px", "line-height: 1.2", "text-transform: uppercase"]) expect(html).toContain(part);
+    expect(make(html).getHTML()).toBe(html);
+  });
+
+  it("peso grava font-weight e tablet grava --hw-fs-t, e sobrevivem ao re-parse", () => {
+    const e = make("<p>x</p>");
+    e.chain().selectAll().setTextSpan({ fontWeight: "600", fontSizeTablet: "48" }).run();
+    const html = e.getHTML();
+    expect(html).toContain("font-weight: 600");
+    expect(html).toContain("--hw-fs-t: 48px");
     expect(make(html).getHTML()).toBe(html);
   });
 
@@ -73,6 +82,15 @@ describe("limites", () => {
     fireEvent.blur(input);
     expect(screen.getByRole("alert").textContent).toBe("O tamanho máximo é 120px.");
     expect(input.value).toBe("120");
+  });
+
+  it("no tablet, 5 vira 10 e a barra tem o peso", () => {
+    render(<RichTextEditor value="<p>Oi</p>" onChange={() => undefined} textStyles={[{ key: "display", label: "Display" }]} />);
+    const input = screen.getByLabelText("Tamanho no tablet (px)") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "5" } });
+    fireEvent.blur(input);
+    expect(screen.getByRole("alert").textContent).toBe("O tamanho mínimo é 10px.");
+    expect(screen.getByLabelText("Peso")).toBeTruthy();
   });
 
   it("sem textStyles não há barra nova", () => {

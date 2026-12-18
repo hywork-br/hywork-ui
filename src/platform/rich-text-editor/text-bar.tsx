@@ -35,7 +35,10 @@ export interface TextBarLabels {
   fontHeading: string;
   fontBody: string;
   sizeDesktop: string;
+  sizeTablet: string;
   sizeMobile: string;
+  weight: string;
+  weightDefault: string;
   color: string;
   colorDefault: string;
   colorAccent: string;
@@ -63,7 +66,10 @@ export const DEFAULT_TEXT_BAR_LABELS: TextBarLabels = {
   fontHeading: "Fonte dos títulos",
   fontBody: "Fonte dos textos",
   sizeDesktop: "Tamanho no computador (px)",
+  sizeTablet: "Tamanho no tablet (px)",
   sizeMobile: "Tamanho no celular (px)",
+  weight: "Peso",
+  weightDefault: "Padrão do estilo",
   color: "Cor do trecho",
   colorDefault: "Cor padrão",
   colorAccent: "Destaque",
@@ -106,6 +112,8 @@ export interface TextBarProps {
   labels: TextBarLabels;
 }
 
+// Pesos do card (HCK-888): normal, médio, seminegrito; 700 só por escolha da pessoa.
+const WEIGHTS = [["400", "Normal"], ["500", "Médio"], ["600", "Seminegrito"], ["700", "Negrito"]] as const;
 const field = "border rounded px-1 py-0.5 text-sm bg-background";
 
 /** Campo numérico que confirma ao sair ou no Enter e mostra a mensagem do limite. */
@@ -210,7 +218,16 @@ export function TextBar({ editor, textStyles, onTextStyle, fonts, colors, labels
       )}
 
       <NumberField label={L.sizeDesktop} value={span.fontSize ?? null} limits={TEXT_LIMITS.size} tooMin={L.sizeMin} tooMax={L.sizeMax} onCommit={(v) => set({ fontSize: v })} />
+      <NumberField label={L.sizeTablet} value={span.fontSizeTablet ?? null} limits={TEXT_LIMITS.size} tooMin={L.sizeMin} tooMax={L.sizeMax} onCommit={(v) => set({ fontSizeTablet: v })} />
       <NumberField label={L.sizeMobile} value={span.fontSizeMobile ?? null} limits={TEXT_LIMITS.size} tooMin={L.sizeMin} tooMax={L.sizeMax} onCommit={(v) => set({ fontSizeMobile: v })} />
+
+      <label className="flex flex-col text-xs gap-0.5">
+        {L.weight}
+        <select aria-label={L.weight} className={field} value={span.fontWeight ?? ""} onChange={(e) => set({ fontWeight: e.target.value || null })}>
+          <option value="">{L.weightDefault}</option>
+          {WEIGHTS.map(([v, l]) => <option key={v} value={v}>{v} · {l}</option>)}
+        </select>
+      </label>
 
       {colors && (
         <label className="flex flex-col text-xs gap-0.5">
