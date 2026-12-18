@@ -74,6 +74,8 @@ import { embedElement } from "./standards/embed-element";
 import { collaboratorProfile } from "./standards/collaborator-profile";
 import { divider } from "./standards/divider";
 import { footer } from "./standards/footer";
+import { doraAssistant } from "./standards/dora-assistant";
+import { navigationBar } from "./standards/navigation-bar";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -177,5 +179,7 @@ export const blockStandards: readonly BlockStandard[] = [
   collaboratorProfile,
   divider,
   footer,
+  doraAssistant,
+  navigationBar,
 ];
 

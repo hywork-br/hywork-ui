@@ -8,7 +8,7 @@ const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS
 
 /** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
 const before = {
-  ...{  },
+  ...{ margin: { top: 0, right: 0, bottom: 0, left: 0 } },
   ...{
     border: {
       width: 0,

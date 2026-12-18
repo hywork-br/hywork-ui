@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { blockStandards, BRAND_FOREGROUND, THEME_PRIMARY, THEME_TEXT } from "./index";
 import { expectWaveRules, props, resolved } from "./onda-helpers";
 
-/** Os elementos da onda 2 da HCK-888 (HCK-896), pelo nome no resolver do Craft. Barra de Navegação e Fórum não têm prop visual de padrão. */
+/** Os elementos da onda 2 da HCK-888 (HCK-896), pelo nome no resolver do Craft. Barra de Navegação, Fórum e Agente da intranet só têm cor, espaço e canto. */
 const wave2 = [
   "Video", "FileMedia", "EmbedElement", "Breadcrumb", "CampaignChallenges", "CampaignRanking", "EnhancedImageGallery", "CardCarousel",
   "Hydrive", "CollaboratorProfile", "DestaqueColaboradores", "Pessoas", "Organograma", "EventCalendar", "Calendar", "TabPanel",
-  "AccordionComponent", "Divider", "Countdown", "Feed", "Footer",
+  "AccordionComponent", "Divider", "Countdown", "Feed", "Footer", "NavigationBar", "ForumComponent", "DoraAssistant",
 ];
 
 describe("padrões da onda 2 (HCK-896)", () => {
@@ -40,6 +40,37 @@ describe("padrões da onda 2 (HCK-896)", () => {
     expect(props("Video")).toMatchObject({ padding: { top: 0, right: 0, bottom: 0, left: 0 }, backgroundColor: "transparent" });
     expect(props("Breadcrumb").padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
     expect(props("Feed").padding).toEqual({ top: 24, right: 24, bottom: 24, left: 24 });
+  });
+
+  it("legados que o editor lê nos craft.props antigos: página publicada com o padrão antigo recebe o novo", () => {
+    const legacy = (name: string) => blockStandards.find(({ names }) => names.includes(name))!.legacy;
+    expect(legacy("Pessoas")).toMatchObject({ nameColor: ["#111827"], jobColor: ["#6b7280"], descriptionColor: ["#6b7280"], descriptionFontSize: [13], margin: expect.arrayContaining([{ top: 0, right: 0, bottom: 0, left: 0 }]) });
+    expect(legacy("Calendar").margin).toContainEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+    expect(legacy("Footer").background).toContainEqual(expect.objectContaining({ type: "gradient", color: "#1f2937", gradient: expect.objectContaining({ angle: 135 }), overlay: expect.objectContaining({ opacity: 0.3 }) }));
+    expect(resolved("Footer", { background: legacy("Footer").background[0] }).background).toMatchObject({ type: "color", color: THEME_PRIMARY });
+    expect(resolved("Pessoas", { nameColor: "#111827", jobColor: "#6b7280", descriptionFontSize: 13 })).toMatchObject({ nameColor: THEME_TEXT, descriptionFontSize: 14 });
+    expect(resolved("Pessoas", { nameColor: "#123456" }).nameColor).toBe("#123456");
+  });
+
+  it("Calendário de Eventos: base completa e o antigo vira o padrão", () => {
+    expect(props("EventCalendar")).toMatchObject({ headerSize: 18, headerColor: THEME_TEXT, textColor: THEME_TEXT, accentColor: THEME_PRIMARY, eventTextColor: BRAND_FOREGROUND, fontSize: 14, eventSize: 12, borderColor: "#E5E7EB" });
+    expect(resolved("EventCalendar", { headerSize: 32, accentColor: "#3b82f6", eventSize: 11, padding: { top: 16, right: 16, bottom: 16, left: 16 }, backgroundColor: "#ffffff" })).toMatchObject({
+      headerSize: 18, accentColor: THEME_PRIMARY, eventSize: 12, padding: { top: 24, right: 24, bottom: 24, left: 24 },
+    });
+  });
+
+  it("Agente da intranet e Barra de Navegação: cores do tema no lugar do laranja e do azul", () => {
+    expect(props("DoraAssistant")).toMatchObject({ titleFontSize: 18, descriptionFontSize: 14, titleColor: THEME_TEXT, buttonColor: THEME_PRIMARY });
+    expect(resolved("DoraAssistant", { buttonColor: "#F15A24" }).buttonColor).toBe(THEME_PRIMARY);
+    expect(props("NavigationBar")).toMatchObject({ textColor: THEME_TEXT, hoverTextColor: THEME_PRIMARY, activeColor: THEME_PRIMARY });
+    expect(resolved("NavigationBar", { activeColor: "#3b82f6", textColor: "#1f272f" })).toMatchObject({ activeColor: THEME_PRIMARY, textColor: THEME_TEXT });
+  });
+
+  it("Academy: borda e fundo antigos voltam ao padrão", () => {
+    const legacy = blockStandards.find(({ names }) => names.includes("AcademyElement"))!.legacy;
+    expect(legacy.border).toBeDefined();
+    expect(legacy.background).toBeDefined();
+    expect(resolved("AcademyElement", { border: legacy.border[0] }).border.radius.topLeft).toBe(8);
   });
 
   it("margem externa 0 nos lados e no topo e 24 embaixo", () => {
