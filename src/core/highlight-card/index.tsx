@@ -90,7 +90,7 @@ const HighlightCard = React.forwardRef<HTMLDivElement, HighlightCardProps>(
                 <BadgeGroup items={badges.slice(0, 4)} variant={dark ? "dark" : "soft"} accentColor={accentColor} margin={{ top: 16, right: 0, bottom: 0, left: 0 }} />
               )}
               {buttonLabel && buttonHref && (
-                <Button asChild size="sm" className="mt-4 rounded-lg">
+                <Button asChild size="sm" className="mt-4 rounded-lg" style={{ borderRadius: "var(--hw-btn-radius, 0.5rem)" }}>
                   <a href={buttonHref} {...targetProps(buttonTarget)}>{buttonLabel}</a>
                 </Button>
               )}

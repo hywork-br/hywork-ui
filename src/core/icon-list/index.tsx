@@ -61,7 +61,7 @@ const IconList = React.forwardRef<HTMLDivElement, IconListProps>(
                   {materials && item.description && <p style={textStyle("body", textColor, true)}>{item.description}</p>}
                 </div>
                 {item.buttonLabel && item.buttonHref && (
-                  <Button asChild size="sm" className="shrink-0 gap-2 self-start rounded-lg sm:self-center">
+                  <Button asChild size="sm" className="shrink-0 gap-2 self-start rounded-lg sm:self-center" style={{ borderRadius: "var(--hw-btn-radius, 0.5rem)" }}>
                     <a href={item.buttonHref} {...targetProps(item.buttonTarget)} download={item.buttonIcon === "download" ? "" : undefined}>
                       {item.buttonLabel}
                       {item.buttonIcon && item.buttonIcon !== "none" && <BlockIcon name={item.buttonIcon} size={16} />}

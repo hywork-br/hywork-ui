@@ -94,7 +94,7 @@ const ImageCards = React.forwardRef<HTMLDivElement, ImageCardsProps>(
                       <p style={textStyle("itemTitle", overlay ? WHITE : textColor)}>{item.title}</p>
                       {item.text && <p className="whitespace-pre-line" style={textStyle("body", overlay ? WHITE : textColor, !overlay)}>{item.text}</p>}
                       {item.href && linkMode === "button" && (
-                        <Button asChild size="sm" className="mt-3 self-start rounded-lg">
+                        <Button asChild size="sm" className="mt-3 self-start rounded-lg" style={{ borderRadius: "var(--hw-btn-radius, 0.5rem)" }}>
                           <a href={item.href} {...targetProps(item.target)}>{item.linkLabel || "Saiba mais"}</a>
                         </Button>
                       )}
