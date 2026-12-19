@@ -1,7 +1,13 @@
 import { blockStandards, type BlockStandard } from "./standards";
 
 export { blockStandards, type BlockStandard };
-export { BRAND_COLOR, BRAND_FOREGROUND, withAlpha } from "./brand";
+export {
+  BRAND_COLOR, BRAND_FOREGROUND, THEME_BACKGROUND, THEME_COLORS, THEME_PRIMARY, THEME_SECONDARY, THEME_TEXT, themeColorKeyOf, withAlpha,
+} from "./brand";
+export type { ThemeColorKey } from "./brand";
+export { BLOCK_TOKENS, weightName } from "./tokens";
+export { TEXT_STYLE_KEYS, textStyleClassName } from "./text-style";
+export type { TextStyleKey } from "./text-style";
 
 /**
  * Padrão do design system embaixo, escolha do administrador por cima (HCK-137).
@@ -118,4 +124,19 @@ export const packBlocks = <T>(content: T, standards = blockStandards): T =>
 export const blockCraftDefaults = (name: string, standards = blockStandards) => {
   const standard = standards.find(({ names }) => names.includes(name));
   return standard && { props: standard.props, custom: { [MARK]: true } };
+};
+
+/**
+ * O bloco tem algum destes campos (`"padding"`, `"border.color"`) diferente do padrão? Alimenta o ponto de
+ * "valor alterado" e o "Restaurar padrão" do painel. Campo ausente conta como padrão; bloco sem padrão, não.
+ */
+export const isCustomized = (name: string, props: Data, propNames: readonly string[], standards = blockStandards): boolean => {
+  const standard = standards.find(({ names }) => names.includes(name));
+  if (!standard) return false;
+  const at = (source: unknown, path: string): unknown =>
+    path.split(".").reduce<unknown>((node, key) => (isRecord(node) ? node[key] : undefined), source);
+  return propNames.some((path) => {
+    const value = at(props, path);
+    return value !== undefined && !same(at(standard.props, path), value);
+  });
 };

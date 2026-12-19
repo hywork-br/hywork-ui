@@ -45,7 +45,7 @@ export interface ConsumerSources {
 export const DESIGN_SYSTEM_VARIABLES: readonly string[] = [
   "background", "foreground", "card", "card-foreground", "popover", "popover-foreground",
   "primary", "primary-foreground", "primary-hover", "primary-active", "primary-ink",
-  "primary-soft", "primary-soft-foreground",
+  "primary-soft", "primary-soft-foreground", "theme-secondary", "theme-text", "theme-background",
   "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground",
   "destructive", "destructive-foreground", "success", "success-foreground", "warning",
   "warning-foreground", "error", "error-foreground", "info", "info-foreground",
@@ -74,7 +74,7 @@ export const DESIGN_SYSTEM_THEME_KEYS: Readonly<Record<string, readonly string[]
 
 /** The brand hook is the one color input a consumer may write. */
 const isDesignSystemVariable = (name: string) =>
-  DESIGN_SYSTEM_VARIABLES.includes(name) || (name.startsWith("--hw-") && !name.startsWith("--hw-brand-"));
+  DESIGN_SYSTEM_VARIABLES.includes(name) || (name.startsWith("--hw-") && !name.startsWith("--hw-brand-") && !name.startsWith("--hw-theme-"));
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);

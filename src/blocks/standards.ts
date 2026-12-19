@@ -1,6 +1,7 @@
 import { academyElement } from "./standards/academy-element";
 import { accordionComponent } from "./standards/accordion-component";
 import { ambassadorsRanking } from "./standards/ambassadors-ranking";
+import { banner } from "./standards/banner";
 import { birthdayCarousel } from "./standards/birthday-carousel";
 import { birthdayDisplay } from "./standards/birthday-display";
 import { birthdayList } from "./standards/birthday-list";
@@ -14,10 +15,12 @@ import { cardCarousel } from "./standards/card-carousel";
 import { cardGrid } from "./standards/card-grid";
 import { collaboratorsList } from "./standards/collaborators-list";
 import { collaboratorsPage } from "./standards/collaborators-page";
+import { columnLayouts } from "./standards/column-layouts";
 import { collapsibleSidebar } from "./standards/collapsible-sidebar";
 import { commentsSystem } from "./standards/comments-system";
 import { companyTimeCarousel } from "./standards/company-time-carousel";
 import { companyTimeList } from "./standards/company-time-list";
+import { container } from "./standards/container";
 import { countdown } from "./standards/countdown";
 import { destaqueColaboradores } from "./standards/destaque-colaboradores";
 import { documentManagementElement } from "./standards/document-management-element";
@@ -32,6 +35,7 @@ import { forumComponent } from "./standards/forum-component";
 import { heroSection } from "./standards/hero-section";
 import { highlightedLinks } from "./standards/highlighted-links";
 import { hydrive } from "./standards/hydrive";
+import { image } from "./standards/image";
 import { kanbanBoard } from "./standards/kanban-board";
 import { mediaGalleryElement } from "./standards/media-gallery-element";
 import { moodMeter } from "./standards/mood-meter";
@@ -47,12 +51,31 @@ import { productTabs } from "./standards/product-tabs";
 import { quickLinks } from "./standards/quick-links";
 import { recognitionsElement } from "./standards/recognitions-element";
 import { recognitionWall } from "./standards/recognition-wall";
+import { richText } from "./standards/rich-text";
+import { text } from "./standards/text";
 import { rewardsMonthRanking } from "./standards/rewards-month-ranking";
 import { rewardsMyChallenges } from "./standards/rewards-my-challenges";
 import { sourceBlock } from "./standards/source-block";
 import { tabPanel } from "./standards/tab-panel";
 import { teamListing } from "./standards/team-listing";
 import { topRecognitions } from "./standards/top-recognitions";
+import { badgeGroup } from "./standards/badge-group";
+import { sectionLabel } from "./standards/section-label";
+import { timelineElement } from "./standards/timeline-element";
+import { iconCards } from "./standards/icon-cards";
+import { featuredNumbers } from "./standards/featured-numbers";
+import { iconList } from "./standards/icon-list";
+import { highlightCard } from "./standards/highlight-card";
+import { imageCards } from "./standards/image-cards";
+import { logoGrid } from "./standards/logo-grid";
+import { testimonial } from "./standards/testimonial";
+import { video } from "./standards/video";
+import { embedElement } from "./standards/embed-element";
+import { collaboratorProfile } from "./standards/collaborator-profile";
+import { divider } from "./standards/divider";
+import { footer } from "./standards/footer";
+import { doraAssistant } from "./standards/dora-assistant";
+import { navigationBar } from "./standards/navigation-bar";
 
 /** O padrão visual de um bloco do construtor de páginas. */
 export interface BlockStandard {
@@ -81,6 +104,7 @@ export const blockStandards: readonly BlockStandard[] = [
   academyElement,
   accordionComponent,
   ambassadorsRanking,
+  banner,
   birthdayCarousel,
   birthdayDisplay,
   birthdayList,
@@ -94,10 +118,12 @@ export const blockStandards: readonly BlockStandard[] = [
   cardGrid,
   collaboratorsList,
   collaboratorsPage,
+  columnLayouts,
   collapsibleSidebar,
   commentsSystem,
   companyTimeCarousel,
   companyTimeList,
+  container,
   countdown,
   destaqueColaboradores,
   documentManagementElement,
@@ -112,6 +138,7 @@ export const blockStandards: readonly BlockStandard[] = [
   heroSection,
   highlightedLinks,
   hydrive,
+  image,
   kanbanBoard,
   mediaGalleryElement,
   moodMeter,
@@ -127,11 +154,32 @@ export const blockStandards: readonly BlockStandard[] = [
   quickLinks,
   recognitionsElement,
   recognitionWall,
+  richText,
+  text,
   rewardsMonthRanking,
   rewardsMyChallenges,
   sourceBlock,
   tabPanel,
   teamListing,
   topRecognitions,
+  // Elementos novos da HCK-889.
+  sectionLabel,
+  badgeGroup,
+  timelineElement,
+  iconCards,
+  featuredNumbers,
+  iconList,
+  highlightCard,
+  imageCards,
+  logoGrid,
+  testimonial,
+  // HCK-896 (onda 2 da HCK-888).
+  video,
+  embedElement,
+  collaboratorProfile,
+  divider,
+  footer,
+  doraAssistant,
+  navigationBar,
 ];
 

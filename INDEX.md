@@ -58,6 +58,18 @@ src/
 │   ├── search-input/      ✅  raio 4, o mesmo dos campos e botões do filtro
 │   ├── form-message/      ✅  token --hw-error-text
 │   ├── textarea/          ✅  `showCount` + `maxLength`: "N / 1.000 caracteres" (pt-BR), ligado por aria-describedby; `countLabel` (i18n)
+│   ├── block-states/      ✅  BlockLoading, BlockEmpty, BlockError — os 3 estados dos elementos do construtor (HCK-888)
+│   ├── block-element/     ✅  base dos elementos novos do construtor (HCK-889): `ElementShell` (BlockFrame + título h3 + estado vazio), `BlockIcon`/`BLOCK_ICON_NAMES` (lista fechada de ícones; `icon` também aceita URL de SVG próprio, `https://…svg` ou `/…svg`, desenhado por máscara em `currentColor`; `isSvgIconUrl`), `boxStyle`, `standardProps`
+│   ├── section-label/     ✅  `SectionLabel` — etiqueta de seção em caixa alta (Preenchida, Contorno, Suave) — HCK-889 US-05, aval da PO pendente
+│   ├── badge-group/       ✅  `BadgeGroup` — selos com ícone e link que quebram linha (Suave, Contorno, Escuro) — HCK-889 US-05, aval da PO pendente
+│   ├── timeline-element/  ✅  `TimelineElement` — linha do tempo em 4 modelos (etapas numeradas, grade de marcos, vertical com imagem, etapas com ícones) — HCK-889 US-03, aval da PO pendente
+│   ├── icon-cards/        ✅  `IconCards` — cards informativos com ícone, de conteúdo digitado (ao lado, em cima, subtítulo, módulos) — HCK-889 US-04, aval da PO pendente
+│   ├── featured-numbers/  ✅  `FeaturedNumbers` — números grandes com legenda (em linha, em caixa, ao lado) — HCK-889 US-06, aval da PO pendente
+│   ├── icon-list/         ✅  `IconList` — lista com ícones; modelo de materiais com botão e download — HCK-889 US-07, aval da PO pendente
+│   ├── highlight-card/    ✅  `HighlightCard` — card de destaque (escuro, claro) e nota com barra lateral — HCK-889 US-08, aval da PO pendente
+│   ├── image-cards/       ✅  `ImageCards`, `validateImageCards` — cards com imagem, título, texto e link, de conteúdo fixo (em cima, ao lado, texto sobre a imagem) — HCK-889 US-11, aval da PO pendente
+│   ├── logo-grid/         ✅  `LogoGrid` — grade de logos de mesma altura, original ou em cinza — HCK-889 US-12, aval da PO pendente
+│   ├── testimonial/       ✅  `Testimonial`, `initialsOf` — depoimento com foto (ou iniciais), nome e cargo; destaque e cards — HCK-889 US-13, aval da PO pendente
 │   ├── brand-theme/       ✅  <BrandTheme> e useBrandTheme — cor do workspace; par suave `primary-soft` (fundo/texto do item selecionado, 4.5:1) desde a HCK-308
 │   ├── date-picker/       📋  data única, calendário próprio — aguarda aval da PO
 │   ├── progress/          📋  autoral desde a 0.16.0: marca de referência (`marker`, `markerLabel`) e `tone="attention"` (HCK-259) — aval da PO pendente
@@ -98,7 +110,7 @@ src/
 │   ├── timeline/          📋  histórico em `<ol>` com ponto por tom — HCK-382, aval da PO pendente
 │   ├── image-picker/      📋  galeria + envio próprio com prévia, valida tipo/tamanho, `max` 1 substitui (usa `UploadArea` e `FileThumbnail`) — HCK-382, aval da PO pendente
 │   ├── sortable-list/     📋  lista reordenável por botões e Alt+↑/↓, anúncio aria-live, sem arrastar — HCK-382, aval da PO pendente
-│   └── …                  multi-select, icon-select, rich-text-editor
+│   └── …                  multi-select, icon-select, rich-text-editor (com `textStyles` liga a barra de texto da HCK-889 US-02: estilo do tema `hw-text-<estilo>`, destaque `hw-text-accent`, tamanho 10–120 e `--hw-fs-m`, colar sem formatação)
 │
 ├── builder/               Padrões da intranet (hw-cloud-builder), escolhas da PO na HCK-137
 │   ├── button · badge · counter · date-picker · multi-select · progress · upload-area
@@ -123,17 +135,20 @@ src/
 │   └── cn.ts              merge de classes (clsx + tailwind-merge)
 │
 ├── theme/
-│   └── brand.ts           brandThemeVars(hex) — puro, sem React
+│   └── brand.ts           brandThemeVars(hex), themeVars(tema) — puro, sem React
 │
 ├── blocks/
-│   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults — puro, sem React
-│   ├── standards.ts       a lista dos 55 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
-│   └── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, withAlpha — a cor do cliente como valor
+│   ├── index.ts           resolveBlocks, packBlocks, blockCraftDefaults, isCustomized — puro, sem React
+│   ├── standards.ts       a lista dos 65 blocos; um arquivo por bloco em standards/ (padrão novo e antigos)
+│   ├── brand.ts           BRAND_COLOR, BRAND_FOREGROUND, THEME_*, THEME_COLORS, themeColorKeyOf, withAlpha — as cores do tema como valor
+│   ├── tokens.ts          BLOCK_TOKENS — a base de padrões dos elementos do construtor (HCK-888)
+│   ├── frame.ts           margem, espaço interno, borda sem linha, fundo e carrosséis de gente — peças das ondas 1 a 3 (HCK-895, 896, 897)
+│   └── legacy.ts          withHistory — passa os valores do padrão que sai para `legacy`
 │
 ├── platform.ts            entrada pública → core + platform
 ├── builder.ts             entrada pública → core + builder
 ├── charts.ts              entrada pública → gráficos; a única que importa o recharts
-├── theme.ts               entrada pura (sem "use client") → brandThemeVars
+├── theme.ts               entrada pura (sem "use client") → brandThemeVars, themeVars
 ├── blocks.ts              entrada pura → padrão + escolhas do administrador nos blocos do construtor
 └── consumer-check.ts      entrada pura → trava contra sobrescrita de token
 
@@ -267,8 +282,8 @@ exige evidência própria.
 
 | Repositório | Entrada | Papel |
 |---|---|---|
-| `hywork-plataform` | `@hywork/ui/platform` | admin, configurações, Page Builder |
-| `hw-cloud-builder` | `@hywork/ui/builder` | intranet vista pelo colaborador |
+| `hywork-plataform` | `@hywork/ui/platform`, `@hywork/ui/blocks` | admin, configurações, Page Builder |
+| `hw-cloud-builder` | `@hywork/ui/builder`, `@hywork/ui/blocks` | intranet vista pelo colaborador (desde a 0.27.0) |
 
 Os demais repositórios do workspace (`hywork-cloud-core-api`, `hycloud-academy`,
 `hywork-cloud-autenticator`, `hywork-dora-ai`) são backends, e `hycloud-community`

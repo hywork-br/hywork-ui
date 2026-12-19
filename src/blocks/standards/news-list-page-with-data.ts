@@ -1,9 +1,15 @@
-import { BRAND_COLOR } from "../brand";
+import { BRAND_COLOR, THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const newsListPageWithData: BlockStandard = {
-  names: ["NewsListPageWithData", "NewsListPage"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ textColor: "#374151", titleColor: "#111827", borderColor: "#e5e7eb", gap: 32, margin: { top: 0, right: 0, bottom: 0, left: 0 }, padding: { top: 32, right: 32, bottom: 32, left: 32 } },
+  ...{
     backgroundColor: "#ffffff",
     cardBackgroundColor: "#ffffff",
     padding: {
@@ -17,7 +23,13 @@ export const newsListPageWithData: BlockStandard = {
     cardStyle: "card",
     accentColor: BRAND_COLOR
   },
-  legacy: {
+};
+
+export const newsListPageWithData: BlockStandard = {
+  names: ["NewsListPageWithData", "NewsListPage"],
+  // HCK-897: sem borda, cards sem fundo, cores do tema, espaço 16.
+  props: { backgroundColor: BG.block, cardBackgroundColor: BG.structure, textColor: THEME_TEXT, titleColor: THEME_TEXT, accentColor: THEME_PRIMARY, borderColor: DV.color, borderWidth: 0, borderRadius: BLOCK_TOKENS.radius.card, gap: SP.itemGap, cardStyle: "card", margin: MARGIN, padding: FRAMED },
+  legacy: withHistory(before, {
     backgroundColor: [
       "#ffffff"
     ],
@@ -66,5 +78,5 @@ export const newsListPageWithData: BlockStandard = {
     accentColor: [
       "#3b82f6"
     ]
-  },
+  }),
 };

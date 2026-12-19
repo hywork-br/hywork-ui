@@ -58,4 +58,5 @@ function useBrandTheme(color?: string | null, target?: HTMLElement | null): void
 }
 
 export { BrandTheme, useBrandTheme, brandThemeVars };
-export type { BrandThemeVars } from "../../theme/brand";
+export { themeVars } from "../../theme/brand";
+export type { BrandThemeVars, ThemeColors } from "../../theme/brand";

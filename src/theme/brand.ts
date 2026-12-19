@@ -239,3 +239,33 @@ export function brandThemeVars(hex?: string | null): BrandThemeVars {
     "--hw-brand-primary-soft-foreground": formatHsl(inkFor(fill, soft)),
   };
 }
+
+/** Ganchos das outras três cores do tema da intranet (HCK-888); o tokens/core.css os resolve em `--theme-*`. */
+export const THEME_VARIABLES = ["--hw-theme-secondary", "--hw-theme-text", "--hw-theme-background"] as const;
+
+export interface ThemeColors {
+  color_primary_hex?: string | null;
+  color_second_hex?: string | null;
+  color_text?: string | null;
+  color_background?: string | null;
+}
+
+/**
+ * As variáveis do tema inteiro: as da marca (`brandThemeVars`) mais secundária, texto e fundo.
+ * Cor inválida ou ausente fica de fora, e vale o padrão do design system.
+ */
+export function themeVars(theme: ThemeColors): BrandThemeVars & Partial<Record<(typeof THEME_VARIABLES)[number], string>> {
+  const channels = (hex?: string | null) => {
+    const rgb = parseHex(hex);
+    return rgb ? formatHsl(rgbToHsl(rgb)) : undefined;
+  };
+  const extra = {
+    "--hw-theme-secondary": channels(theme.color_second_hex),
+    "--hw-theme-text": channels(theme.color_text),
+    "--hw-theme-background": channels(theme.color_background),
+  };
+  return {
+    ...brandThemeVars(theme.color_primary_hex),
+    ...Object.fromEntries(Object.entries(extra).filter(([, value]) => value)),
+  };
+}

@@ -1,8 +1,11 @@
+import { THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const sourceBlock: BlockStandard = {
-  names: ["SourceBlock"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     padding: {
       top: 24,
       right: 24,
@@ -54,9 +57,27 @@ export const sourceBlock: BlockStandard = {
       borderWidth: 0,
       shadow: "soft"
     },
-    titleSize: "md"
+    titleSize: "md",
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+
+export const sourceBlock: BlockStandard = {
+  names: ["SourceBlock"],
+  // HCK-895: tamanhos pela base, itens sem sombra e sem borda de linha.
+  props: {
+    titleFontSize: BLOCK_TOKENS.typography.title.fontSize,
+    subtitleFontSize: BLOCK_TOKENS.typography.subtitle.fontSize,
+    descriptionFontSize: BLOCK_TOKENS.typography.body.fontSize,
+    titleColor: THEME_TEXT,
+    textColor: THEME_TEXT,
+    margin: MARGIN,
+    padding: FRAMED,
+    border: elementBorder(),
+    background: solidBackground(BLOCK_TOKENS.background.block),
+    items: { radius: BLOCK_TOKENS.radius.card, borderWidth: 0, shadow: BLOCK_TOKENS.shadow },
+    titleSize: "md",
   },
-  legacy: {
+  legacy: withHistory(before, {
     padding: [],
     border: [],
     background: [
@@ -68,5 +89,5 @@ export const sourceBlock: BlockStandard = {
     titleSize: [
       "md"
     ]
-  },
+  }),
 };
