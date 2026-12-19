@@ -1,6 +1,6 @@
 ---
 name: release-ds
-description: Lançar uma versão do @hywork/ui (bump por PR, PR develop → main, tag v* que gera o tarball) e levá-la aos fronts. Use ao publicar uma versão nova do design system, ao conferir se uma tag saiu ou ao subir a versão do pacote no hywork-plataform.
+description: Lançar uma versão do @hywork/ui (bump por PR, PR develop → main, tag v* que gera o tarball) e levá-la aos fronts. Use ao publicar uma versão nova do design system, ao conferir se uma tag saiu ou ao subir a versão do pacote no hywork-plataform e no hw-cloud-builder.
 ---
 
 # release-ds: versão do design system e consumo nos fronts
@@ -43,8 +43,10 @@ GitHub Release com o `.tgz` (`gh release create … --generate-notes --verify-ta
    preview da Vercel (skill `front-release` do front). Não use `github:hywork-br/hywork-ui#vX.Y.Z`:
    dependência via git clona o repositório e roda o `prepare` (build da lib) a cada
    instalação, ~40s em todo deploy da Vercel (hywork-plataform#749).
-9. `hw-cloud-builder`: **ainda não instala o pacote** (`INDEX.md`, "Consumidores"). Quando
-   adotar, a entrada é `@hywork/ui/builder`, fixada numa tag do mesmo jeito.
+9. `hw-cloud-builder` (entradas `@hywork/ui/builder` e `@hywork/ui/blocks`, desde a 0.27.0): o
+   mesmo tarball, com **dois locks** para atualizar, `package-lock.json` (CI) e `pnpm-lock.yaml`
+   (Vercel). Os comandos estão na skill `front-release` de lá. Com bloco novo ou padrão novo em
+   `@hywork/ui/blocks`, o portal sobe antes do `hywork-plataform`, ou junto.
 10. Os dois consumidores sobem na mesma sprint; atraso máximo de uma minor, registrado no PR.
 11. Desenvolvimento local sem tag: `"@hywork/ui": "file:../hywork-ui"` no `package.json` do
     consumidor, só na máquina e nunca commitado, com `rtk npm run build:lib -- --watch` aqui.
@@ -52,6 +54,6 @@ GitHub Release com o `.tgz` (`gh release create … --generate-notes --verify-ta
 ## Para você
 - Quer a versão no ar: aprove o PR `develop` → `main` (ou peça a outra pessoa) e dê o aval da
   tag. O Claude cria a tag e confere o release.
-- Para o produto receber a versão, aprove o PR de bump no `hywork-plataform`, depois de
-  validar no preview.
-- Nunca aponte um front para tag que não existe nem para branch: só `#vX.Y.Z`.
+- Para o produto receber a versão, valide no preview os PRs de bump do `hywork-plataform` e do
+  `hw-cloud-builder`.
+- Nunca aponte um front para tag que não existe nem para branch: só o tarball da release `vX.Y.Z`.
