@@ -2,6 +2,8 @@ name: checks
 # Só no PR: todo código chega à develop e à main por PR já testado (minutos de Actions).
 on:
   pull_request:
+    # Com ready_for_review, o PR que sai do rascunho roda a CI; no rascunho os jobs pesados são pulados.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 # Commit novo no mesmo PR cancela o run anterior: só o último importa (minutos de Actions).
 concurrency:
@@ -37,7 +39,7 @@ jobs:
 
   quality:
     needs: mudancas
-    if: needs.mudancas.outputs.codigo == 'true'
+    if: needs.mudancas.outputs.codigo == 'true' && !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -52,7 +54,7 @@ jobs:
       - run: npm run audit:gate
   browser:
     needs: mudancas
-    if: needs.mudancas.outputs.codigo == 'true'
+    if: needs.mudancas.outputs.codigo == 'true' && !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
