@@ -275,4 +275,9 @@ describe("BarList — marca de referência e atenção", () => {
     expect(first).toHaveAccessibleName("Ver pessoas");
     expect(second).not.toHaveAttribute("aria-label");
   });
+
+  it("o detalhe aparece abaixo da barra", () => {
+    render(<BarList items={[{ id: "a", label: "12h", value: 3, detail: <p>Ana, Bruno</p> }]} />);
+    expect(screen.getByText("Ana, Bruno").previousElementSibling?.querySelector("[data-part=bar]")).toBeInTheDocument();
+  });
 });

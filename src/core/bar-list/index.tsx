@@ -47,6 +47,8 @@ export interface BarListItem {
   markerLabel?: string;
   /** `attention` pinta a barra na cor de aviso. */
   tone?: "default" | "attention";
+  /** Abaixo da barra: quem respondeu, uma observação. Não aparece na linha com `onSelect`. */
+  detail?: React.ReactNode;
 }
 
 export interface BarListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "children"> {
@@ -145,7 +147,10 @@ const BarList = React.forwardRef<HTMLUListElement, BarListProps>(
                   {conteudo}
                 </button>
               ) : (
-                <div className={linha}>{conteudo}</div>
+                <div className={linha}>
+                  {conteudo}
+                  {item.detail}
+                </div>
               )}
             </li>
           );

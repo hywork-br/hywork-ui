@@ -129,3 +129,11 @@ describe("withAlpha", () => {
     expect(withAlpha("transparent", 0.1)).toBe("transparent");
   });
 });
+
+describe("blocos de Interações (HCK-917)", () => {
+  it("o laranja que era padrão vira a cor do cliente; a cor escolhida fica", () => {
+    const de = (accentColor: string) => resolveBlocks(page({ accentColor, padding: { top: 24, right: 0, bottom: 24, left: 0 } }, {}, "InteractionPoll")).a.props;
+    expect(de("#f97316")).toMatchObject({ accentColor: BRAND_COLOR, padding: { top: 24, right: 24, bottom: 24, left: 24 } });
+    expect(de("#00aa55")).toMatchObject({ accentColor: "#00aa55" });
+  });
+});

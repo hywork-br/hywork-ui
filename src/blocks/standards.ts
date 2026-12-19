@@ -32,6 +32,7 @@ import { forumComponent } from "./standards/forum-component";
 import { heroSection } from "./standards/hero-section";
 import { highlightedLinks } from "./standards/highlighted-links";
 import { hydrive } from "./standards/hydrive";
+import { interactions } from "./standards/interactions";
 import { kanbanBoard } from "./standards/kanban-board";
 import { mediaGalleryElement } from "./standards/media-gallery-element";
 import { moodMeter } from "./standards/mood-meter";
@@ -112,6 +113,7 @@ export const blockStandards: readonly BlockStandard[] = [
   heroSection,
   highlightedLinks,
   hydrive,
+  interactions,
   kanbanBoard,
   mediaGalleryElement,
   moodMeter,
