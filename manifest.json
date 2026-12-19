@@ -268,8 +268,20 @@
   ],
   "native": [
     {
+      "name": "badge-group",
+      "file": "src/core/badge-group/index.tsx"
+    },
+    {
       "name": "bar-list",
       "file": "src/core/bar-list/index.tsx"
+    },
+    {
+      "name": "block-element",
+      "file": "src/core/block-element/index.tsx"
+    },
+    {
+      "name": "block-states",
+      "file": "src/core/block-states/index.tsx"
     },
     {
       "name": "brand-theme",
@@ -296,6 +308,10 @@
       "file": "src/core/description-list/index.tsx"
     },
     {
+      "name": "featured-numbers",
+      "file": "src/core/featured-numbers/index.tsx"
+    },
+    {
       "name": "file-thumbnail",
       "file": "src/core/file-thumbnail/index.tsx"
     },
@@ -308,8 +324,28 @@
       "file": "src/core/form-message/index.tsx"
     },
     {
+      "name": "highlight-card",
+      "file": "src/core/highlight-card/index.tsx"
+    },
+    {
+      "name": "icon-cards",
+      "file": "src/core/icon-cards/index.tsx"
+    },
+    {
+      "name": "icon-list",
+      "file": "src/core/icon-list/index.tsx"
+    },
+    {
+      "name": "image-cards",
+      "file": "src/core/image-cards/index.tsx"
+    },
+    {
       "name": "item-card",
       "file": "src/core/item-card/index.tsx"
+    },
+    {
+      "name": "logo-grid",
+      "file": "src/core/logo-grid/index.tsx"
     },
     {
       "name": "podium",
@@ -328,6 +364,10 @@
       "file": "src/core/search-input/index.tsx"
     },
     {
+      "name": "section-label",
+      "file": "src/core/section-label/index.tsx"
+    },
+    {
       "name": "spinner",
       "file": "src/core/spinner/index.tsx"
     },
@@ -338,6 +378,14 @@
     {
       "name": "stepper",
       "file": "src/core/stepper/index.tsx"
+    },
+    {
+      "name": "testimonial",
+      "file": "src/core/testimonial/index.tsx"
+    },
+    {
+      "name": "timeline-element",
+      "file": "src/core/timeline-element/index.tsx"
     },
     {
       "name": "toast",

@@ -3,12 +3,7 @@ import type { BlockStandard } from "../standards";
 export const formBuilder: BlockStandard = {
   names: ["FormBuilder"],
   props: {
-    padding: {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: 24
-    },
+    padding: { top: 20, right: 20, bottom: 20, left: 20 },
     border: {
       width: 0,
       style: "solid",

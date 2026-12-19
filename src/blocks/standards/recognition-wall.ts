@@ -1,8 +1,15 @@
+import { THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const recognitionWall: BlockStandard = {
-  names: ["RecognitionWall", "TestimonialWall", "recognitionswall", "recognitionboard", "muraldereconhecimentos", "muralreconhecimentos", "muralreconhecimento"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ textColor: "#374151", fontSize: 16, margin: { top: 50, right: 0, bottom: 50, left: 0 }, padding: { top: 0, right: 20, bottom: 0, left: 20 } },
+  ...{
     padding: {
       top: 24,
       right: 24,
@@ -52,7 +59,13 @@ export const recognitionWall: BlockStandard = {
     headerSize: 20,
     headerColor: "#111827"
   },
-  legacy: {
+};
+
+export const recognitionWall: BlockStandard = {
+  names: ["RecognitionWall", "TestimonialWall", "recognitionswall", "recognitionboard", "muraldereconhecimentos", "muralreconhecimentos", "muralreconhecimento"],
+  // HCK-897: título 18, texto 14, moldura branca.
+  props: { headerSize: T.title.fontSize, headerColor: THEME_TEXT, textColor: THEME_TEXT, fontSize: T.body.fontSize, margin: MARGIN, padding: FRAMED, border: elementBorder(), background: solidBackground(BG.block), },
+  legacy: withHistory(before, {
     padding: [
       {
         top: 0,
@@ -111,5 +124,5 @@ export const recognitionWall: BlockStandard = {
     headerColor: [
       "#1f2937"
     ]
-  },
+  }),
 };

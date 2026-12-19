@@ -14,12 +14,7 @@ export const moodMeter: BlockStandard = {
         bottomLeft: 8
       }
     },
-    padding: {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: 24
-    },
+    padding: { top: 20, right: 20, bottom: 20, left: 20 },
     background: {
       type: "color",
       color: "#ffffff",

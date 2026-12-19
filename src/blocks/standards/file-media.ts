@@ -1,8 +1,15 @@
+import { THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS, weightName } from "../tokens";
 
-export const fileMedia: BlockStandard = {
-  names: ["FileMedia"],
-  props: {
+const { typography: T, background: BG, spacing: SP, divider: DV } = BLOCK_TOKENS;
+
+/** O padrão anterior (HCK-137 e o que o componente gravava): seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
+  ...{ titleColor: "#1f2937", fileTitleColor: "#111827", cardBackgroundColor: "#ffffff", margin: { top: 0, right: 0, bottom: 0, left: 0 } },
+  ...{
     padding: {
       top: 24,
       right: 24,
@@ -24,7 +31,13 @@ export const fileMedia: BlockStandard = {
     titleFontWeight: "bold",
     backgroundColor: "#ffffff"
   },
-  legacy: {
+};
+
+export const fileMedia: BlockStandard = {
+  names: ["FileMedia"],
+  // HCK-896: título 18 seminegrito, sem borda, cores pelo tema.
+  props: { titleSize: T.title.fontSize, titleColor: THEME_TEXT, titleFontWeight: weightName(T.title.fontWeight), fileTitleColor: THEME_TEXT, cardBackgroundColor: BG.structure, margin: MARGIN, padding: FRAMED, border: elementBorder(), backgroundColor: BG.block },
+  legacy: withHistory(before, {
     padding: [
       {
         top: 16,
@@ -86,5 +99,5 @@ export const fileMedia: BlockStandard = {
     backgroundColor: [
       "#ffffff"
     ]
-  },
+  }),
 };

@@ -1,8 +1,11 @@
+import { THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS, weightName } from "../tokens";
 
-export const mediaGalleryElement: BlockStandard = {
-  names: ["MediaGalleryElement", "MediaGallery", "GaleriaDeMidias", "mediagallery", "mediagalleryelement", "galeriademidias"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     padding: {
       top: 24,
       right: 24,
@@ -50,9 +53,24 @@ export const mediaGalleryElement: BlockStandard = {
       }
     },
     titleSize: 20,
-    titleFontWeight: "bold"
+    titleFontWeight: "bold",
+    titleColor: "#0f172a",
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+
+export const mediaGalleryElement: BlockStandard = {
+  names: ["MediaGalleryElement", "MediaGallery", "GaleriaDeMidias", "mediagallery", "mediagalleryelement", "galeriademidias"],
+  // HCK-895: título 18px seminegrito, sem borda de linha; cores pelo tema.
+  props: {
+    titleSize: BLOCK_TOKENS.typography.title.fontSize,
+    titleColor: THEME_TEXT,
+    titleFontWeight: weightName(BLOCK_TOKENS.typography.title.fontWeight),
+    margin: MARGIN,
+    padding: FRAMED,
+    border: elementBorder(),
+    background: solidBackground(BLOCK_TOKENS.background.block),
   },
-  legacy: {
+  legacy: withHistory(before, {
     padding: [
       {
         top: 16,
@@ -144,5 +162,5 @@ export const mediaGalleryElement: BlockStandard = {
     titleFontWeight: [
       "bold"
     ]
-  },
+  }),
 };

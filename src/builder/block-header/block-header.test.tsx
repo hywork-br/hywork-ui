@@ -35,3 +35,12 @@ describe("BlockHeader", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 });
+
+describe("BlockHeader variant=element", () => {
+  it("o título é h3 de 18 / 600, e o do portal segue h2", () => {
+    const { rerender } = render(<BlockHeader variant="element" title="Aniversariantes" />);
+    expect(screen.getByRole("heading", { level: 3, name: "Aniversariantes" })).toHaveStyle({ fontSize: "18px", fontWeight: "600" });
+    rerender(<BlockHeader title="Aniversariantes" />);
+    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
+  });
+});
