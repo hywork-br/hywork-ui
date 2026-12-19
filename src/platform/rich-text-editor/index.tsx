@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useEditor, EditorContent, BubbleMenu } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import TextAlign from "@tiptap/extension-text-align";
 import Highlight from "@tiptap/extension-highlight";
@@ -31,14 +30,35 @@ import {
   Code,
 } from "lucide-react";
 
-import { ColorMark } from "./color-mark";
+import StarterKit from "@tiptap/starter-kit";
+import { ColorMark, KeepBlockStyle, TagBold, plainTextPaste } from "./color-mark";
+import { DEFAULT_TEXT_BAR_LABELS, TextBar, type TextBarFonts, type TextBarLabels, type TextColorOption, type TextStyleOption } from "./text-bar";
+
+export type { TextBarFonts, TextBarLabels, TextColorOption, TextStyleOption };
 
 export interface RichTextEditorProps {
   value: string;
   onChange: (content: string) => void;
+  /**
+   * Estilos de texto do tema. Passar liga a barra de texto (US-02): estilo do tema, nível (título, subtítulo, texto),
+   * tamanho, caixa, espaço e altura; colar entra como texto puro. Sem isto o editor é o de sempre.
+   */
+  textStyles?: TextStyleOption[];
+  /** Chamado ao escolher um estilo (`null` = "Restaurar estilo do tema"). O editor já grava a classe. */
+  onTextStyle?: (key: string | null) => void;
+  /** As 2 fontes do tema, para a fonte do trecho. */
+  fonts?: TextBarFonts;
+  /** Cores do tema primeiro; a de chave `accent` grava `class="hw-text-accent"`, as outras a cor. */
+  colors?: TextColorOption[];
+  /** Troca de textos da barra (padrão pt-BR). */
+  labels?: Partial<TextBarLabels>;
+  /** Colunas do elemento: com `onColumns`, o "…" da barra de texto oferece 1 ou 2 colunas. */
+  columns?: 1 | 2;
+  onColumns?: (columns: 1 | 2) => void;
 }
 
-const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
+const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange, textStyles, onTextStyle, fonts, colors, labels, columns, onColumns }) => {
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
   const savedSelectionRef = useRef<{ from: number; to: number } | null>(null);
@@ -46,7 +66,9 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
 
   const editor = useEditor({
     extensions: [
+      TagBold,
       StarterKit.configure({
+        bold: false,
         history: {
           depth: 10,
         },
@@ -63,6 +85,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         alignments: ["left", "center", "right", "justify"],
       }),
       ColorMark,
+      KeepBlockStyle,
       Underline.configure({
         HTMLAttributes: {
           class: "underline",
@@ -74,6 +97,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
       }),
     ],
     content: value,
+    editorProps: textStyles ? { handlePaste: (_view, event) => plainTextPaste(_view, event) } : undefined,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
@@ -139,8 +163,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   }
 
   return (
-    <div className="w-full border rounded-md overflow-hidden relative cursor-default">
-      {editor && (
+    <div ref={setAnchor} className={textStyles ? "w-full border border-dashed rounded-md relative cursor-default" : "w-full border rounded-md overflow-hidden relative cursor-default"}>
+      {!textStyles && (
         <BubbleMenu editor={editor} tippyOptions={{ duration: 100 }}>
           <div className="flex bg-popover text-popover-foreground border shadow-lg rounded-lg p-1 gap-1">
             <button
@@ -195,6 +219,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         className="hidden"
       />
 
+      {!textStyles && (
       <div className="bg-muted p-2 border-b flex flex-wrap gap-1">
         <button
           type="button"
@@ -304,6 +329,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
 
         <div className="border-r mx-1 h-6"></div>
 
+        {!textStyles && (
+          <>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
@@ -328,6 +355,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         >
           <Heading3 size={16} />
         </button>
+          </>
+        )}
         <button
           type="button"
           onClick={() => editor.chain().focus().setParagraph().run()}
@@ -378,10 +407,27 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
           title="Cor do texto"
         />
       </div>
+      )}
+
+      {textStyles && (
+        <TextBar
+          editor={editor}
+          anchor={anchor}
+          textStyles={textStyles}
+          onTextStyle={onTextStyle}
+          fonts={fonts}
+          colors={colors}
+          labels={{ ...DEFAULT_TEXT_BAR_LABELS, ...labels }}
+          onLink={handleLinkClick}
+          onImage={handleImageClick}
+          columns={columns}
+          onColumns={onColumns}
+        />
+      )}
 
       <EditorContent
         editor={editor}
-        className="prose max-w-none p-4 min-h-[200px] focus:outline-none rich-text-content cursor-text [&_.ProseMirror]:cursor-text"
+        className={`prose max-w-none focus:outline-none rich-text-content cursor-text [&_.ProseMirror]:cursor-text ${textStyles ? "p-2 min-h-[40px]" : "p-4 min-h-[200px]"}`}
       />
     </div>
   );

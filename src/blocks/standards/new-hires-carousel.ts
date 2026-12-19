@@ -1,8 +1,9 @@
+import { peopleCarouselProps } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
 
-export const newHiresCarousel: BlockStandard = {
-  names: ["NewHiresCarousel"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     headerSize: 20,
     headerColor: "#111827",
     textColor: "#374151",
@@ -32,10 +33,20 @@ export const newHiresCarousel: BlockStandard = {
     nameSize: 16,
     fontSize: 16,
     buttonColor: "#ffffff",
-    buttonTextColor: "#1a1a1a"
+    buttonTextColor: "#1a1a1a",
+    cardSpacing: 16,
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    accentColor: "#10b981",
+    dateColor: "#10b981",
+  };
+
+export const newHiresCarousel: BlockStandard = {
+  names: ["NewHiresCarousel"],
+  // HCK-895: mesmo padrão do Carrossel de Tempo de Casa; cores pelo tema, sem faixa colorida por padrão.
+  props: {
+    ...peopleCarouselProps(),
   },
-  // Sem valor no padrão: a faixa colorida e o confete só aparecem no card vertical quando alguém os escolheu.
-  legacy: {
+  legacy: withHistory(before, {
     cardBackgroundColor: [
       "#10b981"
     ],
@@ -138,6 +149,6 @@ export const newHiresCarousel: BlockStandard = {
     buttonTextColor: [
       "#ffffff"
     ]
-  },
+  }),
   pairs: [["buttonColor", "buttonTextColor"]],
 };

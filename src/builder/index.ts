@@ -72,6 +72,7 @@ export type { RowAction, RowActionsProps } from "./row-actions";
 // ItemCard, StatCard, Podium e FileThumbnail subiram para o core (escolha "Platform" da PO).
 export { Card, CardContent } from "./card";
 export { BlockFrame } from "./block-frame";
+export type { BlockFrameProps } from "./block-frame";
 export { BlockHeader } from "./block-header";
 export type { BlockHeaderProps } from "./block-header";
 export { Avatar, AvatarFallback } from "./avatar";

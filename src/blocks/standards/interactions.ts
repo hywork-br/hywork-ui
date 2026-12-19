@@ -8,21 +8,29 @@ export const interactions: BlockStandard = {
     accentColor: BRAND_COLOR,
     backgroundColor: "#ffffff",
     padding: {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: 24
+      top: 20,
+      right: 20,
+      bottom: 20,
+      left: 20
     }
   },
   legacy: {
     accentColor: [
       "#f97316"
     ],
+    "padding.top": [
+      24
+    ],
     "padding.right": [
-      0
+      0,
+      24
+    ],
+    "padding.bottom": [
+      24
     ],
     "padding.left": [
-      0
+      0,
+      24
     ]
   },
 };

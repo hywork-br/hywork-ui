@@ -6,7 +6,7 @@ export const commentsSystem: BlockStandard = {
   props: {
     backgroundColor: "#ffffff",
     borderColor: "transparent",
-    padding: 24,
+    padding: 20,
     borderRadius: 8,
     commentBackgroundColor: "#f9fafb",
     accentColor: BRAND_COLOR

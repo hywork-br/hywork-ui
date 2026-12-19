@@ -90,7 +90,7 @@ const InteractionCard = React.forwardRef<HTMLElement, InteractionCardProps>(
             )}
             <Title
               {...titleProps}
-              className={cn("break-words text-lg font-bold leading-snug text-foreground focus:outline-none", titleProps?.className)}
+              className={cn("break-words text-lg font-semibold leading-snug text-foreground focus:outline-none", titleProps?.className)}
             >
               {title}
             </Title>

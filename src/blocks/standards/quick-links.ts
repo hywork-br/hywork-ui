@@ -1,8 +1,11 @@
+import { THEME_PRIMARY, THEME_TEXT } from "../brand";
+import { FRAMED, MARGIN, elementBorder, solidBackground } from "../frame";
+import { withHistory } from "../legacy";
 import type { BlockStandard } from "../standards";
+import { BLOCK_TOKENS } from "../tokens";
 
-export const quickLinks: BlockStandard = {
-  names: ["QuickLinks", "LinksRapidos"],
-  props: {
+/** O padrão da HCK-137, que sai: seus valores passam a `legacy` e a página que os tem segue o padrão novo. */
+const before = {
     background: {
       type: "color",
       color: "#FFFFFF",
@@ -49,9 +52,41 @@ export const quickLinks: BlockStandard = {
       bottom: 24,
       left: 24
     },
-    titleFontSize: 20
+    titleFontSize: 20,
+    linkFontSize: 14,
+    descriptionFontSize: 12,
+    titleColor: "",
+    textColor: "",
+    accentColor: "",
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    itemBackground: "",
+    itemBorderColor: "",
+    itemBorderWidth: 1,
+    itemRadius: 12,
+    itemGap: 16,
+  };
+
+export const quickLinks: BlockStandard = {
+  names: ["QuickLinks", "LinksRapidos"],
+  // HCK-895: tamanhos pela base; texto e destaque pelo tema (antes, vazio = cor principal do workspace).
+  props: {
+    titleFontSize: BLOCK_TOKENS.typography.title.fontSize,
+    linkFontSize: BLOCK_TOKENS.typography.itemTitle.fontSize,
+    descriptionFontSize: BLOCK_TOKENS.typography.caption.fontSize,
+    titleColor: THEME_TEXT,
+    textColor: THEME_TEXT,
+    accentColor: THEME_PRIMARY,
+    margin: MARGIN,
+    padding: FRAMED,
+    border: elementBorder(),
+    background: solidBackground(BLOCK_TOKENS.background.block),
+    itemBackground: BLOCK_TOKENS.background.structure,
+    itemBorderColor: BLOCK_TOKENS.divider.color,
+    itemBorderWidth: BLOCK_TOKENS.border.width,
+    itemRadius: BLOCK_TOKENS.radius.card,
+    itemGap: BLOCK_TOKENS.spacing.itemGap,
   },
-  legacy: {
+  legacy: withHistory(before, {
     background: [
       {
         type: "color",
@@ -185,5 +220,5 @@ export const quickLinks: BlockStandard = {
     titleFontSize: [
       18
     ]
-  },
+  }),
 };

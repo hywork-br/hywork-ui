@@ -39,12 +39,7 @@ export const cardGrid: BlockStandard = {
         opacity: 0.5
       }
     },
-    padding: {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: 24
-    },
+    padding: { top: 20, right: 20, bottom: 20, left: 20 },
     sectionTitleSize: 20,
     sectionDescriptionSize: 14,
     sectionTitleColor: "#111827",

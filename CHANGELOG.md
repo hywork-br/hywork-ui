@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.28.0 — elementos de enquete e quiz
+## 0.29.0 — elementos de enquete e quiz
 
 Nenhuma API existente muda (HCK-917).
 
@@ -10,11 +10,26 @@ Nenhuma API existente muda (HCK-917).
 - **`RowListItem`** (portal): `icon`, `iconTone`, `eyebrow` e `wrapTitle`.
 - **`BarList`**: `detail`, abaixo da barra.
 - **`@hywork/ui/blocks`**: os cinco blocos do grupo Interações nascem com a cor do cliente e
-  respiro de 24.
+  respiro de 20,
+  como todo elemento novo (HCK-888).
+
+## 0.28.0 — padrão dos elementos e elementos novos do construtor
+
+Lançada em 19/12/2026. Nenhuma API existente quebra (HCK-888 e HCK-889).
+
+- **`@hywork/ui/blocks`**: padrões das ondas 1, 2 e 3 do construtor (HCK-894 a HCK-897) e o
+  `legacy` para páginas já publicadas. Elementos sem borda de linha, canto de 8, espaço interno de
+  20px e cores só do tema.
+- **10 elementos novos no `core`**: Etiqueta de seção, Selos, Linha do tempo, Cards com ícone,
+  Números em destaque, Lista com ícones, Card de destaque, Cards com imagem, Grade de logos e
+  Depoimento.
+- **`RichTextEditor`**: barra de texto do tema (estilo, fonte, tamanho de 10 a 120px, peso,
+  tamanho no celular e no tablet, destaque) e a personalização gravada no HTML se mantém.
+- **Ícone próprio em SVG**, canto que segue o tema e `titleTextStyle` no título dos elementos.
 
 ## 0.27.0 — o visual do portal (`@hywork/ui/builder`) e `@hywork/ui/blocks`
 
-Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-137).
+Lançada em 18/12/2026. Nenhuma API existente muda e nenhum componente do admin muda de aparência (HCK-137).
 
 - **`@hywork/ui/builder`**: deixa de ser só o `core`. Os elementos que a PO escolheu diferentes para
   o portal nascem aqui, com o nome e a API do `core`/`platform` (lista no `INDEX.md`, escolhas no
