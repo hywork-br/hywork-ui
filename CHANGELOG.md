@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.29.0 — elementos de enquete e quiz
+
+Nenhuma API existente muda (HCK-917).
+
+- **`InteractionCard`** e **`AnswerOptions`** em `@hywork/ui/builder`: o cartão da enquete e do quiz
+  e as opções de resposta, com a estrutura do protótipo do épico HCK-565. Só desenham; texto, voto e
+  regra ficam no front. `AnswerOptions preview` desenha sem marcar, para o construtor.
+- **`RowListItem`** (portal): `icon`, `iconTone`, `eyebrow` e `wrapTitle`.
+- **`BarList`**: `detail`, abaixo da barra.
+- **`@hywork/ui/blocks`**: os cinco blocos do grupo Interações nascem com a cor do cliente e
+  respiro de 20,
+  como todo elemento novo (HCK-888).
+
 ## 0.28.0 — padrão dos elementos e elementos novos do construtor
 
 Lançada em 19/12/2026. Nenhuma API existente quebra (HCK-888 e HCK-889).

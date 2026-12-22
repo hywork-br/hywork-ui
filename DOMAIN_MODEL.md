@@ -789,6 +789,7 @@ página e passa a ter regra escrita.
 | 11/11/2026 | HCK-388 (quizzes do Academy): o `Textarea` ganha o contador de caracteres, pedido no card da PO para o enunciado ("até 1.000 caracteres, com contador"). Com `showCount` e `maxLength`, mostra "N / 1.000 caracteres" abaixo do campo, alinhado ao fim, com o texto auxiliar do `FormDescription`; `countLabel` troca "caracteres". O `Textarea` passa a autoral. Sem `showCount`, ele é o mesmo da captura |
 | 11/11/2026 | HCK-390 (janela de vínculo do quiz): o `Stepper` horizontal ganha `showLabels` — número (✓ quando concluído) e nome sob cada segmento, para janelas sem a lista lateral que nomeia os passos, como no protótipo ("1 Origem › 2 Escolher quiz › 3 Regras no módulo"). Sem `showLabels`, a trilha segue igual. Proposta, como o resto do `Stepper` |
 | 11/11/2026 | HCK-390 (quiz no módulo da trilha): `ChoiceCard` entra como proposta para o cartão de escolha (rádio), na forma mais comum do admin (a do assistente de ciclo do DHO), para substituir 8 grupos montados à mão em 6 arquivos; aguardando o aval visual da PO |
+| 18/12/2026 | HCK-917 (enquete e quiz no portal e no construtor): entram como proposta, com a estrutura do protótipo do épico HCK-565, o `InteractionCard` (tipo, selos, título, capa, botões e rodapé depois de um filete) e o `AnswerOptions` (opção única ou múltipla, a linha inteira marca), em `builder/`. O `RowListItem` ganha `icon`, `iconTone`, `eyebrow` e `wrapTitle`; o `BarList`, `detail` abaixo da barra. Moldura, borda, selo e cor são os da HCK-137. Aguardando o aval visual da PO |
 
 ---
 
