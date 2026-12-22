@@ -133,6 +133,14 @@ describe("withAlpha", () => {
   });
 });
 
+describe("blocos de Interações (HCK-917)", () => {
+  it("o laranja que era padrão vira a cor do cliente; a cor escolhida fica", () => {
+    const de = (accentColor: string) => resolveBlocks(page({ accentColor, padding: { top: 24, right: 0, bottom: 24, left: 0 } }, {}, "InteractionPoll")).a.props;
+    expect(de("#f97316")).toMatchObject({ accentColor: BRAND_COLOR, padding: { top: 20, right: 20, bottom: 20, left: 20 } });
+    expect(de("#00aa55")).toMatchObject({ accentColor: "#00aa55" });
+  });
+});
+
 describe("base de padrões e cores do tema (HCK-888)", () => {
   it("reconhece a cor do tema gravada numa prop", () => {
     expect(themeColorKeyOf(THEME_PRIMARY)).toBe("primary");

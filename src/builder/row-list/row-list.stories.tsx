@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { HelpCircle, Vote } from "lucide-react";
 import { Button } from "../button";
 import { Badge } from "../badge";
 import { RowList, RowListItem } from "./index";
@@ -37,6 +38,32 @@ export const SoTitulo: Story = {
     <RowList>
       <RowListItem title="Manual do colaborador" />
       <RowListItem title="Política de viagens" />
+    </RowList>
+  ),
+};
+
+/** Tipos diferentes na mesma lista: ícone, tipo acima e título inteiro (HCK-917). */
+export const ComIcone: Story = {
+  render: () => (
+    <RowList aria-label="Minhas pendências">
+      <RowListItem
+        icon={<Vote />}
+        iconTone="informative"
+        eyebrow="Enquete"
+        wrapTitle
+        title="Você usa o estacionamento da sede?"
+        description="até 23/12/2026"
+        actions={<Button size="sm">Votar</Button>}
+      />
+      <RowListItem
+        icon={<HelpCircle />}
+        iconTone="attention"
+        eyebrow="Quiz"
+        wrapTitle
+        title="Segurança da informação: phishing e senhas"
+        description="até 15/01/2027"
+        actions={<Button size="sm">Responder</Button>}
+      />
     </RowList>
   ),
 };
